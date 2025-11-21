@@ -15,7 +15,13 @@ return {
       { "nvim-tree/nvim-web-devicons", enabled = vim.g.have_nerd_font },
       { "nvim-telescope/telescope-frecency.nvim", version = "*" },
       { "stevearc/aerial.nvim" },
-      { "gbprod/yanky.nvim" },
+      {
+        "gbprod/yanky.nvim",
+        dependencies = { "kkharji/sqlite.lua" },
+        opts = {
+          ring = { storage = "sqlite" },
+        },
+      },
     },
     config = function()
       local actions = require("telescope.actions")

@@ -7,10 +7,13 @@ return {
       {
         "<leader>f",
         function()
-          require("conform").format({ async = true, lsp_format = "fallback" })
+          require("conform").format({
+            async = true,
+            lsp_format = "fallback",
+          })
         end,
-        mode = "",
-        desc = "[F]ormat buffer",
+        mode = { "n", "v" },
+        desc = "[F]ormat buffer/selection",
       },
     },
     config = function()
