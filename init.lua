@@ -3,3 +3,5 @@
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+
+require("rey.config.keymaps")

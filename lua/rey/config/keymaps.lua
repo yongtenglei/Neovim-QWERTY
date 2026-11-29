@@ -1,0 +1,13 @@
+-- Core keymaps without plugin dependencies.
+-- Plugin-backed keymaps will live in lua/rey/plugins/keymaps.lua later.
+
+local map = vim.keymap.set
+
+-- <Cmd> runs the command directly instead of entering command-line mode
+-- (:h <Cmd>), so it does not pollute command history.
+map("n", "<leader>w", "<cmd>write<cr>", { desc = "Write buffer" })
+map("n", "<leader>q", "<cmd>quit<cr>", { desc = "Quit window" })
+map("n", "<leader><cr>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
+
+-- Tradeoff: this shadows the built-in `;` (repeat last f/t search).
+map("n", ";", ":", { desc = "Enter command mode" })
