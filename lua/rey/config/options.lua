@@ -70,6 +70,19 @@ opt.undodir = undodir
 -- files stay fully in memory.
 opt.swapfile = false
 
+-- Preview :substitute effects while typing.
+-- Example: type `:%s/foo/bar/g` and watch the matches change before <CR>;
+-- <Esc> cancels and restores. "nosplit" previews in the buffer; "split" also
+-- shows off-screen results in a preview window.
+opt.inccommand = "split"
+
+-- Ask before discarding unsaved changes; "!" still forces the command.
+opt.confirm = true
+
+-- Write changed buffers before commands that would otherwise fail
+-- (:edit, :quit, window close). Implies 'autowrite'.
+opt.autowriteall = true
+
 -- Case-insensitive search unless the pattern contains an uppercase letter.
 opt.ignorecase = true
 opt.smartcase = true
