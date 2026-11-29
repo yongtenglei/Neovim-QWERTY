@@ -30,6 +30,12 @@ opt.wrap = true
 -- Only has an effect while 'wrap' is on.
 opt.linebreak = true
 
+-- Indentation: 2 spaces, matching .stylua.toml (indent_width = 2).
+-- The old config used 4; the guide uses 2.
+opt.expandtab = true
+opt.tabstop = 2
+opt.shiftwidth = 2
+
 -- Case-insensitive search unless the pattern contains an uppercase letter.
 opt.ignorecase = true
 opt.smartcase = true
