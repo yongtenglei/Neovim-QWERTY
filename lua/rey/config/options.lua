@@ -64,6 +64,15 @@ opt.swapfile = false
 opt.ignorecase = true
 opt.smartcase = true
 
+-- Treat "-" as part of a word, so kebab-case names move as one word.
+opt.iskeyword:append("-")
+
+-- Let :find / gf search subdirectories ("**" recursive search).
+opt.path:append("**")
+
+-- First <Tab>: longest common prefix and menu; later <Tab>s cycle matches.
+opt.wildmode = "longest:full,full"
+
 -- New splits open to the right / below.
 opt.splitright = true
 opt.splitbelow = true
