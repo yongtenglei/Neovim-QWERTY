@@ -14,6 +14,14 @@ return {
       },
       bufdelete = { enabled = true },
       lazygit = { enabled = true },
+      terminal = {
+        enabled = true,
+        win = {
+          style = "terminal",
+          height = 20,
+          wo = { winblend = 3 },
+        },
+      },
       zen = { enabled = true },
 
       git = { enabled = false },
@@ -43,6 +51,14 @@ return {
       },
     },
     keys = {
+      {
+        "<C-t>",
+        function()
+          Snacks.terminal.toggle()
+        end,
+        mode = { "n", "t" },
+        desc = "Toggle Terminal",
+      },
       {
         "<leader>gg",
         function()

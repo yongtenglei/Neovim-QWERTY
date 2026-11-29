@@ -140,7 +140,7 @@ return {
           lualine_y = {},
           lualine_z = {},
         },
-        extensions = { "oil", "quickfix", "nvim-tree", "nvim-dap-ui", "aerial", "mason", "toggleterm" },
+        extensions = { "oil", "quickfix", "nvim-tree", "nvim-dap-ui", "aerial", "mason" },
       })
     end,
   },

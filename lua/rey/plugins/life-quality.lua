@@ -1,5 +1,10 @@
 return {
-  { "airblade/vim-rooter" },
+  {
+    "DrKJeff16/project.nvim",
+    opts = {
+      patterns = { "go.mod", "go.work", "Cargo.toml", "package.json" },
+    },
+  },
   -- Require fcitx-remote or fcitx5-remote
   -- { "h-hg/fcitx.nvim" },
   {

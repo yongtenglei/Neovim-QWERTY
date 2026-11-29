@@ -37,7 +37,6 @@ require("lazy").setup({
   require("rey.plugins.aerial"),
   require("rey.plugins.ui"),
   require("rey.plugins.visual-multi"),
-  require("rey.plugins.toggle-term"),
   require("rey.plugins.nvim-surround"),
   require("rey.plugins.markview"),
   require("rey.plugins.life-quality"),
