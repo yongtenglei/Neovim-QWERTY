@@ -9,3 +9,10 @@ opt.relativenumber = true
 
 -- Always reserve the sign column, so text does not shift when signs appear.
 opt.signcolumn = "yes"
+
+-- Highlight the cursor line. Window-local; redraw is slightly slower.
+opt.cursorline = true
+
+-- Case-insensitive search unless the pattern contains an uppercase letter.
+opt.ignorecase = true
+opt.smartcase = true
