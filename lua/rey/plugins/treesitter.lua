@@ -42,7 +42,7 @@ return {
     lazy = false,
     build = function()
       if vim.fn.executable("tree-sitter") == 1 then
-        vim.cmd("TSUpdate")
+        require("nvim-treesitter").update(ensure_installed, { summary = false }):wait(300000)
       end
     end,
     config = function()
@@ -91,13 +91,11 @@ return {
   {
     "HiPhish/rainbow-delimiters.nvim",
     config = function()
-      local rainbow_delimiters = require("rainbow-delimiters")
-
       vim.g.rainbow_delimiters = {
         blacklist = { "minimap" },
         strategy = {
-          [""] = rainbow_delimiters.strategy["global"],
-          vim = rainbow_delimiters.strategy["local"],
+          [""] = "rainbow-delimiters.strategy.global",
+          vim = "rainbow-delimiters.strategy.local",
         },
 
         query = {

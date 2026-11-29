@@ -192,15 +192,9 @@ return {
               -- Maximum time (in milliseconds) to wait before "locking-in" the current request and sending it to gopls.
               debounce_gopls_requests_ms = 250,
 
-              -- Maximum time (in milliseconds) to wait before "locking-in" the current request and loading data from cache.
-              debounce_cache_requests_ms = 50,
-
               -- Path to store the SQLite database
               -- Default: "~/.local/share/nvim/cmp_go_deep.sqlite3"
               db_path = vim.fn.stdpath("data") .. "/cmp_go_deep.sqlite3",
-
-              -- Maximum size for the SQLite database in bytes.
-              db_size_limit_bytes = 200 * 1024 * 1024, -- 200MB
             },
           },
           go_pkgs = {

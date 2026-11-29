@@ -6,7 +6,7 @@ return {
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
       -- disable netrw at the very start of your init.lua (strongly advised)
-      vim.g.loaded = 1
+      vim.g.loaded_netrw = 1
       vim.g.loaded_netrwPlugin = 1
 
       local function on_attach(bufnr)
@@ -34,11 +34,11 @@ return {
         vim.keymap.set("n", "<Tab>", api.node.open.preview, opts("Open Preview"))
         vim.keymap.set("n", "K", api.node.navigate.sibling.first, opts("First Sibling"))
         vim.keymap.set("n", "J", api.node.navigate.sibling.last, opts("Last Sibling"))
-        vim.keymap.set("n", "I", api.tree.toggle_gitignore_filter, opts("Toggle Git Ignore"))
-        vim.keymap.set("n", "H", api.tree.toggle_hidden_filter, opts("Toggle Dotfiles"))
-        vim.keymap.set("n", "<C-h>", api.tree.toggle_hidden_filter, opts("Toggle Dotfiles"))
-        vim.keymap.set("n", "<zh>", api.tree.toggle_hidden_filter, opts("Toggle Dotfiles"))
-        vim.keymap.set("n", "U", api.tree.toggle_custom_filter, opts("Toggle Hidden"))
+        vim.keymap.set("n", "I", api.filter.git.ignored.toggle, opts("Toggle Git Ignore"))
+        vim.keymap.set("n", "H", api.filter.dotfiles.toggle, opts("Toggle Dotfiles"))
+        vim.keymap.set("n", "<C-h>", api.filter.dotfiles.toggle, opts("Toggle Dotfiles"))
+        vim.keymap.set("n", "<zh>", api.filter.dotfiles.toggle, opts("Toggle Dotfiles"))
+        vim.keymap.set("n", "U", api.filter.custom.toggle, opts("Toggle Hidden"))
         vim.keymap.set("n", "R", api.tree.reload, opts("Refresh"))
         vim.keymap.set("n", "a", api.fs.create, opts("Create"))
         vim.keymap.set("n", "d", api.fs.remove, opts("Delete"))
@@ -57,8 +57,8 @@ return {
         vim.keymap.set("n", "]c", api.node.navigate.git.next, opts("Next Git"))
         vim.keymap.set("n", "-", api.tree.change_root_to_parent, opts("Up"))
         vim.keymap.set("n", "s", api.node.run.system, opts("Run System"))
-        vim.keymap.set("n", "f", api.live_filter.start, opts("Filter"))
-        vim.keymap.set("n", "F", api.live_filter.clear, opts("Clean Filter"))
+        vim.keymap.set("n", "f", api.filter.live.start, opts("Filter"))
+        vim.keymap.set("n", "F", api.filter.live.clear, opts("Clean Filter"))
         vim.keymap.set("n", "q", api.tree.close, opts("Close"))
         vim.keymap.set("n", "W", api.tree.collapse_all, opts("Collapse"))
         vim.keymap.set("n", "E", api.tree.expand_all, opts("Expand All"))
@@ -97,9 +97,9 @@ return {
       })
 
       require("nvim-tree").setup({
-        sort_by = "case_sensitive",
+        sort = { sorter = "case_sensitive" },
         view = {
-          adaptive_size = true,
+          width = {},
         },
         renderer = {
           group_empty = true,
@@ -109,7 +109,7 @@ return {
         },
         update_focused_file = {
           enable = true,
-          update_cwd = true,
+          update_root = true,
         },
         on_attach = on_attach,
       })

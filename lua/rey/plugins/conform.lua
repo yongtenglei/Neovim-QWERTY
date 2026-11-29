@@ -55,7 +55,7 @@ return {
           end
 
           -- Only conform can take it!
-          return { timeout_ms = 5000, lsp_fallback = false }
+          return { timeout_ms = 5000, lsp_format = "never" }
         end,
       })
     end,

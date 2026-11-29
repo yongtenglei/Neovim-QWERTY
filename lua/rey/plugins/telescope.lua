@@ -39,12 +39,6 @@ return {
             "lazy-lock.json",
             "yarn.lock",
           },
-          pickers = {
-            find_files = {
-              hidden = true,
-            },
-          },
-
           mappings = {
             i = {
               ["<C-j>"] = actions.cycle_history_next,
@@ -97,6 +91,10 @@ return {
               ["D"] = actions.delete_buffer,
             },
           },
+        },
+
+        pickers = {
+          find_files = { hidden = true },
         },
 
         extensions = {

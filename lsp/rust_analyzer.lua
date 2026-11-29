@@ -3,27 +3,25 @@ return {
   cmd = { "rust-analyzer" },
   settings = {
     ["rust-analyzer"] = {
-      checkOnSave = true,
       check = { command = "clippy", features = "all" },
-      assist = {
-        importGranularity = "module",
-        importPrefix = "self",
+      imports = {
+        granularity = { group = "module" },
+        prefix = "self",
       },
       diagnostics = {
         enable = true,
-        enableExperimental = true,
+        experimental = { enable = true },
       },
       cargo = {
-        loadOutDirsFromCheck = true,
         features = "all",
       },
       procMacro = {
         enable = true,
       },
       inlayHints = {
-        chainingHints = true,
-        parameterHints = true,
-        typeHints = true,
+        chainingHints = { enable = true },
+        parameterHints = { enable = true },
+        typeHints = { enable = true },
       },
     },
   },

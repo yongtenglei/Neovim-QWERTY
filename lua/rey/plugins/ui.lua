@@ -74,10 +74,6 @@ return {
         return table.concat(fragments, ", ") .. stacked_functions
       end
 
-      require("symbol-usage").setup({
-        text_format = text_format,
-      })
-
       local function bubble_text_format(symbol)
         local res = {}
 
@@ -225,7 +221,7 @@ return {
 
       require("bufferline").setup({
         options = {
-          number = "none",
+          numbers = "none",
           --number_style = "superscript" | "subscript" | "" | { "none", "subscript" }, -- buffer_id at index 1, ordinal at index 2
           --number_style =  "subscript",
           modified_icon = "✥",
@@ -288,7 +284,7 @@ return {
 
       -- vim.cmd[[autocmd User AlphaReady echo 'ready']]
 
-      alpha.setup(dashboard.opts)
+      alpha.setup(dashboard.config)
 
       dashboard.section.header.val = {
         [[ ...............',,........,;;'............... ]],

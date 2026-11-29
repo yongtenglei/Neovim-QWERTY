@@ -5,8 +5,8 @@ return {
   settings = {
     basedpyright = {
       disableOrganizeImports = true,
-      typeCheckingMode = "off",
       analysis = {
+        typeCheckingMode = "off",
         autoSearchPaths = true,
         autoImportCompletions = true,
         useLibraryCodeForTypes = false,

@@ -13,13 +13,23 @@ return {
     "neovim/nvim-lspconfig",
     dependencies = {
       { "mason-org/mason.nvim", opts = {} },
-      { "mason-org/mason-lspconfig.nvim" },
+      { "mason-org/mason-lspconfig.nvim", opts = { automatic_enable = false } },
       { "WhoIsSethDaniel/mason-tool-installer.nvim" },
-      { "j-hui/fidget.nvim", opts = {} },
+      {
+        "j-hui/fidget.nvim",
+        opts = { notification = { window = { avoid = { "NvimTree" } } } },
+      },
       { "ray-x/lsp_signature.nvim" },
       { "saghen/blink.cmp" },
     },
     config = function()
+      require("lsp_signature").setup({
+        --hint_prefix = "🐼 ",
+        --hint_prefix = "🐧 ",
+        --hint_prefix = "🦔 ",
+        hint_prefix = "🦫 ",
+      })
+
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
         callback = function(event)
@@ -53,50 +63,21 @@ return {
           map("gO", require("telescope.builtin").lsp_document_symbols, "Open Document Symbols")
           map("gW", require("telescope.builtin").lsp_dynamic_workspace_symbols, "Open Workspace Symbols")
 
-          -- This function resolves a difference between neovim nightly (version 0.11) and stable (version 0.10)
-          ---@param client vim.lsp.Client
-          ---@param method vim.lsp.protocol.Method
-          ---@param bufnr? integer some lsp support methods only in specific files
-          ---@return boolean
-          local function client_supports_method(client, method, bufnr)
-            if vim.fn.has("nvim-0.11") == 1 then
-              return client:supports_method(method, bufnr)
-            else
-              return client.supports_method(method, { bufnr = bufnr })
-            end
-          end
-
           local client = vim.lsp.get_client_by_id(event.data.client_id)
-
-          if client and client.server_capabilities.completionProvider then
-            vim.bo[event.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
+          if not client then
+            return
           end
 
-          if client and client.server_capabilities.definitionProvider then
-            vim.bo[event.buf].tagfunc = "v:lua.vim.lsp.tagfunc"
-          end
+          -- Hand formatting stuff to conform.nvim
+          client.server_capabilities.documentFormattingProvider = false
+          client.server_capabilities.documentRangeFormattingProvider = false
 
           --- Disable semantic tokens
-          if client and client.server_capabilities.semanticTokensProvider then
+          if client.server_capabilities.semanticTokensProvider then
             client.server_capabilities.semanticTokensProvider = nil
           end
 
-          --- Signature
-          local signature_setup = {
-            --hint_prefix = "🐼 ",
-            --hint_prefix = "🐧 ",
-            --hint_prefix = "🦔 ",
-            hint_prefix = "🦫 ",
-          }
-          require("lsp_signature").on_attach(signature_setup, event.buf)
-
-          -- Hand formatting stuff to conform.nvim
-          if client then
-            client.server_capabilities.documentFormattingProvider = false
-            client.server_capabilities.documentRangeFormattingProvider = false
-          end
-
-          if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
+          if client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
             local highlight_augroup = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
             vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
               buffer = event.buf,
@@ -119,12 +100,12 @@ return {
             })
           end
 
-          if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
+          if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
             --- Inlay hint
-            vim.lsp.inlay_hint.enable(true, { event.buf })
+            vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
 
             map("<leader>th", function()
-              vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
+              vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }), { bufnr = event.buf })
             end, "[T]oggle Inlay [H]ints")
           end
         end,
@@ -135,22 +116,20 @@ return {
         float = { border = "rounded", source = "if_many" },
         underline = { severity = vim.diagnostic.severity.ERROR },
         update_in_insert = false,
-        signs = vim.g.have_nerd_font
-            and {
-              text = {
-                -- [vim.diagnostic.severity.ERROR] = "󰅚 ",
-                -- [vim.diagnostic.severity.WARN] = "󰀪 ",
-                -- [vim.diagnostic.severity.INFO] = "󰋽 ",
-                -- [vim.diagnostic.severity.HINT] = "󰌶 ",
+        signs = vim.g.have_nerd_font and {
+          text = {
+            -- [vim.diagnostic.severity.ERROR] = "󰅚 ",
+            -- [vim.diagnostic.severity.WARN] = "󰀪 ",
+            -- [vim.diagnostic.severity.INFO] = "󰋽 ",
+            -- [vim.diagnostic.severity.HINT] = "󰌶 ",
 
-                [vim.diagnostic.severity.ERROR] = "",
-                [vim.diagnostic.severity.WARN] = "",
-                [vim.diagnostic.severity.HINT] = "",
-                -- [vim.diagnostic.severity.HINT] = "",
-                [vim.diagnostic.severity.INFO] = "",
-              },
-            }
-          or {},
+            [vim.diagnostic.severity.ERROR] = "",
+            [vim.diagnostic.severity.WARN] = "",
+            [vim.diagnostic.severity.HINT] = "",
+            -- [vim.diagnostic.severity.HINT] = "",
+            [vim.diagnostic.severity.INFO] = "",
+          },
+        } or {},
         virtual_text = {
           source = "if_many",
           spacing = 2,
@@ -173,8 +152,7 @@ return {
         basedpyright = {},
         ruff = {},
         rust_analyzer = {},
-        erlangls = {},
-        -- elp = {},
+        elp = {},
         lua_ls = {},
         cmake = {},
         cssls = {},
@@ -190,86 +168,80 @@ return {
         texlab = {},
       }
 
-      local ensure_installed = vim.tbl_keys(servers or {})
-      vim.list_extend(ensure_installed, {
-        -- vim
-        { "vim-language-server" },
+      -- Neovim's native LSP config: defaults for every server, then per-server
+      -- overrides layered on top of nvim-lspconfig's `lsp/` configs.
+      vim.lsp.config("*", { capabilities = capabilities })
+      for name, server in pairs(servers) do
+        vim.lsp.config(name, server)
+      end
 
-        -- lua
-        { "lua_ls" },
-        { "stylua" },
-        { "luacheck" },
+      local ensure_installed = {
+        -- lsp servers (mason package names)
+        "clangd",
+        "basedpyright",
+        "ruff",
+        "rust-analyzer",
+        "elp",
+        "lua-language-server",
+        "cmake-language-server",
+        "css-lsp",
+        "docker-compose-language-service",
+        "dockerfile-language-server",
+        "gopls",
+        "golangci-lint-langserver",
+        "html-lsp",
+        "json-lsp",
+        "sqlls",
+        "yaml-language-server",
+        "quick-lint-js",
+        "texlab",
+
+        -- vim
+        "vim-language-server",
+        "stylua",
+        "luacheck",
 
         -- golang
-        { "gopls" },
-        { "golangci_lint_ls" },
-        { "gofumpt" },
-        { "gomodifytags" },
-        { "gotests" },
-        { "goimports" },
-        { "golines" },
-        { "impl" },
+        "golangci-lint",
+        "gofumpt",
+        "gomodifytags",
+        "gotests",
+        "goimports",
+        "golines",
+        "impl",
 
         -- python
-        { "black" },
-        { "pylint" },
-        { "isort" },
-        { "mypy" },
-        { "ruff" },
-        { "bandit" },
-        { "basedpyright" },
-
-        -- C/C++
-        { "clangd" },
-        { "cmake" },
+        "black",
+        "pylint",
+        "isort",
+        "mypy",
+        "bandit",
 
         -- bash
-        { "bash-language-server" },
-        { "shellcheck" },
-        { "shfmt" },
+        "bash-language-server",
+        "shellcheck",
+        "shfmt",
 
         -- sql
-        { "sqlls" },
-        { "sql-formatter" },
+        "sql-formatter",
 
         -- front end
-        { "quick_lint_js" },
-        { "cssls" },
-        { "html" },
+        "prettier",
 
-        -- yaml
-        { "yamlls" },
-        { "yamlfmt" },
-
-        -- json
-        { "jsonls" },
-        { "jq" },
+        -- yaml / json
+        "yamlfmt",
+        "jq",
 
         -- markdown
-        { "mdformat" },
-        { "markdownlint" },
-
-        -- latex
-        { "texlab" },
+        "mdformat",
+        "markdownlint",
 
         -- docker
-        { "dockerfile-language-server" },
-        { "docker-compose-language-service" },
-        { "hadolint" },
-      })
+        "hadolint",
+      }
       require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
-      require("mason-lspconfig").setup({
-        ensure_installed = {},
-        automatic_installation = true,
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-            require("lspconfig")[server_name].setup(server)
-          end,
-        },
-      })
+      vim.lsp.enable(vim.tbl_keys(servers))
     end,
   },
 }
