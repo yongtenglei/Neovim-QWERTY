@@ -49,6 +49,17 @@ opt.autoindent = true
 -- Treesitter indentexpr will override both later.
 opt.smartindent = true
 
+-- Persistent undo. Stored under "state" instead of "cache": cache directories
+-- may be purged, which would silently drop undo history.
+opt.undofile = true
+local undodir = vim.fn.stdpath("state") .. "/undo"
+vim.fn.mkdir(undodir, "p")
+opt.undodir = undodir
+
+-- No swap files (kept from the old config). Recovery is impossible, and big
+-- files stay fully in memory.
+opt.swapfile = false
+
 -- Case-insensitive search unless the pattern contains an uppercase letter.
 opt.ignorecase = true
 opt.smartcase = true
