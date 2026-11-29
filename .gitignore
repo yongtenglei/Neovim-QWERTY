@@ -5,3 +5,5 @@ nvim
 
 .tmp/
 spell/
+
+nvim.log
