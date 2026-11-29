@@ -13,6 +13,16 @@ opt.signcolumn = "yes"
 -- Highlight the cursor line. Window-local; redraw is slightly slower.
 opt.cursorline = true
 
+-- Use the system clipboard for the unnamed register.
+-- Requires a working provider (:checkhealth clipboard).
+opt.clipboard = "unnamedplus"
+
+-- Mouse in all modes (old choice; the guide prefers keyboard-only).
+opt.mouse = "a"
+
+-- Hide the -- INSERT --/-- VISUAL -- message; a statusline will show mode.
+opt.showmode = false
+
 -- Show invisible whitespace. listchars keys: eol, tab, space, multispace,
 -- lead, leadmultispace, leadtab, trail, extends, precedes, conceal, nbsp.
 opt.list = true
