@@ -15,6 +15,8 @@ Learning comes before completeness.
 2. For each item explain:
    - what it does and its default;
    - every valid value when it is an enum (`:h '<option>'`);
+   - a concrete example: the keys or command to run and the expected
+     result (for display options, what changes on screen);
    - the tradeoff of the chosen value;
    - evidence: a `:h` tag, a guide section, or `main:<path>`;
    - how to verify it.
