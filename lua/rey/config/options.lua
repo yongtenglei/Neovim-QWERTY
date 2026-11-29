@@ -36,6 +36,10 @@ opt.expandtab = true
 opt.tabstop = 2
 opt.shiftwidth = 2
 
+-- Soft tab stops: <Tab> moves to the next 2-column stop, <BS> reverses it.
+-- 0 disables this; a negative value reuses 'shiftwidth'.
+opt.softtabstop = 2
+
 -- Case-insensitive search unless the pattern contains an uppercase letter.
 opt.ignorecase = true
 opt.smartcase = true
