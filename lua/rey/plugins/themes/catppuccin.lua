@@ -9,8 +9,6 @@ return {
       vim.notify("colorscheme" .. colorscheme .. "not found !")
     end
 
-    -- for CopilotSuggestion
-    vim.cmd("highlight CopilotSuggestion guifg=#555555 ctermfg=8")
 
     require("catppuccin").setup({
       flavour = "mocha", -- Can be one of: latte, frappe, macchiato, mocha

@@ -7,8 +7,6 @@ return {
       vim.notify("colorscheme" .. colorscheme .. "not found !")
     end
 
-    -- for CopilotSuggestion
-    vim.cmd("highlight CopilotSuggestion guifg=#555555 ctermfg=8")
 
     vim.g.solarized_italic_comments = true
     vim.g.solarized_italic_keywords = true

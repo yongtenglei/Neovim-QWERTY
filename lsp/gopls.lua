@@ -9,6 +9,8 @@ return {
       analyses = {
         unusedparams = true,
       },
+      staticcheck = true,
+      gofumpt = true,
     },
     ["ui.inlayhint.hints"] = {
       compositeLiteralFields = true,

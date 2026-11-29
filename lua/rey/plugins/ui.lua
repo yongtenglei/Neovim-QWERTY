@@ -272,9 +272,14 @@ return {
       }
 
       -- Set footer
-      local handle = assert(io.popen("fortune -s"))
-      local fortune = handle:read("*all")
-      handle:close()
+      local fortune = ""
+      if vim.fn.executable("fortune") == 1 then
+        local handle = io.popen("fortune -s")
+        if handle then
+          fortune = handle:read("*all") or ""
+          handle:close()
+        end
+      end
       dashboard.section.footer.val = fortune
       dashboard.section.header.opts.hl = "Title"
       dashboard.section.buttons.opts.hl = "Debug"

@@ -173,6 +173,8 @@ return {
         basedpyright = {},
         ruff = {},
         rust_analyzer = {},
+        erlangls = {},
+        -- elp = {},
         lua_ls = {},
         cmake = {},
         cssls = {},

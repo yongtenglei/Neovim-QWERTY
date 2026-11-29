@@ -13,8 +13,6 @@ return {
     -- Default options:
     vim.o.background = "dark" -- or "light" for light mode
 
-    -- for CopilotSuggestion
-    vim.cmd("highlight CopilotSuggestion guifg=#555555 ctermfg=8")
 
     -- Global Statusline. Note: it works really nice with dimInactive = true
     vim.opt.laststatus = 3

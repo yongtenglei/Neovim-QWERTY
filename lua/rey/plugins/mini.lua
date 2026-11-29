@@ -7,7 +7,9 @@ return {
 
       mini_map.setup()
 
-      mini_map.open()
+      vim.schedule(function()
+        mini_map.open()
+      end)
 
       local opts = { noremap = true, silent = true, desc = "Toggle Mini.Map" }
       vim.keymap.set("n", "<leader>mm", "<cmd>lua MiniMap.toggle()<cr>", opts)

@@ -13,8 +13,6 @@ return {
     -- default options:
     vim.o.background = "dark" -- or "light" for light mode
 
-    -- for copilotsuggestion
-    vim.cmd("highlight copilotsuggestion guifg=#555555 ctermfg=8")
 
     -- default options:
     require("gruvbox").setup({

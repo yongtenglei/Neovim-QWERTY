@@ -39,6 +39,14 @@ return {
           json = { "jq" },
 
           sql = { "sql_formatter" },
+
+          erlang = { "erlfmt" },
+        },
+
+        formatters = {
+          golines = {
+            prepend_args = { "--max-len=120" },
+          },
         },
 
         format_on_save = function(bufnr)

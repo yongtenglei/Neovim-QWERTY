@@ -1,67 +1,70 @@
+local ensure_installed = {
+  "bash",
+  "c",
+  "diff",
+  "lua",
+  "luadoc",
+  "query",
+  "rust",
+  "cmake",
+  "python",
+  "cpp",
+  "css",
+  "gitignore",
+  "go",
+  "gomod",
+  "gosum",
+  "gowork",
+  "comment",
+  "gotmpl",
+  "html",
+  "json",
+  "latex",
+  "make",
+  "markdown",
+  "markdown_inline",
+  "r",
+  "sql",
+  "toml",
+  "vim",
+  "vue",
+  "vimdoc",
+  "yaml",
+  "javascript",
+  "regex",
+  "http",
+}
+
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
-    main = "nvim-treesitter.configs",
-    opts = {
-      ensure_installed = {
-        "bash",
-        "c",
-        "diff",
-        "lua",
-        "luadoc",
-        "query",
-        "rust",
-        "cmake",
-        "python",
-        "cpp",
-        "css",
-        "gitignore",
-        "go",
-        "gomod",
-        "gosum",
-        "gowork",
-        "comment",
-        "gotmpl",
-        "html",
-        "json",
-        "latex",
-        "make",
-        "markdown",
-        "markdown_inline",
-        "r",
-        "sql",
-        "toml",
-        "vim",
-        "vue",
-        "vimdoc",
-        "yaml",
-        "javascript",
-        "regex",
-        "http",
-      },
-      auto_install = true,
-      highlight = {
-        enable = true,
-        additional_vim_regex_highlighting = { "ruby" },
-      },
-      indent = {
-        enable = true,
-        disable = { "ruby" },
-      },
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "<CR>",
-          node_incremental = "<CR>",
-          node_decremental = "<BS>",
-          scope_incremental = "<TAB>",
-        },
-      },
-      autotag = {
-        enable = true,
-      },
-    },
+    branch = "main",
+    lazy = false,
+    build = function()
+      if vim.fn.executable("tree-sitter") == 1 then
+        vim.cmd("TSUpdate")
+      end
+    end,
+    config = function()
+      local treesitter = require("nvim-treesitter")
+      treesitter.setup()
+      if vim.fn.executable("tree-sitter") == 1 then
+        treesitter.install(ensure_installed)
+      end
+
+      local group = vim.api.nvim_create_augroup("rey_treesitter", { clear = true })
+      vim.api.nvim_create_autocmd("FileType", {
+        group = group,
+        callback = function(args)
+          if not pcall(vim.treesitter.start, args.buf) then
+            return
+          end
+          if vim.bo[args.buf].filetype ~= "ruby" then
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end,
+      })
+    end,
   },
   {
     "nvim-treesitter/nvim-treesitter-context",
@@ -82,7 +85,7 @@ return {
       })
     end,
     dependencies = {
-      { "nvim-treesitter/nvim-treesitter" },
+      { "nvim-treesitter/nvim-treesitter", branch = "main" },
     },
   },
   {
@@ -91,6 +94,7 @@ return {
       local rainbow_delimiters = require("rainbow-delimiters")
 
       vim.g.rainbow_delimiters = {
+        blacklist = { "minimap" },
         strategy = {
           [""] = rainbow_delimiters.strategy["global"],
           vim = rainbow_delimiters.strategy["local"],
@@ -118,5 +122,10 @@ return {
       }
     end,
   },
-  { "windwp/nvim-ts-autotag" },
+  {
+    "windwp/nvim-ts-autotag",
+    config = function()
+      require("nvim-ts-autotag").setup()
+    end,
+  },
 }

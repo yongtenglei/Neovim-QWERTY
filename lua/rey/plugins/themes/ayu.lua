@@ -14,8 +14,6 @@ return {
     --vim.o.background = "dark" -- or "light" for light mode
     vim.o.background = "light" -- or "dark" for dark mode
 
-    -- for CopilotSuggestion
-    vim.cmd("highlight CopilotSuggestion guifg=#555555 ctermfg=8")
 
     require("ayu").setup({
       mirage = false, -- Set to `true` to use `mirage` variant instead of `dark` for dark background.

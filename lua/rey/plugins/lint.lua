@@ -7,7 +7,7 @@ return {
       lint.linters_by_ft = {
         python = { "ruff", "bandit", "mypy" },
         markdown = { "markdownlint" },
-        golang = { "golangcilint" },
+        -- golang = { "golangcilint" },
         javascript = { "eslint" },
         html = { "eslint" },
         css = { "stylelint" },
