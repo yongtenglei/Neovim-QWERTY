@@ -154,6 +154,8 @@ return {
         rust_analyzer = {},
         elp = {},
         lua_ls = {},
+        bashls = {},
+        vimls = {},
         cmake = {},
         cssls = {},
         docker_compose_language_service = {},
@@ -216,6 +218,7 @@ return {
         "isort",
         "mypy",
         "bandit",
+        "debugpy",
 
         -- bash
         "bash-language-server",
@@ -224,9 +227,6 @@ return {
 
         -- sql
         "sql-formatter",
-
-        -- front end
-        "prettier",
 
         -- yaml / json
         "yamlfmt",

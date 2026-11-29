@@ -22,8 +22,6 @@ require("lazy").setup({
   require("rey.plugins.conform"),
   require("rey.plugins.blink-cmp"),
 
-  --  require("rey.plugins.themes.everforest"),
-  -- require("rey.plugins.themes.vague"),
   require("rey.plugins.themes.tokyonight"),
 
   require("rey.plugins.todo-comments"),

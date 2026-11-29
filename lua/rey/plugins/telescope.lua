@@ -11,7 +11,6 @@ return {
           return vim.fn.executable("make") == 1
         end,
       },
-      { "nvim-telescope/telescope-ui-select.nvim" },
       { "nvim-tree/nvim-web-devicons", enabled = vim.g.have_nerd_font },
       { "nvim-telescope/telescope-frecency.nvim", version = "*" },
       { "stevearc/aerial.nvim" },
@@ -98,9 +97,6 @@ return {
         },
 
         extensions = {
-          ["ui-select"] = {
-            require("telescope.themes").get_dropdown(),
-          },
           aerial = {
             show_nesting = {
               ["_"] = false,
@@ -112,7 +108,6 @@ return {
       })
 
       pcall(require("telescope").load_extension, "fzf")
-      pcall(require("telescope").load_extension, "ui-select")
       pcall(require("telescope").load_extension, "aerial")
       pcall(require("telescope").load_extension, "frecency")
       pcall(require("telescope").load_extension, "yank_history")

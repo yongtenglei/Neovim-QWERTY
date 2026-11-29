@@ -8,6 +8,7 @@ return {
     { "jay-babu/mason-nvim-dap.nvim" },
 
     { "leoluz/nvim-dap-go" },
+    { "mfussenegger/nvim-dap-python" },
     { "theHamsta/nvim-dap-virtual-text" },
   },
   keys = {
@@ -129,5 +130,10 @@ return {
         detached = vim.fn.has("win32") == 0,
       },
     })
+
+    -- Install python specific config
+    require("dap-python").setup(vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python")
+
+    require("nvim-dap-virtual-text").setup()
   end,
 }

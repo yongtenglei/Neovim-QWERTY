@@ -101,15 +101,44 @@ vim.api.nvim_create_user_command("TrimWhitespace", function()
   trim_trailing_whitespace()
 end, {})
 
-
 local skip_trimming_trailing_whitespace_filetypes = {
   mail = true,
   markdown = true,
   gitcommit = true,
   text = true,
   help = true,
-  [''] = true
+  [""] = true,
 }
+
+-- Built-in commenting (Neovim 0.10+), replaces Comment.nvim
+local function comment_line(pos)
+  local lnum = vim.fn.line(".")
+  local indent = vim.fn.matchstr(vim.fn.getline(lnum), "^\\s*")
+  local cs = vim.bo.commentstring:gsub("%%s", "")
+  if pos == "above" then
+    vim.api.nvim_buf_set_lines(0, lnum - 1, lnum - 1, false, { indent .. cs })
+  elseif pos == "below" then
+    vim.api.nvim_buf_set_lines(0, lnum, lnum, false, { indent .. cs })
+  else
+    local line = vim.fn.getline(lnum)
+    if line:find("%S") then
+      vim.fn.setline(lnum, line .. " " .. cs)
+    end
+  end
+end
+
+vim.keymap.set("n", "<leader>cc", "gcc", { desc = "[C]omment line", remap = true })
+vim.keymap.set("n", "<leader>cu", "gbc", { desc = "[C]omment block", remap = true })
+vim.keymap.set({ "n", "x", "o" }, "<leader>c", "gc", { desc = "[C]omment", remap = true })
+vim.keymap.set("n", "<leader>cO", function()
+  comment_line("above")
+end, { desc = "Comment above" })
+vim.keymap.set("n", "<leader>co", function()
+  comment_line("below")
+end, { desc = "Comment below" })
+vim.keymap.set("n", "<leader>cA", function()
+  comment_line("eol")
+end, { desc = "Comment end of line" })
 
 vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = "*",

@@ -32,7 +32,7 @@ return {
       indent = { enabled = false },
       dashboard = { enabled = false },
       explorer = { enabled = false },
-      picker = { enabled = false },
+      picker = { enabled = true },
       quickfile = { enabled = false },
       scope = { enabled = false },
       words = { enabled = false },

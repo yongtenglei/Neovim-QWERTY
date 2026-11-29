@@ -1,6 +1,14 @@
 vim.o.number = true
 vim.o.relativenumber = true
 
+-- Providers not used
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+
+-- Go templates
+vim.filetype.add({ extension = { gotmpl = "gotmpl" } })
+
 vim.o.mouse = "a"
 
 vim.o.showmode = false
@@ -99,16 +107,6 @@ vim.cmd([[func! CompileRunGcc()
     set splitbelow
     :sp
     :term python3 %
-  elseif &filetype == 'html'
-    silent! exec "!".g:mkdp_browser." % &"
-  elseif &filetype == 'markdown'
-    exec ":MarkdownPreview"
-  elseif &filetype == 'tex'
-    silent! exec "VimtexStop"
-    silent! exec "VimtexCompile"
-  elseif &filetype == 'dart'
-    exec "CocCommand flutter.run -d ".g:flutter_default_device." ".g:flutter_run_args
-    silent! exec "CocCommand flutter.dev.openDevLog"
   elseif &filetype == 'javascript'
     set splitbelow
     :sp
@@ -117,7 +115,22 @@ vim.cmd([[func! CompileRunGcc()
     set splitbelow
     :sp
     :term go run .
-  elseif &filetype == 'plantuml'
-    exec "PlantumlOpen"
   endif
 endfunc]])
+
+-- Restore cursor to last known position (replaces nvim-lastplace)
+vim.api.nvim_create_autocmd("BufReadPost", {
+  group = vim.api.nvim_create_augroup("last-position", { clear = true }),
+  callback = function()
+    local ignore_buftype = { quickfix = true, nofile = true, help = true }
+    local ignore_filetype = { gitcommit = true, gitrebase = true, svn = true, hgcommit = true }
+    if ignore_buftype[vim.bo.buftype] or ignore_filetype[vim.bo.filetype] then
+      return
+    end
+    local mark = vim.api.nvim_buf_get_mark(0, '"')
+    if mark[1] > 0 and mark[1] <= vim.api.nvim_buf_line_count(0) then
+      pcall(vim.api.nvim_win_set_cursor, 0, mark)
+      vim.cmd("normal! zv")
+    end
+  end,
+})
