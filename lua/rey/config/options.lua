@@ -26,6 +26,10 @@ opt.breakindent = true
 -- The guide turns this off for code review; switch to false for that style.
 opt.wrap = true
 
+-- Wrap at word boundaries instead of in the middle of a word.
+-- Only has an effect while 'wrap' is on.
+opt.linebreak = true
+
 -- Case-insensitive search unless the pattern contains an uppercase letter.
 opt.ignorecase = true
 opt.smartcase = true
