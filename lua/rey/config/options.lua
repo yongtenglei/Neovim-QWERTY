@@ -19,7 +19,12 @@ opt.list = true
 opt.listchars = { tab = "▸ ", trail = "▫", nbsp = "␣" }
 
 -- Indent wrapped lines to match the line's own indentation.
+-- Only visible while 'wrap' is on.
 opt.breakindent = true
+
+-- Wrap long lines. Neovim defaults to on, which matches the old config.
+-- The guide turns this off for code review; switch to false for that style.
+opt.wrap = true
 
 -- Case-insensitive search unless the pattern contains an uppercase letter.
 opt.ignorecase = true
