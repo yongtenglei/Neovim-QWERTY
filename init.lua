@@ -4,4 +4,5 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+require("rey.config.options")
 require("rey.config.keymaps")
