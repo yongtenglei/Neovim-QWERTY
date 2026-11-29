@@ -40,6 +40,15 @@ opt.shiftwidth = 2
 -- 0 disables this; a negative value reuses 'shiftwidth'.
 opt.softtabstop = 2
 
+-- Copy the previous line's indentation when opening a new line.
+-- Neovim's default is already on; kept explicit for clarity.
+opt.autoindent = true
+
+-- C-like smart indentation after "{" and before "}".
+-- cindent is intentionally not set: it would override smartindent, and a
+-- Treesitter indentexpr will override both later.
+opt.smartindent = true
+
 -- Case-insensitive search unless the pattern contains an uppercase letter.
 opt.ignorecase = true
 opt.smartcase = true
