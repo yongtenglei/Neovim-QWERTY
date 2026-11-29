@@ -16,3 +16,11 @@ opt.cursorline = true
 -- Case-insensitive search unless the pattern contains an uppercase letter.
 opt.ignorecase = true
 opt.smartcase = true
+
+-- New splits open to the right / below.
+opt.splitright = true
+opt.splitbelow = true
+
+-- Keep context above and below the cursor. 99 is kept from the old config
+-- (the guide uses 10).
+opt.scrolloff = 99
