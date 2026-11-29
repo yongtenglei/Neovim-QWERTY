@@ -23,6 +23,16 @@ opt.mouse = "a"
 -- Hide the -- INSERT --/-- VISUAL -- message; a statusline will show mode.
 opt.showmode = false
 
+-- 24-bit color. Neovim auto-detects truecolor, but setting it explicitly keeps
+-- the intent visible.
+opt.termguicolors = true
+
+-- Default border for every floating window.
+opt.winborder = "rounded"
+
+-- Let the terminal window/tab title show the current file.
+opt.title = true
+
 -- Show invisible whitespace. listchars keys: eol, tab, space, multispace,
 -- lead, leadmultispace, leadtab, trail, extends, precedes, conceal, nbsp.
 opt.list = true
