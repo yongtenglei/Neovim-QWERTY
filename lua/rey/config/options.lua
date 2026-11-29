@@ -13,6 +13,14 @@ opt.signcolumn = "yes"
 -- Highlight the cursor line. Window-local; redraw is slightly slower.
 opt.cursorline = true
 
+-- Show invisible whitespace. listchars keys: eol, tab, space, multispace,
+-- lead, leadmultispace, leadtab, trail, extends, precedes, conceal, nbsp.
+opt.list = true
+opt.listchars = { tab = "▸ ", trail = "▫", nbsp = "␣" }
+
+-- Indent wrapped lines to match the line's own indentation.
+opt.breakindent = true
+
 -- Case-insensitive search unless the pattern contains an uppercase letter.
 opt.ignorecase = true
 opt.smartcase = true
