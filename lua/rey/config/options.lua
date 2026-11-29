@@ -24,3 +24,10 @@ opt.splitbelow = true
 -- Keep context above and below the cursor. 99 is kept from the old config
 -- (the guide uses 10).
 opt.scrolloff = 99
+
+-- Timing in milliseconds.
+-- updatetime: CursorHold delay (swap files are off).
+opt.updatetime = 250
+-- timeoutlen: wait for a mapped sequence; ttimeoutlen: wait for key codes.
+opt.timeoutlen = 300
+opt.ttimeoutlen = 0
