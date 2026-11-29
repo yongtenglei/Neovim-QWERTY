@@ -1,8 +1,5 @@
+-- Neovim entry point. It grows one module at a time.
+-- Leader must be set before any mapping is defined (:h <Leader>).
+
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-
-vim.g.have_nerd_font = true
-
-require("rey.core")
-
-require("rey.lazy")
