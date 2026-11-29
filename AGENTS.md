@@ -1,0 +1,44 @@
+# Neovim config rewrite — interaction contract
+
+## Mission
+Rewrite this config on the `vim-pack` branch so the user **absorbs** every part.
+Learning comes before completeness.
+
+- Old config: `main` branch (`git show main:<path>`); lazy.nvim, deleted here.
+- Guide: <https://www.devas.life/effective-neovim-setup-for-agentic-coding-towards-2027/>
+- Runtime: Neovim 0.12.6, built-in `vim.pack`, no lazy.nvim.
+- Style: `.stylua.toml` (2 spaces); code comments in English, chat in Chinese.
+
+## Interaction contract
+1. **One lesson per turn.** At most ~3 settings or one tiny module. Stop after
+   it and wait for the user before the next lesson.
+2. For each item explain:
+   - what it does and its default;
+   - every valid value when it is an enum (`:h '<option>'`);
+   - the tradeoff of the chosen value;
+   - evidence: a `:h` tag, a guide section, or `main:<path>`;
+   - how to verify it.
+3. **Flag legacy choices.** If an old setting is outdated or not best for
+   Neovim 0.12, say so, show the modern alternative, and let the user decide.
+4. **No guessed claims.** If behavior is not in a primary source, verify it
+   (local docs, plugin source, or web) before writing it.
+5. After a step: `nvim --headless +qa`, `stylua --check`, the targeted check
+   (`maparg`, `:lua print(vim.o.x)`, ...), then one focused commit. Never push.
+
+## Evidence
+- Local runtime docs: `/opt/homebrew/Cellar/neovim/0.12.6/share/nvim/runtime/doc/`
+  (`pack.txt`, `map.txt`, `lua.txt`, `options.txt`, `lsp.txt`).
+- Plugin docs/source: `~/.local/share/nvim/lazy/<plugin>/`.
+- Previous config: `git show main:lua/rey/core/...` and `main:lua/rey/plugins/...`.
+- Guide sections are cited as `guide §<n>`.
+
+## Current layout
+```text
+init.lua                     bootstrap + load order
+lua/rey/config/options.lua   plain options
+lua/rey/config/keymaps.lua   plugin-free keymaps
+```
+
+Planned order: more options → autocmds → first plugin (`vim.pack`) → UI →
+Treesitter → picker → LSP → completion → format/lint → debug → language extras.
+Plugin-backed keymaps go in `lua/rey/plugins/keymaps.lua`, loaded last.
