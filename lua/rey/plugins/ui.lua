@@ -25,7 +25,7 @@ require("lualine").setup({
   },
   sections = {
     lualine_a = { "mode" },
-    lualine_b = { "branch" },
+    lualine_b = { "branch", "diff" },
     lualine_c = { { "filename", path = 3 } },
     lualine_x = { "diagnostics", "encoding", "fileformat", "filetype" },
     lualine_y = { "progress" },
