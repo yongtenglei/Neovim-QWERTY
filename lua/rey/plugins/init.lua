@@ -10,6 +10,7 @@ M.specs = {
   -- One icon source; also mocks nvim-web-devicons for other plugins.
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
+  { src = "https://github.com/lewis6991/gitsigns.nvim" },
 }
 
 function M.setup()
@@ -19,6 +20,7 @@ function M.setup()
 
   -- Group configs run after add() so require() can find the plugins.
   require("rey.plugins.ui")
+  require("rey.plugins.git")
 
   -- Plugin-backed keymaps go last (added in a later lesson).
   -- require("rey.plugins.keymaps")
