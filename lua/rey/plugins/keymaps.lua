@@ -57,6 +57,13 @@ map("n", "<leader>fv", "<cmd>Telescope aerial<CR>", { desc = "Find aerial symbol
 
 map("n", "gb", "<cmd>BufferLinePick<CR>", { desc = "Pick buffer" })
 
+map("n", "]t", function()
+  require("todo-comments").jump_next()
+end, { desc = "Next todo comment" })
+map("n", "[t", function()
+  require("todo-comments").jump_prev()
+end, { desc = "Previous todo comment" })
+
 map("n", "<leader>cf", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format buffer" })

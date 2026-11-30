@@ -27,6 +27,10 @@ M.specs = {
     src = "https://github.com/nvim-treesitter/nvim-treesitter",
     version = "main",
   },
+  {
+    src = "https://github.com/folke/todo-comments.nvim",
+    version = vim.version.range("^1"),
+  },
   { src = "https://github.com/mason-org/mason.nvim" },
   { src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
@@ -91,6 +95,7 @@ function M.setup()
   require("rey.plugins.nvim-surround")
   require("rey.plugins.git")
   require("rey.plugins.treesitter")
+  require("rey.plugins.todo-comments")
   require("rey.plugins.aerial")
   require("rey.plugins.telescope")
   require("rey.plugins.blink")

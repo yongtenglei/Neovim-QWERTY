@@ -17,6 +17,7 @@ lua/rey/plugins/mini-pairs.lua
 lua/rey/plugins/nvim-surround.lua
 lua/rey/plugins/git.lua
 lua/rey/plugins/treesitter.lua
+lua/rey/plugins/todo-comments.lua
 lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
 lua/rey/plugins/blink.lua
@@ -57,6 +58,7 @@ nvim-pack-lock.json
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
 | nvim-treesitter | Parser installation plus Treesitter highlighting/indent (main branch) |
+| todo-comments.nvim | Highlight TODO/FIX/HACK/NOTE comments |
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
 | nvim-lspconfig | Default configurations for language servers |
@@ -109,6 +111,8 @@ pure Find prefix so which-key can label and expand it.
 | n | `gb` | Pick a buffer from the bufferline |
 | n | `]c` | Next git hunk (Vim's `]c` in diff mode) |
 | n | `[c` | Previous git hunk (Vim's `[c` in diff mode) |
+| n | `]t` | Next todo comment |
+| n | `[t` | Previous todo comment |
 | n | `<leader>gb` | Blame current line in a float |
 | n | `<leader>gB` | Blame the buffer in a vertical split |
 | n | `<leader>gs` | Stage the buffer; unstage it when nothing is left |
