@@ -43,7 +43,7 @@ Leader is `<Space>`.
 | n | `<leader>w` | Write buffer |
 | n | `<leader>q` | Quit window |
 | n, t | `<C-t>` | Toggle floating terminal |
-| n | `<leader>gg` | Toggle lazygit in a floating terminal |
+| n | `<leader>gg` | Toggle lazygit in a large floating terminal (95% of the screen) |
 | n | `]c` | Next git hunk (Vim's `]c` in diff mode) |
 | n | `[c` | Previous git hunk (Vim's `[c` in diff mode) |
 | n | `<leader>gb` | Blame current line in a float |

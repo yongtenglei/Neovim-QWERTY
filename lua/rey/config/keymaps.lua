@@ -18,6 +18,7 @@ map({ "n", "t" }, "<C-t>", function()
 end, { desc = "Toggle terminal" })
 
 -- Lazygit in the same floating terminal helper, keyed by command.
+-- It needs the full panel height, so use 95% of the screen.
 map("n", "<leader>gg", function()
-  require("rey.terminal").toggle("lazygit")
+  require("rey.terminal").toggle("lazygit", { width = 0.95, height = 0.95 })
 end, { desc = "Toggle lazygit" })

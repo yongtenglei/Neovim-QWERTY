@@ -20,8 +20,17 @@ local function hide(term)
   term.win = nil
 end
 
-function M.toggle(cmd)
+-- <= 1 means a fraction of the screen; > 1 means absolute cells.
+local function size(value, total)
+  if value <= 1 then
+    return math.floor(total * value)
+  end
+  return math.floor(value)
+end
+
+function M.toggle(cmd, opts)
   cmd = cmd or vim.o.shell
+  opts = opts or {}
   local term = terminals[cmd]
   if not term then
     term = {}
@@ -65,8 +74,8 @@ function M.toggle(cmd)
     return
   end
 
-  local width = math.min(math.max(20, math.floor(vim.o.columns * 0.8)), vim.o.columns - 2)
-  local height = math.min(20, math.max(5, vim.o.lines - 2))
+  local width = math.min(math.max(20, size(opts.width or 0.8, vim.o.columns)), vim.o.columns - 2)
+  local height = math.min(math.max(5, size(opts.height or 20, vim.o.lines)), vim.o.lines - 2)
   term.win = vim.api.nvim_open_win(term.buf, true, {
     relative = "editor",
     width = width,
