@@ -10,6 +10,7 @@ init.lua
 lua/rey/config/options.lua
 lua/rey/config/keymaps.lua
 lua/rey/config/autocmds.lua
+lua/rey/terminal.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/git.lua
@@ -41,6 +42,7 @@ Leader is `<Space>`.
 | n | `<leader><CR>` | Clear search highlight |
 | n | `<leader>w` | Write buffer |
 | n | `<leader>q` | Quit window |
+| n, t | `<C-t>` | Toggle floating terminal |
 | n | `]c` | Next git hunk (Vim's `]c` in diff mode) |
 | n | `[c` | Previous git hunk (Vim's `[c` in diff mode) |
 | n | `<leader>gb` | Blame current line in a float |

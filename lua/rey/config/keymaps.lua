@@ -11,3 +11,8 @@ map("n", "<leader><cr>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight
 
 -- Tradeoff: this shadows the built-in `;` (repeat last f/t search).
 map("n", ";", ":", { desc = "Enter command mode" })
+
+-- Floating terminal, available from Normal and Terminal modes.
+map({ "n", "t" }, "<C-t>", function()
+  require("rey.terminal").toggle()
+end, { desc = "Toggle terminal" })
