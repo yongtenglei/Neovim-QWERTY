@@ -10,6 +10,10 @@ opt.relativenumber = true
 -- Always reserve the sign column, so text does not shift when signs appear.
 opt.signcolumn = "yes"
 
+-- Unified gutter: signs on the left, then a right-aligned line number.
+-- Wrapped/virtual screen lines stay blank so numbers are not repeated.
+opt.statuscolumn = "%s%=%{v:virtnum ~= 0 ? '' : (v:relnum > 0 ? v:relnum : v:lnum)} "
+
 -- Highlight the cursor line. Window-local; redraw is slightly slower.
 opt.cursorline = true
 
