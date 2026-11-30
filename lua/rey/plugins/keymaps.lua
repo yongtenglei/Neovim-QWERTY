@@ -46,13 +46,14 @@ map("n", "<leader>gh", gitsigns.stage_hunk, { desc = "Stage/unstage hunk" })
 -- reset_hunk() restores the hunk from the index, discarding unstaged changes.
 map("n", "<leader>gr", gitsigns.reset_hunk, { desc = "Reset hunk" })
 
--- Telescope. Old <leader>fF (frecency), <leader>fv (aerial) and <leader>fy
--- (yank history) return when those extensions are installed.
+-- Telescope. Old <leader>fv (aerial) and <leader>fy (yank history) return
+-- when those extensions are installed.
 local builtin = require("telescope.builtin")
 
 map("n", "<leader>fh", builtin.help_tags, { desc = "Find help" })
 map("n", "<leader>fk", builtin.keymaps, { desc = "Find keymaps" })
 map("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
+map("n", "<leader>fF", "<cmd>Telescope frecency workspace=CWD<CR>", { desc = "Find files via frecency" })
 map("n", "<leader>fs", builtin.builtin, { desc = "Select Telescope picker" })
 map("n", "<leader>fw", builtin.grep_string, { desc = "Grep current word" })
 map("n", "<leader>fg", builtin.live_grep, { desc = "Live grep" })

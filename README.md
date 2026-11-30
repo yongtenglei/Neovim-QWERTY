@@ -36,6 +36,7 @@ nvim-pack-lock.json
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
+| telescope-frecency.nvim | Frecency-ranked file picker (stable tag) |
 
 ## Keymaps
 
@@ -59,6 +60,7 @@ Leader is `<Space>`.
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |
+| n | `<leader>fF` | Find files via frecency in the current workspace |
 | n | `<leader>fs` | Select a Telescope picker |
 | n | `<leader>fw` | Grep the word under the cursor |
 | n | `<leader>fg` | Live grep |
@@ -72,9 +74,8 @@ Leader is `<Space>`.
 
 Inside Telescope, the previous config's insert/normal mappings are preserved
 (`<C-j>`/`<C-k>` history, `<C-n>`/`<C-p>` selection, `<Tab>` multi-select,
-`<C-q>` to quickfix, `?` for help, and so on). `<leader>fF` (frecency),
-`<leader>fv` (aerial), and `<leader>fy` (yank history) will return with those
-extensions.
+`<C-q>` to quickfix, `?` for help, and so on). `<leader>fv` (aerial) and
+`<leader>fy` (yank history) will return with those extensions.
 
 `;` shadows the built-in `;` (repeat the last `f`/`t` search); remove that
 mapping if you rely on it.

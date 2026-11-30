@@ -14,6 +14,11 @@ M.specs = {
   { src = "https://github.com/nvim-lua/plenary.nvim" },
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
   { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
+  {
+    src = "https://github.com/nvim-telescope/telescope-frecency.nvim",
+    -- Old config used the latest stable tag (version = "*").
+    version = vim.version.range("*"),
+  },
 }
 
 -- Build native plugins after install or update. This must be registered
