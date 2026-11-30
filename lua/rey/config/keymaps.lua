@@ -16,3 +16,8 @@ map("n", ";", ":", { desc = "Enter command mode" })
 map({ "n", "t" }, "<C-t>", function()
   require("rey.terminal").toggle()
 end, { desc = "Toggle terminal" })
+
+-- Lazygit in the same floating terminal helper, keyed by command.
+map("n", "<leader>gg", function()
+  require("rey.terminal").toggle("lazygit")
+end, { desc = "Toggle lazygit" })

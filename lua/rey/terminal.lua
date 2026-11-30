@@ -1,55 +1,73 @@
--- Floating terminal without a plugin. Uses jobstart({ term = true }) because
+-- Floating terminals without a plugin. Uses jobstart({ term = true }) because
 -- termopen() is deprecated (:h deprecated.txt, "termopen()").
 local M = {}
 
-local state = { buf = nil, win = nil }
+-- One terminal per command: vim.o.shell for <C-t>, "lazygit" for <leader>gg.
+local terminals = {}
 
-local function win_valid()
-  return state.win and vim.api.nvim_win_is_valid(state.win)
+local function win_valid(term)
+  return term.win and vim.api.nvim_win_is_valid(term.win)
 end
 
-local function buf_valid()
-  return state.buf and vim.api.nvim_buf_is_valid(state.buf)
+local function buf_valid(term)
+  return term.buf and vim.api.nvim_buf_is_valid(term.buf)
 end
 
-local function hide()
-  if win_valid() then
-    vim.api.nvim_win_hide(state.win)
+local function hide(term)
+  if win_valid(term) then
+    vim.api.nvim_win_hide(term.win)
   end
-  state.win = nil
+  term.win = nil
 end
 
-function M.toggle()
-  if win_valid() then
-    hide()
+function M.toggle(cmd)
+  cmd = cmd or vim.o.shell
+  local term = terminals[cmd]
+  if not term then
+    term = {}
+    terminals[cmd] = term
+  end
+
+  if win_valid(term) then
+    hide(term)
     return
   end
 
-  if not buf_valid() then
-    state.buf = vim.api.nvim_create_buf(false, true)
+  if not buf_valid(term) then
+    term.buf = vim.api.nvim_create_buf(false, true)
     vim.api.nvim_create_autocmd("TermClose", {
-      buffer = state.buf,
+      buffer = term.buf,
       once = true,
       callback = function()
-        hide()
-        state.buf = nil
+        hide(term)
+        if terminals[cmd] == term then
+          terminals[cmd] = nil
+        end
+        local buf = term.buf
+        term.buf = nil
+        vim.schedule(function()
+          if buf and vim.api.nvim_buf_is_valid(buf) then
+            pcall(vim.api.nvim_buf_delete, buf, { force = true })
+          end
+        end)
       end,
     })
-    vim.api.nvim_buf_call(state.buf, function()
-      if vim.fn.jobstart(vim.o.shell, { term = true }) <= 0 then
-        vim.api.nvim_buf_delete(state.buf, { force = true })
-        state.buf = nil
+    vim.api.nvim_buf_call(term.buf, function()
+      if vim.fn.jobstart(cmd, { term = true }) <= 0 then
+        vim.api.nvim_buf_delete(term.buf, { force = true })
+        term.buf = nil
+        terminals[cmd] = nil
       end
     end)
   end
 
-  if not buf_valid() then
+  if not buf_valid(term) then
     return
   end
 
   local width = math.min(math.max(20, math.floor(vim.o.columns * 0.8)), vim.o.columns - 2)
   local height = math.min(20, math.max(5, vim.o.lines - 2))
-  state.win = vim.api.nvim_open_win(state.buf, true, {
+  term.win = vim.api.nvim_open_win(term.buf, true, {
     relative = "editor",
     width = width,
     height = height,
@@ -58,7 +76,7 @@ function M.toggle()
     style = "minimal",
     border = "rounded",
   })
-  vim.wo[state.win].winblend = 3
+  vim.wo[term.win].winblend = 3
   vim.cmd("startinsert")
 end
 
