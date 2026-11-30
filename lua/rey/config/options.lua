@@ -95,6 +95,11 @@ opt.undodir = undodir
 -- files stay fully in memory.
 opt.swapfile = false
 
+-- Keep the write-failure safety net. The guide disables this, but the docs
+-- warn that a failed write followed by exit loses both the original file and
+-- the new contents.
+opt.writebackup = true
+
 -- Preview :substitute effects while typing.
 -- Example: type `:%s/foo/bar/g` and watch the matches change before <CR>;
 -- <Esc> cancels and restores. "nosplit" previews in the buffer; "split" also
@@ -120,6 +125,17 @@ opt.path:append("**")
 
 -- First <Tab>: longest common prefix and menu; later <Tab>s cycle matches.
 opt.wildmode = "longest:full,full"
+
+-- Ignore build artifacts in file-name completion and glob().
+-- Patterns use autocmd wildcard syntax; :set+= is preferred for additions.
+opt.wildignore = {
+  "*/node_modules/*",
+  "*.o",
+  "*.obj",
+  "*.pyc",
+  "*.class",
+  "*.jar",
+}
 
 -- New splits open to the right / below.
 opt.splitright = true
