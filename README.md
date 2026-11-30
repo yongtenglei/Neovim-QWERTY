@@ -45,6 +45,7 @@ nvim-pack-lock.json
 | tokyonight.nvim | Colorscheme (`tokyonight-night`) |
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
+| bufferline.nvim | Buffer tabs with LSP diagnostics and pick mode |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
 | nvim-treesitter | Parser installation plus Treesitter highlighting/indent (main branch) |
@@ -87,6 +88,7 @@ Leader is `<Space>`.
 | n | `<leader>q` | Quit window |
 | n, t | `<C-t>` | Toggle floating terminal |
 | n | `<leader>gg` | Toggle lazygit in a large floating terminal (95% of the screen) |
+| n | `gb` | Pick a buffer from the bufferline |
 | n | `]c` | Next git hunk (Vim's `]c` in diff mode) |
 | n | `[c` | Previous git hunk (Vim's `[c` in diff mode) |
 | n | `<leader>gb` | Blame current line in a float |

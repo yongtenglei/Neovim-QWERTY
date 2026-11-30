@@ -10,6 +10,7 @@ M.specs = {
   -- One icon source; also mocks nvim-web-devicons for other plugins.
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
+  { src = "https://github.com/akinsho/bufferline.nvim" },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/stevearc/aerial.nvim" },
   {

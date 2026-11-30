@@ -55,6 +55,8 @@ local builtin = require("telescope.builtin")
 map("n", "<leader>v", "<cmd>AerialToggle!<CR>", { desc = "Toggle aerial outline" })
 map("n", "<leader>fv", "<cmd>Telescope aerial<CR>", { desc = "Find aerial symbols" })
 
+map("n", "gb", "<cmd>BufferLinePick<CR>", { desc = "Pick buffer" })
+
 map("n", "<leader>f", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format buffer" })
