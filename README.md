@@ -70,7 +70,7 @@ blink.cmp uses its native snippet preset and downloads the prebuilt Rust fuzzy
 library from its release tag; if that fails it falls back to the Lua matcher.
 
 Bufferline shows listed buffers; Incline adds a floating filename label in the
-top-right of each window and hides it when the cursor overlaps.
+top-right of each window, but only when the layout has more than one window.
 
 Conform formats supported filetypes on save; `vim.b.disable_autoformat = true`
 or `vim.g.disable_autoformat = true` disables it. Lint runs on buffer enter,
