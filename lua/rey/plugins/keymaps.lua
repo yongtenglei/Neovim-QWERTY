@@ -45,3 +45,36 @@ map("n", "<leader>gh", gitsigns.stage_hunk, { desc = "Stage/unstage hunk" })
 
 -- reset_hunk() restores the hunk from the index, discarding unstaged changes.
 map("n", "<leader>gr", gitsigns.reset_hunk, { desc = "Reset hunk" })
+
+-- Telescope. Old <leader>fF (frecency), <leader>fv (aerial) and <leader>fy
+-- (yank history) return when those extensions are installed.
+local builtin = require("telescope.builtin")
+
+map("n", "<leader>fh", builtin.help_tags, { desc = "Find help" })
+map("n", "<leader>fk", builtin.keymaps, { desc = "Find keymaps" })
+map("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
+map("n", "<leader>fs", builtin.builtin, { desc = "Select Telescope picker" })
+map("n", "<leader>fw", builtin.grep_string, { desc = "Grep current word" })
+map("n", "<leader>fg", builtin.live_grep, { desc = "Live grep" })
+map("n", "<leader>fr", builtin.resume, { desc = "Resume picker" })
+map("n", "<leader>fd", builtin.diagnostics, { desc = "Diagnostics" })
+map("n", "<leader>fo", builtin.oldfiles, { desc = "Recent files" })
+map("n", "<leader>fb", builtin.buffers, { desc = "Buffers" })
+
+map("n", "<leader>/", function()
+  builtin.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown({
+    winblend = 10,
+    previewer = false,
+  }))
+end, { desc = "Fuzzy search current buffer" })
+
+map("n", "<leader>f/", function()
+  builtin.live_grep({
+    grep_open_files = true,
+    prompt_title = "Live Grep in Open Files",
+  })
+end, { desc = "Live grep open files" })
+
+map("n", "<leader>fn", function()
+  builtin.find_files({ cwd = vim.fn.stdpath("config") })
+end, { desc = "Find Neovim files" })

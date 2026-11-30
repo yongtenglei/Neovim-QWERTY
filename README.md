@@ -14,6 +14,7 @@ lua/rey/terminal.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/git.lua
+lua/rey/plugins/telescope.lua
 lua/rey/plugins/keymaps.lua
 nvim-pack-lock.json
 ```
@@ -31,6 +32,7 @@ nvim-pack-lock.json
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
+| telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 
 ## Keymaps
 
@@ -51,6 +53,25 @@ Leader is `<Space>`.
 | n | `<leader>gs` | Stage the buffer; unstage it when nothing is left |
 | n | `<leader>gh` | Stage or unstage the hunk under the cursor |
 | n | `<leader>gr` | Reset the hunk (discard its unstaged changes) |
+| n | `<leader>fh` | Find help tags |
+| n | `<leader>fk` | Find keymaps |
+| n | `<leader>ff` | Find files |
+| n | `<leader>fs` | Select a Telescope picker |
+| n | `<leader>fw` | Grep the word under the cursor |
+| n | `<leader>fg` | Live grep |
+| n | `<leader>fr` | Resume the last picker |
+| n | `<leader>fd` | Diagnostics |
+| n | `<leader>fo` | Recent files |
+| n | `<leader>fb` | Buffers |
+| n | `<leader>/` | Fuzzy search the current buffer |
+| n | `<leader>f/` | Live grep open files |
+| n | `<leader>fn` | Find Neovim config files |
+
+Inside Telescope, the previous config's insert/normal mappings are preserved
+(`<C-j>`/`<C-k>` history, `<C-n>`/`<C-p>` selection, `<Tab>` multi-select,
+`<C-q>` to quickfix, `?` for help, and so on). `<leader>fF` (frecency),
+`<leader>fv` (aerial), and `<leader>fy` (yank history) will return with those
+extensions.
 
 `;` shadows the built-in `;` (repeat the last `f`/`t` search); remove that
 mapping if you rely on it.

@@ -11,6 +11,8 @@ M.specs = {
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
+  { src = "https://github.com/nvim-lua/plenary.nvim" },
+  { src = "https://github.com/nvim-telescope/telescope.nvim" },
 }
 
 function M.setup()
@@ -21,6 +23,7 @@ function M.setup()
   -- Group configs run after add() so require() can find the plugins.
   require("rey.plugins.ui")
   require("rey.plugins.git")
+  require("rey.plugins.telescope")
 
   -- Plugin-backed keymaps go last.
   require("rey.plugins.keymaps")
