@@ -100,6 +100,12 @@ opt.swapfile = false
 -- the new contents.
 opt.writebackup = true
 
+-- Temporary backups live under state, never next to the edited file.
+-- "//" encodes the full path in the backup name, so names stay unique.
+local backupdir = vim.fn.stdpath("state") .. "/backup//"
+vim.fn.mkdir(backupdir, "p")
+opt.backupdir = backupdir
+
 -- Preview :substitute effects while typing.
 -- Example: type `:%s/foo/bar/g` and watch the matches change before <CR>;
 -- <Esc> cancels and restores. "nosplit" previews in the buffer; "split" also
