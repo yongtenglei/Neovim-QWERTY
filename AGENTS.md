@@ -30,6 +30,9 @@ Learning comes before completeness.
 6. **Show the change.** In the same reply, include the exact code added or
    changed (snippet or diff) plus a one-line summary, so the user does not need
    to open the files.
+7. **Keep README.md in sync.** Every keymap addition, change, or removal must
+   update the keymap table in `README.md` in the same commit. Write `README.md`
+   in English.
 
 ## Evidence
 - Local runtime docs: `/opt/homebrew/Cellar/neovim/0.12.6/share/nvim/runtime/doc/`
