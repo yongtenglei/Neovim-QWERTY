@@ -50,6 +50,11 @@ map("n", "<leader>gr", gitsigns.reset_hunk, { desc = "Reset hunk" })
 -- when those extensions are installed.
 local builtin = require("telescope.builtin")
 
+-- Aerial outline toggle and Telescope symbol picker. The picker needs an LSP
+-- or Treesitter backend; markdown/man work without either.
+map("n", "<leader>v", "<cmd>AerialToggle!<CR>", { desc = "Toggle aerial outline" })
+map("n", "<leader>fv", "<cmd>Telescope aerial<CR>", { desc = "Find aerial symbols" })
+
 map("n", "<leader>fh", builtin.help_tags, { desc = "Find help" })
 map("n", "<leader>fk", builtin.keymaps, { desc = "Find keymaps" })
 map("n", "<leader>ff", builtin.find_files, { desc = "Find files" })

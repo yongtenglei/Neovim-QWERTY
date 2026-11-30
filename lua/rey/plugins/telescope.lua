@@ -75,7 +75,7 @@ telescope.setup({
 
 -- The native fzf sorter is built by the PackChanged hook in init.lua.
 -- pcall keeps startup alive if an extension is unavailable; failures warn.
-for _, ext in ipairs({ "fzf", "frecency" }) do
+for _, ext in ipairs({ "fzf", "frecency", "aerial" }) do
   local ok, err = pcall(telescope.load_extension, ext)
   if not ok then
     vim.notify("telescope: " .. ext .. " extension failed to load: " .. tostring(err), vim.log.levels.WARN)

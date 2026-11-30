@@ -14,6 +14,7 @@ lua/rey/terminal.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/git.lua
+lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
 lua/rey/plugins/keymaps.lua
 nvim-pack-lock.json
@@ -34,6 +35,7 @@ nvim-pack-lock.json
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
+| aerial.nvim | Symbol outline and Telescope symbol picker |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
@@ -60,6 +62,8 @@ Leader is `<Space>`.
 | n | `<leader>gs` | Stage the buffer; unstage it when nothing is left |
 | n | `<leader>gh` | Stage or unstage the hunk under the cursor |
 | n | `<leader>gr` | Reset the hunk (discard its unstaged changes) |
+| n | `<leader>v` | Toggle the aerial symbol outline |
+| n | `<leader>fv` | Find symbols via aerial |
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |
@@ -77,8 +81,11 @@ Leader is `<Space>`.
 
 Inside Telescope, the previous config's insert/normal mappings are preserved
 (`<C-j>`/`<C-k>` history, `<C-n>`/`<C-p>` selection, `<Tab>` multi-select,
-`<C-q>` to quickfix, `?` for help, and so on). `<leader>fv` (aerial) and
-`<leader>fy` (yank history) will return with those extensions.
+`<C-q>` to quickfix, `?` for help, and so on). `<leader>fy` (yank history)
+will return with that extension.
+
+Aerial needs a Treesitter parser or an LSP client for code files. Those arrive
+later in the rewrite; until then it can show Markdown/help symbols.
 
 `;` shadows the built-in `;` (repeat the last `f`/`t` search); remove that
 mapping if you rely on it.
