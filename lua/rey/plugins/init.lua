@@ -22,8 +22,8 @@ function M.setup()
   require("rey.plugins.ui")
   require("rey.plugins.git")
 
-  -- Plugin-backed keymaps go last (added in a later lesson).
-  -- require("rey.plugins.keymaps")
+  -- Plugin-backed keymaps go last.
+  require("rey.plugins.keymaps")
 end
 
 return M
