@@ -44,6 +44,10 @@ opt.pumblend = 10
 -- The duration is controlled by 'matchtime'.
 opt.showmatch = true
 
+-- Matching bracket stays visible for 2 tenths of a second (0.2s).
+-- Note: tenths, not milliseconds.
+opt.matchtime = 2
+
 -- Show invisible whitespace. listchars keys: eol, tab, space, multispace,
 -- lead, leadmultispace, leadtab, trail, extends, precedes, conceal, nbsp.
 opt.list = true
