@@ -3,7 +3,7 @@
 -- Flash yanked text. Defaults: IncSearch highlight, 150 ms, visual yanks
 -- included, macro execution excluded (:h vim.hl.on_yank()).
 vim.api.nvim_create_autocmd("TextYankPost", {
-  group = vim.api.nvim_create_augroup("rey-yank-highlight", { clear = true }),
+  group = vim.api.nvim_create_augroup("yank-highlight", { clear = true }),
   callback = function()
     vim.hl.on_yank()
   end,
@@ -13,7 +13,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 -- The documented pattern waits for FileType, because the filetype is not set
 -- yet at BufReadPost (:h last-position-jump, usr_05.txt:122).
 vim.api.nvim_create_autocmd("BufReadPre", {
-  group = vim.api.nvim_create_augroup("rey-last-position", { clear = true }),
+  group = vim.api.nvim_create_augroup("last-position", { clear = true }),
   callback = function(args)
     vim.api.nvim_create_autocmd("FileType", {
       buffer = args.buf,

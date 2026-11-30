@@ -8,6 +8,7 @@ Learning comes before completeness.
 - Guide: <https://www.devas.life/effective-neovim-setup-for-agentic-coding-towards-2027/>
 - Runtime: Neovim 0.12.6, built-in `vim.pack`, no lazy.nvim.
 - Style: `.stylua.toml` (2 spaces); code comments in English, chat in Chinese.
+- Augroup names carry no project prefix: `yank-highlight`, not `rey-yank-highlight`.
 
 ## Interaction contract
 1. **One lesson per turn.** At most ~3 settings or one tiny module. Stop after
