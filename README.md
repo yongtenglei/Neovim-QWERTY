@@ -17,6 +17,7 @@ lua/rey/plugins/git.lua
 lua/rey/plugins/treesitter.lua
 lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
+lua/rey/plugins/blink.lua
 lua/rey/plugins/lsp.lua
 lua/rey/plugins/keymaps.lua
 lsp/lua_ls.lua
@@ -47,6 +48,7 @@ nvim-pack-lock.json
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
 | nvim-lspconfig | Default configurations for language servers |
+| blink.cmp | Completion, snippets, signature help, and Rust fuzzy matching |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
@@ -56,6 +58,9 @@ runs `:TSUpdate` after the plugin itself is updated.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
+
+blink.cmp uses its native snippet preset and downloads the prebuilt Rust fuzzy
+library from its release tag; if that fails it falls back to the Lua matcher.
 
 The first startup with frecency master migrates `file_frecency.bin` to
 `file_frecency_v2.bin`; the v1 file is kept for rollback.
@@ -106,6 +111,19 @@ Leader is `<Space>`.
 | n | `gt` | Go to type definition |
 | n | `gO` | Document symbols via Telescope |
 | n | `gW` | Workspace symbols via Telescope |
+
+### Completion (insert mode)
+
+| Keys | Action |
+| --- | --- |
+| `<C-l>` | Show menu / show or hide documentation |
+| `<C-e>` | Hide the menu |
+| `<C-n>` / `<C-p>` | Next / previous item, then snippet / fallback |
+| `<Up>` / `<Down>` | Previous / next item |
+| `<Tab>` | Accept selected item, or select and accept the first |
+| `<S-Tab>` | Previous item / previous snippet placeholder |
+| `<C-k>` | Show or hide signature help |
+| `<C-b>` / `<C-f>` | Scroll documentation up / down |
 
 Inside Telescope, the previous config's insert/normal mappings are preserved
 (`<C-j>`/`<C-k>` history, `<C-n>`/`<C-p>` selection, `<Tab>` multi-select,

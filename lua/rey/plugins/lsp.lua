@@ -12,6 +12,11 @@ require("mason-tool-installer").setup({
   auto_update = false,
 })
 
+-- Blink extends the default client capabilities (completion, snippets, docs).
+vim.lsp.config("*", {
+  capabilities = require("blink.cmp").get_lsp_capabilities(),
+})
+
 vim.lsp.enable({
   "lua_ls",
   "gopls",
