@@ -9,6 +9,7 @@ M.specs = {
   { src = "https://github.com/folke/tokyonight.nvim" },
   -- One icon source; also mocks nvim-web-devicons for other plugins.
   { src = "https://github.com/nvim-mini/mini.icons" },
+  { src = "https://github.com/nvim-lualine/lualine.nvim" },
 }
 
 function M.setup()
