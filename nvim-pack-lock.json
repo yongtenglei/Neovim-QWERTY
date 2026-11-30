@@ -58,6 +58,10 @@
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
+    "sqlite.lua": {
+      "rev": "50092d60feb242602d7578398c6eb53b4a8ffe7b",
+      "src": "https://github.com/kkharji/sqlite.lua"
+    },
     "telescope-frecency.nvim": {
       "rev": "2f60a09c5f56fd5a6feaee5efcbf10548f61afde",
       "src": "https://github.com/nvim-telescope/telescope-frecency.nvim"
@@ -73,6 +77,10 @@
     "tokyonight.nvim": {
       "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
       "src": "https://github.com/folke/tokyonight.nvim"
+    },
+    "yanky.nvim": {
+      "rev": "edcbe0f6d693b9e7860626094f886a2d79cfe63b",
+      "src": "https://github.com/gbprod/yanky.nvim"
     }
   }
 }

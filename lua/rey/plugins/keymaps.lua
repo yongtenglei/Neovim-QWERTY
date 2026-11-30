@@ -76,6 +76,7 @@ map("n", "<leader>fr", builtin.resume, { desc = "Resume picker" })
 map("n", "<leader>fd", builtin.diagnostics, { desc = "Diagnostics" })
 map("n", "<leader>fo", builtin.oldfiles, { desc = "Recent files" })
 map("n", "<leader>fb", builtin.buffers, { desc = "Buffers" })
+map("n", "<leader>fy", "<cmd>Telescope yank_history<CR>", { desc = "Yank history" })
 
 map("n", "<leader>/", function()
   builtin.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown({

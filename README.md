@@ -22,6 +22,7 @@ lua/rey/plugins/lsp.lua
 lua/rey/plugins/conform.lua
 lua/rey/plugins/lint.lua
 lua/rey/plugins/diagnostics.lua
+lua/rey/plugins/yanky.lua
 lua/rey/plugins/keymaps.lua
 lsp/lua_ls.lua
 lsp/gopls.lua
@@ -56,6 +57,8 @@ nvim-pack-lock.json
 | blink.cmp | Completion, snippets, signature help, and Rust fuzzy matching |
 | conform.nvim | Formatting on save and on demand |
 | nvim-lint | Filetype-based linting after edits and writes |
+| yanky.nvim | Persistent yank ring, SQLite storage |
+| sqlite.lua | SQLite bindings for yanky |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
@@ -115,6 +118,7 @@ Leader is `<Space>`.
 | n | `<leader>fd` | Diagnostics |
 | n | `<leader>fo` | Recent files |
 | n | `<leader>fb` | Buffers |
+| n | `<leader>fy` | Open yank history |
 | n | `<leader>/` | Fuzzy search the current buffer |
 | n | `<leader>f/` | Live grep open files |
 | n | `<leader>fn` | Find Neovim config files |
@@ -145,8 +149,7 @@ Leader is `<Space>`.
 
 Inside Telescope, the previous config's insert/normal mappings are preserved
 (`<C-j>`/`<C-k>` history, `<C-n>`/`<C-p>` selection, `<Tab>` multi-select,
-`<C-q>` to quickfix, `?` for help, and so on). `<leader>fy` (yank history)
-will return with that extension.
+`<C-q>` to quickfix, `?` for help, and so on).
 
 Aerial uses Treesitter when the filetype has a parser. LSP clients now provide
 definitions, references, symbols, diagnostics, and rename for the configured
