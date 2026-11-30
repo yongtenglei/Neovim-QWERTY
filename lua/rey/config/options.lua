@@ -157,3 +157,8 @@ opt.updatetime = 250
 -- timeoutlen: wait for a mapped sequence; ttimeoutlen: wait for key codes.
 opt.timeoutlen = 300
 opt.ttimeoutlen = 0
+
+-- Neovim 0.12 ui2: floating messages and command line. cmdheight=0 lets
+-- tiny-cmdline own the command line instead of reserving a bottom row.
+opt.cmdheight = 0
+require("vim._core.ui2").enable({})

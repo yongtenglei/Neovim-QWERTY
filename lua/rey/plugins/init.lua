@@ -14,6 +14,7 @@ M.specs = {
     src = "https://github.com/lukas-reineke/indent-blankline.nvim",
     version = vim.version.range("^3"),
   },
+  { src = "https://github.com/rachartier/tiny-cmdline.nvim" },
   {
     src = "https://github.com/kylechui/nvim-surround",
     version = vim.version.range("^4"),
@@ -111,6 +112,7 @@ function M.setup()
   require("rey.plugins.lint")
   require("rey.plugins.diagnostics")
   require("rey.plugins.which-key")
+  require("rey.plugins.tiny-cmdline")
 
   -- Plugin-backed keymaps go last.
   require("rey.plugins.keymaps")

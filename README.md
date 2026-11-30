@@ -29,6 +29,7 @@ lua/rey/plugins/diagnostics.lua
 lua/rey/plugins/yanky.lua
 lua/rey/plugins/oil.lua
 lua/rey/plugins/which-key.lua
+lua/rey/plugins/tiny-cmdline.lua
 lua/rey/plugins/keymaps.lua
 lsp/lua_ls.lua
 lsp/gopls.lua
@@ -71,6 +72,7 @@ nvim-pack-lock.json
 | sqlite.lua | SQLite bindings for yanky |
 | oil.nvim | File explorer as an editable directory buffer |
 | which-key.nvim | Keymap discovery popup with labeled groups |
+| tiny-cmdline.nvim | Floating ui2 command line, 20% from the top |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
@@ -98,6 +100,10 @@ The first startup with frecency master migrates `file_frecency.bin` to
 ## Keymaps
 
 Leader is `<Space>`.
+
+Neovim 0.12 `ui2` is enabled with `cmdheight=0`; tiny-cmdline renders `:`
+commands as a centered floating window 20% from the top, aligned with blink's
+completion menu.
 
 Formatting is `<leader>cf` (Code → Format). The old `<leader>f` key is now a
 pure Find prefix so which-key can label and expand it.
