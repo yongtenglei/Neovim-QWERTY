@@ -35,9 +35,9 @@ local function select_scope(target)
   end
 end
 
-map("x", "<CR>", function()
+map({ "n", "x" }, "<CR>", function()
   select_scope("parent")
 end, { desc = "Expand selection" })
-map("x", "<BS>", function()
+map({ "n", "x" }, "<BS>", function()
   select_scope("child")
 end, { desc = "Shrink selection" })
