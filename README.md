@@ -46,6 +46,7 @@ nvim-pack-lock.json
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
 | bufferline.nvim | Buffer tabs with LSP diagnostics and pick mode |
+| incline.nvim | Floating filename labels in each window |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
 | nvim-treesitter | Parser installation plus Treesitter highlighting/indent (main branch) |
@@ -67,6 +68,9 @@ enabled with `vim.lsp.enable`.
 
 blink.cmp uses its native snippet preset and downloads the prebuilt Rust fuzzy
 library from its release tag; if that fails it falls back to the Lua matcher.
+
+Bufferline shows listed buffers; Incline adds a floating filename label in the
+top-right of each window and hides it when the cursor overlaps.
 
 Conform formats supported filetypes on save; `vim.b.disable_autoformat = true`
 or `vim.g.disable_autoformat = true` disables it. Lint runs on buffer enter,

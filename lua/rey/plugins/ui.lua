@@ -63,3 +63,27 @@ require("bufferline").setup({
 })
 
 vim.opt.showtabline = 2
+
+-- Floating filename labels in the top-right corner of each window. Hidden on
+-- the cursor line via the "smart" overlap check.
+require("incline").setup({
+  window = {
+    margin = { vertical = 0, horizontal = 1 },
+    zindex = 10,
+  },
+  hide = {
+    cursorline = "smart",
+  },
+  render = function(props)
+    local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(props.buf), ":t")
+    if filename == "" then
+      filename = "[No Name]"
+    end
+    if vim.bo[props.buf].modified then
+      filename = "[+] " .. filename
+    end
+
+    local icon, hl = MiniIcons.get("file", filename)
+    return { { icon, group = hl }, { " " }, { filename } }
+  end,
+})
