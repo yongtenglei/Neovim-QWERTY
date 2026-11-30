@@ -35,9 +35,86 @@ local function select_scope(target)
   end
 end
 
+local function node_key(node)
+  local row1, col1, row2, col2 = node:range()
+  return table.concat({ node:type(), row1, col1, row2, col2 }, ":")
+end
+
+local function selected_range()
+  local pos1, pos2 = vim.fn.getpos("v"), vim.fn.getpos(".")
+  if pos1[2] > pos2[2] or (pos1[2] == pos2[2] and pos1[3] > pos2[3]) then
+    pos1, pos2 = pos2, pos1
+  end
+  if pos2[3] == #vim.fn.getline(pos2[2]) + 1 then
+    pos2[2], pos2[3] = pos2[2] + 1, 0
+  else
+    local r = vim.fn.getregionpos(pos2, pos2, { exclusive = false })
+    pos2 = r[#r][2]
+  end
+  return { pos1[2] - 1, pos1[3] - 1, pos2[2] - 1, pos2[3] }
+end
+
+-- Tab jumps to the enclosing locals.scm scope (function, block, ...), matching
+-- the old nvim-treesitter scope_incremental behavior. Fall back to one parent
+-- node when the language has no locals query or no enclosing scope.
+local function select_scope_node()
+  local parser = vim.treesitter.get_parser(0, nil, { error = false })
+  if not parser then
+    pcall(vim.lsp.buf.selection_range, 1)
+    return
+  end
+
+  local query = vim.treesitter.query.get(parser:lang(), "locals")
+  local range = selected_range()
+  local node = query and parser:named_node_for_range(range, { ignore_injections = false })
+  if not node then
+    node = vim.treesitter.get_node({ bufnr = 0, pos = { range[1], range[2] } })
+  end
+  if not query or not node then
+    vim.treesitter.select("parent", 1)
+    return
+  end
+
+  local scopes = {}
+  for id, scope in query:iter_captures(parser:parse()[1]:root(), 0, 0, -1) do
+    if query.captures[id] == "local.scope" then
+      scopes[node_key(scope)] = true
+    end
+  end
+
+  local exact = vim.deep_equal(range, { node:range() })
+  -- A partial selection needs one extra step to select its containing node.
+  local extra = exact and 0 or 1
+
+  if scopes[node_key(node)] then
+    if exact then
+      -- Already on a scope: move to the next outer scope.
+      node = node:parent()
+    else
+      -- The selection is inside a scope node: jump to that scope.
+      vim.treesitter.select("parent", 1)
+      return
+    end
+  else
+    node = node:parent()
+  end
+
+  local count = 1
+  while node do
+    if scopes[node_key(node)] then
+      vim.treesitter.select("parent", count + extra)
+      return
+    end
+    node, count = node:parent(), count + 1
+  end
+
+  vim.treesitter.select("parent", 1)
+end
+
 map({ "n", "x" }, "<CR>", function()
   select_scope("parent")
 end, { desc = "Expand selection" })
 map({ "n", "x" }, "<BS>", function()
   select_scope("child")
 end, { desc = "Shrink selection" })
+map("x", "<Tab>", select_scope_node, { desc = "Expand selection to scope" })

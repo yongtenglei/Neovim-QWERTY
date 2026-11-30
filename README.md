@@ -165,6 +165,7 @@ pure Find prefix so which-key can label and expand it.
 | --- | --- | --- |
 | n, x | `<CR>` | Start/expand selection to the parent Treesitter node (LSP fallback) |
 | n, x | `<BS>` | Shrink selection to the child Treesitter node (LSP fallback) |
+| x | `<Tab>` | Expand selection to the enclosing locals.scm scope |
 
 ### Surround (plugin defaults)
 
