@@ -20,7 +20,9 @@ nvim-pack-lock.json
 ```
 
 - `config/` is plugin-free: options, keymaps, autocmds.
-- `plugins/init.lua` declares the `vim.pack` specs and loads group configs.
+- `plugins/init.lua` declares the `vim.pack` specs and loads group configs. Its
+  `PackChanged` hook runs `make` after installing or updating
+  `telescope-fzf-native.nvim`.
 - `plugins/keymaps.lua` is loaded last, after every plugin config.
 - `nvim-pack-lock.json` pins plugin revisions and is tracked in git.
 
@@ -33,6 +35,7 @@ nvim-pack-lock.json
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
+| telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 
 ## Keymaps
 

@@ -1,8 +1,9 @@
 -- Picker group: telescope. Keeps the previous config's mappings so muscle
 -- memory survives the rewrite.
 local actions = require("telescope.actions")
+local telescope = require("telescope")
 
-require("telescope").setup({
+telescope.setup({
   defaults = {
     prompt_prefix = " ",
     selection_caret = " ",
@@ -71,3 +72,10 @@ require("telescope").setup({
     find_files = { hidden = true },
   },
 })
+
+-- The native fzf sorter is built by the PackChanged hook in init.lua.
+-- pcall keeps startup alive if the C toolchain is missing; the hook warns.
+local ok, err = pcall(telescope.load_extension, "fzf")
+if not ok then
+  vim.notify("telescope: fzf extension failed to load: " .. tostring(err), vim.log.levels.WARN)
+end

@@ -13,7 +13,27 @@ M.specs = {
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/nvim-lua/plenary.nvim" },
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
+  { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
 }
+
+-- Build native plugins after install or update. This must be registered
+-- before vim.pack.add(), otherwise the first install would skip the build.
+-- :h PackChanged
+local function on_pack_changed(ev)
+  if ev.data.spec.name ~= "telescope-fzf-native.nvim" then
+    return
+  end
+  if ev.data.kind ~= "install" and ev.data.kind ~= "update" then
+    return
+  end
+
+  local result = vim.system({ "make" }, { cwd = ev.data.path }):wait()
+  if result.code ~= 0 then
+    vim.notify("telescope-fzf-native build failed:\n" .. (result.stderr or ""), vim.log.levels.ERROR)
+  end
+end
+
+vim.api.nvim_create_autocmd("PackChanged", { callback = on_pack_changed })
 
 function M.setup()
   -- confirm = false: install without the interactive prompt. The spec list is
