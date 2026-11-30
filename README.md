@@ -13,6 +13,7 @@ lua/rey/config/autocmds.lua
 lua/rey/terminal.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
+lua/rey/plugins/mini-pairs.lua
 lua/rey/plugins/git.lua
 lua/rey/plugins/treesitter.lua
 lua/rey/plugins/aerial.lua
@@ -47,6 +48,7 @@ nvim-pack-lock.json
 | --- | --- |
 | tokyonight.nvim | Colorscheme (`tokyonight-night`) |
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
+| mini.pairs | Auto-pairs in insert and command mode |
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
 | bufferline.nvim | Buffer tabs with LSP diagnostics and pick mode |
 | incline.nvim | Floating filename labels in each window |
