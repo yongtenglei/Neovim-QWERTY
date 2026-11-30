@@ -36,7 +36,10 @@ nvim-pack-lock.json
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
-| telescope-frecency.nvim | Frecency-ranked file picker (stable tag) |
+| telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
+
+The first startup with frecency master migrates `file_frecency.bin` to
+`file_frecency_v2.bin`; the v1 file is kept for rollback.
 
 ## Keymaps
 
