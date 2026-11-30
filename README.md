@@ -147,6 +147,21 @@ Leader is `<Space>`.
 | `<C-k>` | Show or hide signature help |
 | `<C-b>` / `<C-f>` | Scroll documentation up / down |
 
+### Yank ring
+
+| Mode | Keys | Action |
+| --- | --- | --- |
+| n, x | `p` | Put after the cursor from the yank ring |
+| n, x | `P` | Put before the cursor from the yank ring |
+| n, x | `gp` | Put after and leave the cursor after the text |
+| n, x | `gP` | Put before and leave the cursor after the text |
+| n | `<C-p>` | Replace the last put with the previous ring entry |
+| n | `<C-n>` | Replace the last put with the next ring entry |
+
+`p`/`P` now use yanky's ring instead of the default register. After a put, use
+`<C-p>`/`<C-n>` to swap the inserted text for another history entry; editing or
+moving cancels cycling.
+
 Inside Telescope, the previous config's insert/normal mappings are preserved
 (`<C-j>`/`<C-k>` history, `<C-n>`/`<C-p>` selection, `<Tab>` multi-select,
 `<C-q>` to quickfix, `?` for help, and so on).

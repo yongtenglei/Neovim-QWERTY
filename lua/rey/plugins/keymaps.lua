@@ -78,6 +78,15 @@ map("n", "<leader>fo", builtin.oldfiles, { desc = "Recent files" })
 map("n", "<leader>fb", builtin.buffers, { desc = "Buffers" })
 map("n", "<leader>fy", "<cmd>Telescope yank_history<CR>", { desc = "Yank history" })
 
+-- Yank ring puts. p/P now use yanky instead of the default register; after a
+-- put, <C-p>/<C-n> replace it with the previous/next history entry.
+map({ "n", "x" }, "p", "<Plug>(YankyPutAfter)", { desc = "Put yanked text after" })
+map({ "n", "x" }, "P", "<Plug>(YankyPutBefore)", { desc = "Put yanked text before" })
+map({ "n", "x" }, "gp", "<Plug>(YankyGPutAfter)", { desc = "Put after and keep cursor after" })
+map({ "n", "x" }, "gP", "<Plug>(YankyGPutBefore)", { desc = "Put before and keep cursor after" })
+map("n", "<C-p>", "<Plug>(YankyPreviousEntry)", { desc = "Previous yank ring entry" })
+map("n", "<C-n>", "<Plug>(YankyNextEntry)", { desc = "Next yank ring entry" })
+
 map("n", "<leader>/", function()
   builtin.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown({
     winblend = 10,
