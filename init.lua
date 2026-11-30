@@ -7,3 +7,5 @@ vim.g.maplocalleader = " "
 require("rey.config.options")
 require("rey.config.keymaps")
 require("rey.config.autocmds")
+
+require("rey.plugins").setup()

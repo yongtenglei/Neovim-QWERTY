@@ -1,0 +1,24 @@
+-- Plugin registry. Each entry is a vim.pack.Spec (:h vim.pack.Spec).
+-- Plugins install into stdpath("data")/site/pack/core/opt; resolved revisions
+-- are recorded in stdpath("config")/nvim-pack-lock.json (tracked in git).
+
+local M = {}
+
+M.specs = {
+  -- Old config's colorscheme, kept as the first plugin.
+  { src = "https://github.com/folke/tokyonight.nvim" },
+}
+
+function M.setup()
+  -- confirm = false: install without the interactive prompt. The spec list is
+  -- part of the config, so it is already reviewed.
+  vim.pack.add(M.specs, { confirm = false })
+
+  -- Group configs run after add() so require() can find the plugins.
+  require("rey.plugins.ui")
+
+  -- Plugin-backed keymaps go last (added in a later lesson).
+  -- require("rey.plugins.keymaps")
+end
+
+return M
