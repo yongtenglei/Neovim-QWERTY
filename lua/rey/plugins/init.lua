@@ -12,6 +12,10 @@ M.specs = {
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/stevearc/aerial.nvim" },
+  {
+    src = "https://github.com/nvim-treesitter/nvim-treesitter",
+    version = "main",
+  },
   { src = "https://github.com/nvim-lua/plenary.nvim" },
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
   { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
@@ -26,16 +30,28 @@ M.specs = {
 -- before vim.pack.add(), otherwise the first install would skip the build.
 -- :h PackChanged
 local function on_pack_changed(ev)
-  if ev.data.spec.name ~= "telescope-fzf-native.nvim" then
-    return
-  end
-  if ev.data.kind ~= "install" and ev.data.kind ~= "update" then
+  local name, kind = ev.data.spec.name, ev.data.kind
+
+  if name == "telescope-fzf-native.nvim" then
+    if kind ~= "install" and kind ~= "update" then
+      return
+    end
+    local result = vim.system({ "make" }, { cwd = ev.data.path }):wait()
+    if result.code ~= 0 then
+      vim.notify("telescope-fzf-native build failed:\n" .. (result.stderr or ""), vim.log.levels.ERROR)
+    end
     return
   end
 
-  local result = vim.system({ "make" }, { cwd = ev.data.path }):wait()
-  if result.code ~= 0 then
-    vim.notify("telescope-fzf-native build failed:\n" .. (result.stderr or ""), vim.log.levels.ERROR)
+  -- Parser revisions are tied to the plugin revision. During PackChanged the
+  -- plugin may not be loaded yet, so defer the command.
+  if name == "nvim-treesitter" and kind == "update" then
+    vim.schedule(function()
+      local ok, err = pcall(vim.cmd, "TSUpdate")
+      if not ok then
+        vim.notify("nvim-treesitter: TSUpdate failed: " .. tostring(err), vim.log.levels.WARN)
+      end
+    end)
   end
 end
 
@@ -49,6 +65,7 @@ function M.setup()
   -- Group configs run after add() so require() can find the plugins.
   require("rey.plugins.ui")
   require("rey.plugins.git")
+  require("rey.plugins.treesitter")
   require("rey.plugins.aerial")
   require("rey.plugins.telescope")
 

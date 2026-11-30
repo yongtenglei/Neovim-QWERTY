@@ -14,6 +14,7 @@ lua/rey/terminal.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/git.lua
+lua/rey/plugins/treesitter.lua
 lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
 lua/rey/plugins/keymaps.lua
@@ -36,9 +37,13 @@ nvim-pack-lock.json
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
+| nvim-treesitter | Parser installation plus Treesitter highlighting/indent (main branch) |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
+
+`nvim-treesitter` installs its parser list on first start. A `PackChanged` hook
+runs `:TSUpdate` after the plugin itself is updated.
 
 The first startup with frecency master migrates `file_frecency.bin` to
 `file_frecency_v2.bin`; the v1 file is kept for rollback.
@@ -84,8 +89,8 @@ Inside Telescope, the previous config's insert/normal mappings are preserved
 `<C-q>` to quickfix, `?` for help, and so on). `<leader>fy` (yank history)
 will return with that extension.
 
-Aerial needs a Treesitter parser or an LSP client for code files. Those arrive
-later in the rewrite; until then it can show Markdown/help symbols.
+Aerial uses Treesitter when the filetype has a parser, so it works for code
+after the parsers finish installing. LSP arrives later in the rewrite.
 
 `;` shadows the built-in `;` (repeat the last `f`/`t` search); remove that
 mapping if you rely on it.
