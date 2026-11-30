@@ -10,6 +10,10 @@ M.specs = {
   -- One icon source; also mocks nvim-web-devicons for other plugins.
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/nvim-mini/mini.pairs" },
+  {
+    src = "https://github.com/kylechui/nvim-surround",
+    version = vim.version.range("^4"),
+  },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
   { src = "https://github.com/akinsho/bufferline.nvim" },
   { src = "https://github.com/b0o/incline.nvim" },
@@ -84,6 +88,7 @@ function M.setup()
   -- Group configs run after add() so require() can find the plugins.
   require("rey.plugins.ui")
   require("rey.plugins.mini-pairs")
+  require("rey.plugins.nvim-surround")
   require("rey.plugins.git")
   require("rey.plugins.treesitter")
   require("rey.plugins.aerial")

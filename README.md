@@ -14,6 +14,7 @@ lua/rey/terminal.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/mini-pairs.lua
+lua/rey/plugins/nvim-surround.lua
 lua/rey/plugins/git.lua
 lua/rey/plugins/treesitter.lua
 lua/rey/plugins/aerial.lua
@@ -49,6 +50,7 @@ nvim-pack-lock.json
 | tokyonight.nvim | Colorscheme (`tokyonight-night`) |
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | mini.pairs | Auto-pairs in insert and command mode |
+| nvim-surround | Add, delete, and change surrounding delimiters |
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
 | bufferline.nvim | Buffer tabs with LSP diagnostics and pick mode |
 | incline.nvim | Floating filename labels in each window |
@@ -143,6 +145,16 @@ pure Find prefix so which-key can label and expand it.
 | n | `gt` | Go to type definition |
 | n | `gO` | Document symbols via Telescope |
 | n | `gW` | Workspace symbols via Telescope |
+
+### Surround (plugin defaults)
+
+| Mode | Keys | Action |
+| --- | --- | --- |
+| n | `ys{motion}{char}` | Surround a motion or text object |
+| n | `ds{char}` | Delete the surrounding pair |
+| n | `cs{target}{replacement}` | Change the surrounding pair |
+| x | `S{char}` | Surround the visual selection |
+| i | `<C-g>s{char}` | Surround at the cursor in insert mode |
 
 ### Completion (insert mode)
 
