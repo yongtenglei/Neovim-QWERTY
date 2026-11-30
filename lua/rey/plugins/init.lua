@@ -11,6 +11,10 @@ M.specs = {
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/nvim-mini/mini.pairs" },
   {
+    src = "https://github.com/lukas-reineke/indent-blankline.nvim",
+    version = vim.version.range("^3"),
+  },
+  {
     src = "https://github.com/kylechui/nvim-surround",
     version = vim.version.range("^4"),
   },
@@ -92,6 +96,7 @@ function M.setup()
   -- Group configs run after add() so require() can find the plugins.
   require("rey.plugins.ui")
   require("rey.plugins.mini-pairs")
+  require("rey.plugins.indent")
   require("rey.plugins.nvim-surround")
   require("rey.plugins.git")
   require("rey.plugins.treesitter")

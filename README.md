@@ -14,6 +14,7 @@ lua/rey/terminal.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/mini-pairs.lua
+lua/rey/plugins/indent.lua
 lua/rey/plugins/nvim-surround.lua
 lua/rey/plugins/git.lua
 lua/rey/plugins/treesitter.lua
@@ -51,6 +52,7 @@ nvim-pack-lock.json
 | tokyonight.nvim | Colorscheme (`tokyonight-night`) |
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | mini.pairs | Auto-pairs in insert and command mode |
+| indent-blankline.nvim | Rainbow indent guides (`▎`) |
 | nvim-surround | Add, delete, and change surrounding delimiters |
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
 | bufferline.nvim | Buffer tabs with LSP diagnostics and pick mode |
