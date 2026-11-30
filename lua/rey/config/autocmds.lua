@@ -1,0 +1,38 @@
+-- Autocmds with no plugin dependency.
+
+-- Flash yanked text. Defaults: IncSearch highlight, 150 ms, visual yanks
+-- included, macro execution excluded (:h vim.hl.on_yank()).
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = vim.api.nvim_create_augroup("rey-yank-highlight", { clear = true }),
+  callback = function()
+    vim.hl.on_yank()
+  end,
+})
+
+-- Restore the cursor to the last known position.
+-- The documented pattern waits for FileType, because the filetype is not set
+-- yet at BufReadPost (:h last-position-jump, usr_05.txt:122).
+vim.api.nvim_create_autocmd("BufReadPre", {
+  group = vim.api.nvim_create_augroup("rey-last-position", { clear = true }),
+  callback = function(args)
+    vim.api.nvim_create_autocmd("FileType", {
+      buffer = args.buf,
+      once = true,
+      callback = function()
+        local buf = args.buf
+        local ft = vim.bo[buf].filetype
+        if vim.bo[buf].buftype ~= "" or vim.wo.diff then
+          return
+        end
+        if ft:match("commit") or ft == "gitrebase" or ft == "xxd" then
+          return
+        end
+        local mark = vim.api.nvim_buf_get_mark(buf, '"')
+        if mark[1] > 0 and mark[1] <= vim.api.nvim_buf_line_count(buf) then
+          pcall(vim.api.nvim_win_set_cursor, 0, mark)
+          vim.cmd("normal! zv")
+        end
+      end,
+    })
+  end,
+})
