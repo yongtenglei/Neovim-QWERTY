@@ -27,6 +27,9 @@ Learning comes before completeness.
    (local docs, plugin source, or web) before writing it.
 5. After a step: `nvim --headless +qa`, `stylua --check`, the targeted check
    (`maparg`, `:lua print(vim.o.x)`, ...), then one focused commit. Never push.
+6. **Show the change.** In the same reply, include the exact code added or
+   changed (snippet or diff) plus a one-line summary, so the user does not need
+   to open the files.
 
 ## Evidence
 - Local runtime docs: `/opt/homebrew/Cellar/neovim/0.12.6/share/nvim/runtime/doc/`
