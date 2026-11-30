@@ -84,6 +84,7 @@ map("n", "<leader>fd", builtin.diagnostics, { desc = "Diagnostics" })
 map("n", "<leader>fo", builtin.oldfiles, { desc = "Recent files" })
 map("n", "<leader>fb", builtin.buffers, { desc = "Buffers" })
 map("n", "<leader>fy", "<cmd>Telescope yank_history<CR>", { desc = "Yank history" })
+map("n", "<leader>ft", "<cmd>TodoTelescope<CR>", { desc = "Find todos" })
 map("n", "<leader>-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
 
 -- Yank ring puts. p/P now use yanky instead of the default register; after a

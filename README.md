@@ -134,6 +134,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>fo` | Recent files |
 | n | `<leader>fb` | Buffers |
 | n | `<leader>fy` | Open yank history |
+| n | `<leader>ft` | Search project todos with Telescope |
 | n | `<leader>-` | Open the parent directory in oil |
 | n | `<leader>/` | Fuzzy search the current buffer |
 | n | `<leader>f/` | Live grep open files |
