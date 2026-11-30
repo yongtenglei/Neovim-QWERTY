@@ -17,7 +17,12 @@ lua/rey/plugins/git.lua
 lua/rey/plugins/treesitter.lua
 lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
+lua/rey/plugins/lsp.lua
 lua/rey/plugins/keymaps.lua
+after/lsp/lua_ls.lua
+after/lsp/gopls.lua
+after/lsp/rust_analyzer.lua
+after/lsp/basedpyright.lua
 nvim-pack-lock.json
 ```
 
@@ -26,6 +31,8 @@ nvim-pack-lock.json
   `PackChanged` hook runs `make` after installing or updating
   `telescope-fzf-native.nvim`.
 - `plugins/keymaps.lua` is loaded last, after every plugin config.
+- `after/lsp/<name>.lua` adds per-server settings on top of nvim-lspconfig
+  defaults.
 - `nvim-pack-lock.json` pins plugin revisions and is tracked in git.
 
 ## Plugins
@@ -38,12 +45,18 @@ nvim-pack-lock.json
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
 | nvim-treesitter | Parser installation plus Treesitter highlighting/indent (main branch) |
+| mason.nvim | Installs LSP servers and tools |
+| mason-tool-installer.nvim | Declarative list of Mason tools to install |
+| nvim-lspconfig | Default configurations for language servers |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
 
 `nvim-treesitter` installs its parser list on first start. A `PackChanged` hook
 runs `:TSUpdate` after the plugin itself is updated.
+
+Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
+enabled with `vim.lsp.enable`.
 
 The first startup with frecency master migrates `file_frecency.bin` to
 `file_frecency_v2.bin`; the v1 file is kept for rollback.
@@ -83,14 +96,26 @@ Leader is `<Space>`.
 | n | `<leader>/` | Fuzzy search the current buffer |
 | n | `<leader>f/` | Live grep open files |
 | n | `<leader>fn` | Find Neovim config files |
+| n | `B` | LSP hover documentation |
+| n | `<leader>E` | Open diagnostic float |
+| n | `<leader>rn` | Rename symbol (LSP) |
+| n, x | `<leader>ca` | Code action (LSP) |
+| n | `gd` | Go to definition |
+| n | `gD` | Go to declaration |
+| n | `gi` | Go to implementation |
+| n | `gr` | References |
+| n | `gt` | Go to type definition |
+| n | `gO` | Document symbols via Telescope |
+| n | `gW` | Workspace symbols via Telescope |
 
 Inside Telescope, the previous config's insert/normal mappings are preserved
 (`<C-j>`/`<C-k>` history, `<C-n>`/`<C-p>` selection, `<Tab>` multi-select,
 `<C-q>` to quickfix, `?` for help, and so on). `<leader>fy` (yank history)
 will return with that extension.
 
-Aerial uses Treesitter when the filetype has a parser, so it works for code
-after the parsers finish installing. LSP arrives later in the rewrite.
+Aerial uses Treesitter when the filetype has a parser. LSP clients now provide
+definitions, references, symbols, diagnostics, and rename for the configured
+servers.
 
 `;` shadows the built-in `;` (repeat the last `f`/`t` search); remove that
 mapping if you rely on it.

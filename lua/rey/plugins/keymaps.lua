@@ -84,3 +84,38 @@ end, { desc = "Live grep open files" })
 map("n", "<leader>fn", function()
   builtin.find_files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "Find Neovim files" })
+
+-- LSP keymaps attach per buffer, following the previous config.
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
+  callback = function(event)
+    local buf = event.buf
+
+    -- The old config replaced these built-in LSP defaults with Telescope.
+    for _, lhs in ipairs({ "grn", "gra", "gri", "grr" }) do
+      pcall(vim.keymap.del, "n", lhs)
+    end
+
+    local function lsp_map(mode, lhs, rhs, desc)
+      vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = "LSP: " .. desc })
+    end
+
+    lsp_map("n", "B", function()
+      vim.lsp.buf.hover({
+        border = "rounded",
+        max_height = math.floor(vim.o.lines * 0.3),
+        max_width = math.floor(vim.o.columns * 0.4),
+      })
+    end, "Documentation")
+    lsp_map("n", "<leader>E", vim.diagnostic.open_float, "Diagnostic float")
+    lsp_map("n", "<leader>rn", vim.lsp.buf.rename, "Rename")
+    lsp_map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code action")
+    lsp_map("n", "gD", vim.lsp.buf.declaration, "Declaration")
+    lsp_map("n", "gi", builtin.lsp_implementations, "Implementations")
+    lsp_map("n", "gr", builtin.lsp_references, "References")
+    lsp_map("n", "gd", builtin.lsp_definitions, "Definitions")
+    lsp_map("n", "gt", builtin.lsp_type_definitions, "Type definition")
+    lsp_map("n", "gO", builtin.lsp_document_symbols, "Document symbols")
+    lsp_map("n", "gW", builtin.lsp_dynamic_workspace_symbols, "Workspace symbols")
+  end,
+})
