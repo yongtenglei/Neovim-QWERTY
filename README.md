@@ -122,6 +122,7 @@ Leader is `<Space>`.
 | n | `<leader>fb` | Buffers |
 | n | `<leader>fy` | Open yank history |
 | n | `<leader>-` | Open the parent directory in oil |
+| n | `<leader>?` | Show oil keymaps (fallback for `g?`) |
 | n | `<leader>/` | Fuzzy search the current buffer |
 | n | `<leader>f/` | Live grep open files |
 | n | `<leader>fn` | Find Neovim config files |
