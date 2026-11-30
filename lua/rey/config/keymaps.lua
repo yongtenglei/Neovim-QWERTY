@@ -22,3 +22,22 @@ end, { desc = "Toggle terminal" })
 map("n", "<leader>gg", function()
   require("rey.terminal").toggle("lazygit", { width = 0.95, height = 0.95 })
 end, { desc = "Toggle lazygit" })
+
+-- Incremental selection in Visual mode. Neovim 0.12 uses Treesitter nodes and
+-- falls back to LSP selection ranges when the buffer has no parser.
+local function select_scope(target)
+  if vim.treesitter.get_parser(0, nil, { error = false }) then
+    vim.treesitter.select(target, vim.v.count1)
+  elseif target == "parent" then
+    vim.lsp.buf.selection_range(vim.v.count1)
+  else
+    vim.lsp.buf.selection_range(-vim.v.count1)
+  end
+end
+
+map("x", "<CR>", function()
+  select_scope("parent")
+end, { desc = "Expand selection" })
+map("x", "<BS>", function()
+  select_scope("child")
+end, { desc = "Shrink selection" })

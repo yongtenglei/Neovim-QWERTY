@@ -159,6 +159,13 @@ pure Find prefix so which-key can label and expand it.
 | n | `gO` | Document symbols via Telescope |
 | n | `gW` | Workspace symbols via Telescope |
 
+### Incremental selection (Visual mode)
+
+| Keys | Action |
+| --- | --- |
+| `<CR>` | Expand selection to the parent Treesitter node (LSP fallback) |
+| `<BS>` | Shrink selection to the child Treesitter node (LSP fallback) |
+
 ### Surround (plugin defaults)
 
 | Mode | Keys | Action |
