@@ -9,6 +9,23 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
+-- Highlight the cursor line only in the active window.
+-- 'cursorline' is window-local (:h 'cursorline'); the global value in
+-- options.lua is the default for new windows.
+local cursorline_group = vim.api.nvim_create_augroup("cursorline-active", { clear = true })
+vim.api.nvim_create_autocmd({ "WinEnter", "BufWinEnter" }, {
+  group = cursorline_group,
+  callback = function()
+    vim.wo.cursorline = true
+  end,
+})
+vim.api.nvim_create_autocmd("WinLeave", {
+  group = cursorline_group,
+  callback = function()
+    vim.wo.cursorline = false
+  end,
+})
+
 -- Restore the cursor to the last known position.
 -- The documented pattern waits for FileType, because the filetype is not set
 -- yet at BufReadPost (:h last-position-jump, usr_05.txt:122).
