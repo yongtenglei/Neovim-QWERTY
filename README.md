@@ -19,6 +19,9 @@ lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
 lua/rey/plugins/blink.lua
 lua/rey/plugins/lsp.lua
+lua/rey/plugins/conform.lua
+lua/rey/plugins/lint.lua
+lua/rey/plugins/diagnostics.lua
 lua/rey/plugins/keymaps.lua
 lsp/lua_ls.lua
 lsp/gopls.lua
@@ -49,6 +52,8 @@ nvim-pack-lock.json
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
 | nvim-lspconfig | Default configurations for language servers |
 | blink.cmp | Completion, snippets, signature help, and Rust fuzzy matching |
+| conform.nvim | Formatting on save and on demand |
+| nvim-lint | Filetype-based linting after edits and writes |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
@@ -61,6 +66,11 @@ enabled with `vim.lsp.enable`.
 
 blink.cmp uses its native snippet preset and downloads the prebuilt Rust fuzzy
 library from its release tag; if that fails it falls back to the Lua matcher.
+
+Conform formats supported filetypes on save; `vim.b.disable_autoformat = true`
+or `vim.g.disable_autoformat = true` disables it. Lint runs on buffer enter,
+after writes, and after insert mode. Diagnostics are severity-sorted with
+rounded floats, inline messages, and error-only underlines.
 
 The first startup with frecency master migrates `file_frecency.bin` to
 `file_frecency_v2.bin`; the v1 file is kept for rollback.
@@ -86,6 +96,8 @@ Leader is `<Space>`.
 | n | `<leader>gr` | Reset the hunk (discard its unstaged changes) |
 | n | `<leader>v` | Toggle the aerial symbol outline |
 | n | `<leader>fv` | Find symbols via aerial |
+| n | `<leader>f` | Format the buffer |
+| v | `<leader>f` | Format the selection |
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |

@@ -23,6 +23,8 @@ M.specs = {
     src = "https://github.com/saghen/blink.cmp",
     version = vim.version.range("^1"),
   },
+  { src = "https://github.com/stevearc/conform.nvim" },
+  { src = "https://github.com/mfussenegger/nvim-lint" },
   { src = "https://github.com/nvim-lua/plenary.nvim" },
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
   { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
@@ -77,6 +79,9 @@ function M.setup()
   require("rey.plugins.telescope")
   require("rey.plugins.blink")
   require("rey.plugins.lsp")
+  require("rey.plugins.conform")
+  require("rey.plugins.lint")
+  require("rey.plugins.diagnostics")
 
   -- Plugin-backed keymaps go last.
   require("rey.plugins.keymaps")
