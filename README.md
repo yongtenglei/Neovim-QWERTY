@@ -19,10 +19,10 @@ lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
 lua/rey/plugins/lsp.lua
 lua/rey/plugins/keymaps.lua
-after/lsp/lua_ls.lua
-after/lsp/gopls.lua
-after/lsp/rust_analyzer.lua
-after/lsp/basedpyright.lua
+lsp/lua_ls.lua
+lsp/gopls.lua
+lsp/rust_analyzer.lua
+lsp/basedpyright.lua
 nvim-pack-lock.json
 ```
 
@@ -31,8 +31,7 @@ nvim-pack-lock.json
   `PackChanged` hook runs `make` after installing or updating
   `telescope-fzf-native.nvim`.
 - `plugins/keymaps.lua` is loaded last, after every plugin config.
-- `after/lsp/<name>.lua` adds per-server settings on top of nvim-lspconfig
-  defaults.
+- `lsp/<name>.lua` adds per-server settings on top of nvim-lspconfig defaults.
 - `nvim-pack-lock.json` pins plugin revisions and is tracked in git.
 
 ## Plugins
