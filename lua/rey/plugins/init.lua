@@ -12,6 +12,10 @@ M.specs = {
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
   { src = "https://github.com/akinsho/bufferline.nvim" },
   { src = "https://github.com/b0o/incline.nvim" },
+  {
+    src = "https://github.com/folke/which-key.nvim",
+    version = vim.version.range("^3"),
+  },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/stevearc/aerial.nvim" },
   {
@@ -89,6 +93,7 @@ function M.setup()
   require("rey.plugins.conform")
   require("rey.plugins.lint")
   require("rey.plugins.diagnostics")
+  require("rey.plugins.which-key")
 
   -- Plugin-backed keymaps go last.
   require("rey.plugins.keymaps")

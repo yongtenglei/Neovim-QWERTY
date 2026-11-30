@@ -24,6 +24,7 @@ lua/rey/plugins/lint.lua
 lua/rey/plugins/diagnostics.lua
 lua/rey/plugins/yanky.lua
 lua/rey/plugins/oil.lua
+lua/rey/plugins/which-key.lua
 lua/rey/plugins/keymaps.lua
 lsp/lua_ls.lua
 lsp/gopls.lua
@@ -61,6 +62,7 @@ nvim-pack-lock.json
 | yanky.nvim | Persistent yank ring, SQLite storage |
 | sqlite.lua | SQLite bindings for yanky |
 | oil.nvim | File explorer as an editable directory buffer |
+| which-key.nvim | Keymap discovery popup with labeled groups |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
@@ -89,6 +91,9 @@ The first startup with frecency master migrates `file_frecency.bin` to
 
 Leader is `<Space>`.
 
+Formatting is `<leader>cf` (Code → Format). The old `<leader>f` key is now a
+pure Find prefix so which-key can label and expand it.
+
 | Mode | Keys | Action |
 | --- | --- | --- |
 | n | `;` | Enter command mode |
@@ -107,8 +112,8 @@ Leader is `<Space>`.
 | n | `<leader>gr` | Reset the hunk (discard its unstaged changes) |
 | n | `<leader>v` | Toggle the aerial symbol outline |
 | n | `<leader>fv` | Find symbols via aerial |
-| n | `<leader>f` | Format the buffer |
-| v | `<leader>f` | Format the selection |
+| n | `<leader>cf` | Format the buffer |
+| v | `<leader>cf` | Format the selection |
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |

@@ -1,0 +1,13 @@
+-- Keymap discovery. Groups come from descriptions set on the mappings; these
+-- specs only label the prefixes.
+require("which-key").setup({
+  preset = "classic",
+  delay = 0,
+  icons = { mappings = true },
+  spec = {
+    { "<leader>f", group = "Find" },
+    { "<leader>g", group = "Git" },
+    { "<leader>c", group = "Code" },
+    { "<leader>r", group = "Rename" },
+  },
+})

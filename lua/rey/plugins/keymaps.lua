@@ -57,11 +57,11 @@ map("n", "<leader>fv", "<cmd>Telescope aerial<CR>", { desc = "Find aerial symbol
 
 map("n", "gb", "<cmd>BufferLinePick<CR>", { desc = "Pick buffer" })
 
-map("n", "<leader>f", function()
+map("n", "<leader>cf", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format buffer" })
 
-map("v", "<leader>f", function()
+map("v", "<leader>cf", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format selection" })
 
