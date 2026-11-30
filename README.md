@@ -162,6 +162,12 @@ Leader is `<Space>`.
 `<C-p>`/`<C-n>` to swap the inserted text for another history entry; editing or
 moving cancels cycling.
 
+Yanky normally uses the clipboard register (`+`) because `clipboard` is
+`unnamedplus`; that can raise `E353: Nothing in register +` when the clipboard
+is empty or lagging. Yanky now resolves both its default and explicit clipboard
+registers to the unnamed register; native yanks still use the `clipboard`
+option.
+
 Inside Telescope, the previous config's insert/normal mappings are preserved
 (`<C-j>`/`<C-k>` history, `<C-n>`/`<C-p>` selection, `<Tab>` multi-select,
 `<C-q>` to quickfix, `?` for help, and so on).
