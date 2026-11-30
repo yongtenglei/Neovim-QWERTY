@@ -7,6 +7,8 @@ local M = {}
 M.specs = {
   -- Old config's colorscheme, kept as the first plugin.
   { src = "https://github.com/folke/tokyonight.nvim" },
+  -- One icon source; also mocks nvim-web-devicons for other plugins.
+  { src = "https://github.com/nvim-mini/mini.icons" },
 }
 
 function M.setup()
