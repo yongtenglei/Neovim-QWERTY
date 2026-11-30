@@ -42,3 +42,6 @@ map("n", "<leader>gs", stage_or_unstage_buffer, { desc = "Stage/unstage buffer" 
 
 -- stage_hunk() toggles: on a staged hunk it unstages it.
 map("n", "<leader>gh", gitsigns.stage_hunk, { desc = "Stage/unstage hunk" })
+
+-- reset_hunk() restores the hunk from the index, discarding unstaged changes.
+map("n", "<leader>gr", gitsigns.reset_hunk, { desc = "Reset hunk" })

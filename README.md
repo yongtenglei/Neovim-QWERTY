@@ -47,6 +47,7 @@ Leader is `<Space>`.
 | n | `<leader>gB` | Blame the buffer in a vertical split |
 | n | `<leader>gs` | Stage the buffer; unstage it when nothing is left |
 | n | `<leader>gh` | Stage or unstage the hunk under the cursor |
+| n | `<leader>gr` | Reset the hunk (discard its unstaged changes) |
 
 `;` shadows the built-in `;` (repeat the last `f`/`t` search); remove that
 mapping if you rely on it.
