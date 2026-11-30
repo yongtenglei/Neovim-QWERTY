@@ -33,6 +33,17 @@ opt.winborder = "rounded"
 -- Let the terminal window/tab title show the current file.
 opt.title = true
 
+-- Limit the completion popup to 10 rows (0 = use available screen space).
+opt.pumheight = 10
+
+-- Slight pseudo-transparency for the popup menu. Range 0-100; 0-30 is the
+-- useful range, and it works best with 'termguicolors'.
+opt.pumblend = 10
+
+-- Briefly jump to the matching bracket when one is inserted.
+-- The duration is controlled by 'matchtime'.
+opt.showmatch = true
+
 -- Show invisible whitespace. listchars keys: eol, tab, space, multispace,
 -- lead, leadmultispace, leadtab, trail, extends, precedes, conceal, nbsp.
 opt.list = true
