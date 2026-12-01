@@ -64,6 +64,8 @@ nvim-pack-lock.json
 | nvim-treesitter-context | Sticky enclosing function/class headers above the window |
 | rainbow-delimiters.nvim | Alternating colors for nested delimiters |
 | nvim-ts-autotag | Close and rename paired HTML/JSX tags |
+| vim-table-mode | Create and align Markdown/ReST tables while typing |
+| tabular | Alignment backend used by vim-table-mode |
 | todo-comments.nvim | Highlight TODO/FIX/HACK/NOTE comments |
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
@@ -89,6 +91,11 @@ delimiters by nesting depth; Lua also colors `function`/`if`/`for` blocks.
 
 `nvim-ts-autotag` closes and renames paired tags in HTML, JSX, TSX, XML, Vue,
 Svelte, and similar filetypes when a Treesitter parser is available.
+
+`vim-table-mode` creates and realigns tables while typing; `tabular` is its
+alignment backend. The default `<leader>t` mappings are kept. Markdown and ReST
+filetypes get their own corner characters automatically; no global table-mode
+options are overridden.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
@@ -145,6 +152,9 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>cf` | Format the buffer |
 | v | `<leader>cf` | Format the selection |
 | n | `<leader>uh` | Toggle LSP inlay hints |
+| n | `<leader>tm` | Toggle table mode |
+| n | `<leader>tr` | Realign the current table while table mode is active |
+| n | `<leader>tt` | Turn selected CSV text into a table |
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |
