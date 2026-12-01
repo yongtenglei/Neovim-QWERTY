@@ -102,6 +102,8 @@ map("v", "<leader>cf", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format selection" })
 
+map("n", "gS", "<cmd>lua MiniSplitjoin.toggle()<cr>", { desc = "Toggle split/join" })
+
 map("n", "<leader>df", "<cmd>FormatDisable<cr>", { desc = "Disable format on save" })
 map("n", "<leader>ef", "<cmd>FormatEnable<cr>", { desc = "Enable format on save" })
 

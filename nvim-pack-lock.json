@@ -67,6 +67,10 @@
       "rev": "e332261859814c307e72458222070f84b6d6f4e8",
       "src": "https://github.com/nvim-mini/mini.pairs.git"
     },
+    "mini.splitjoin": {
+      "rev": "f40a3f239ced93213d7dd5ef9a4aee6f5df7f83d",
+      "src": "https://github.com/nvim-mini/mini.splitjoin"
+    },
     "nvim-lint": {
       "rev": "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
       "src": "https://github.com/mfussenegger/nvim-lint"

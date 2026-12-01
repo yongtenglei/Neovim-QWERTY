@@ -10,6 +10,7 @@ M.specs = {
   -- One icon source; also mocks nvim-web-devicons for other plugins.
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/nvim-mini/mini.pairs" },
+  { src = "https://github.com/nvim-mini/mini.splitjoin" },
   {
     src = "https://github.com/lukas-reineke/indent-blankline.nvim",
     version = vim.version.range("^3"),
@@ -110,6 +111,7 @@ function M.setup()
   -- Group configs run after add() so require() can find the plugins.
   require("rey.plugins.ui")
   require("rey.plugins.mini-pairs")
+  require("rey.plugins.mini-splitjoin")
   require("rey.plugins.indent")
   require("rey.plugins.guess-indent")
   require("rey.plugins.nvim-surround")
