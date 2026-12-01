@@ -134,10 +134,11 @@ can navigate windows.
 a Treesitter node. It also enhances `f`/`t`/`F`/`T` and `,`; `;` stays mapped
 to command mode, so Flash skips it. `S` remains nvim-surround.
 
-`vim-visual-multi` adds multiple cursors. Its start/select key is `<C-d>`
-instead of the plugin default `<C-n>`, so yanky keeps `<C-n>` for ring cycling.
-This replaces Normal-mode half-page scrolling with `<C-d>`. During a session,
-`n`/`N`, `q`, and `Q` follow the plugin defaults.
+`vim-visual-multi` adds multiple cursors. `<C-d>` selects the word under the
+cursor and then the next occurrence; `<C-Down>`/`<C-Up>` add vertical cursors.
+The word-selection key is `<C-d>` instead of the plugin default `<C-n>`, so
+yanky keeps `<C-n>` for ring cycling. `<C-d>` replaces Normal-mode half-page
+scrolling. During a session, `n`/`N`, `q`, and `Q` follow the plugin defaults.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
@@ -249,7 +250,10 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>df` | Disable format on save |
 | n | `<leader>ef` | Enable format on save |
 | n | `<leader>ig` | Generate a `.gitignore` from templates |
-| n | `<C-d>` | Start multi-cursor selection / select next occurrence |
+| n | `<C-d>` | Select the word under the cursor / next occurrence |
+| n | `<C-Down>` / `<C-Up>` | Add a cursor below / above |
+| n | `n` / `N` | Next / previous match in a multi-cursor session |
+| n | `q` / `Q` | Skip / remove the current cursor |
 | n | `gS` | Toggle split/join for the bracketed code under the cursor |
 | n | `<leader>mp` | Toggle Markdown preview |
 | t | `<Esc><Esc>` | Exit terminal mode |
