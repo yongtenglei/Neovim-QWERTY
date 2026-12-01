@@ -116,8 +116,8 @@ work. Treesitter still provides the main highlighting; conceal remains off
 because `conceallevel` stays at its default `0`.
 
 Harpoon keeps a small ordered file list per project. The four jumps use
-`<C-h>`/`<C-j>`/`<C-k>`/`<C-l>`; add and menu stay on `<leader>h` because
-`<C-p>` is yanky and `<C-e>` is scroll-line.
+`<C-h>`/`<C-j>`/`<C-k>`/`<C-l>`; add/menu use `<leader>H` so `<leader>h/j/k/l`
+can navigate windows.
 
 `flash.nvim` adds search labels: `ss` jumps to a typed pattern, `sS` jumps to
 a Treesitter node. It also enhances `f`/`t`/`F`/`T` and `,`; `;` stays mapped
@@ -243,11 +243,10 @@ pure Find prefix so which-key can label and expand it.
 | n | `th` / `tl` | Previous / next tab |
 | n | `tmh` / `tml` | Move tab left / right |
 | n | `bh` / `bl` | Previous / next buffer |
-| n | `<C-S-h>` / `<C-S-j>` / `<C-S-k>` / `<C-S-l>` | Move focus left / down / up / right |
+| n | `<leader>h` / `<leader>j` / `<leader>k` / `<leader>l` | Move focus left / down / up / right |
 
-These Ctrl+Shift mappings are distinct from Harpoon's `<C-h/j/k/l>` only when
-the terminal reports CSI-u or modifyOtherKeys input. If the terminal collapses
-Ctrl+Shift+letter to Ctrl+letter, use the built-in `<C-w>h/j/k/l` instead.
+The old `<leader>h/j/k/l` window navigation is restored. Harpoon's add/menu
+prefix moved to `<leader>H`; its Ctrl jumps remain unchanged.
 
 Trailing whitespace is removed on save except for `markdown`, `mail`,
 `gitcommit`, `text`, `help`, and buffers without a filetype. Use
@@ -306,13 +305,13 @@ links resolve without a `.md` extension.
 
 | Mode | Keys | Action |
 | --- | --- | --- |
-| n | `<leader>ha` | Add the current file |
-| n | `<leader>hm` | Open the Harpoon menu |
+| n | `<leader>Ha` | Add the current file |
+| n | `<leader>Hm` | Open the Harpoon menu |
 | n | `<C-h>` | Select slot 1 |
 | n | `<C-j>` | Select slot 2 |
 | n | `<C-k>` | Select slot 3 |
 | n | `<C-l>` | Select slot 4 |
-| n | `<leader>h[` / `<leader>h]` | Previous / next marked file |
+| n | `<leader>H[` / `<leader>H]` | Previous / next marked file |
 | n, x, o | `ss` | Flash jump to a typed pattern |
 | n, x, o | `sS` | Flash jump to a Treesitter node |
 

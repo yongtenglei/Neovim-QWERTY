@@ -11,6 +11,7 @@ require("which-key").setup({
     { "<leader>r", group = "Rename" },
     { "<leader>u", group = "UI" },
     { "<leader>t", group = "Table" },
-    { "<leader>h", group = "Harpoon" },
+    { "<leader>h", group = "Window" },
+    { "<leader>H", group = "Harpoon" },
   },
 })

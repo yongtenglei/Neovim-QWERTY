@@ -13,12 +13,12 @@ map({ "n", "x", "o" }, "sS", function()
   flash.treesitter()
 end, { desc = "Flash Treesitter" })
 
--- Harpoon file marks. Jumps use the old Ctrl-level slots; add/menu stay on
--- <leader>h because <C-p> is yanky and <C-e> is scroll-line.
-map("n", "<leader>ha", function()
+-- Harpoon file marks. Jumps use the old Ctrl-level slots; add/menu moved to
+-- <leader>H so <leader>h/j/k/l can navigate windows.
+map("n", "<leader>Ha", function()
   harpoon:list():add()
 end, { desc = "Harpoon: Add file" })
-map("n", "<leader>hm", function()
+map("n", "<leader>Hm", function()
   harpoon.ui:toggle_quick_menu(harpoon:list())
 end, { desc = "Harpoon: Menu" })
 for index, lhs in ipairs({ "<C-h>", "<C-j>", "<C-k>", "<C-l>" }) do
@@ -26,10 +26,10 @@ for index, lhs in ipairs({ "<C-h>", "<C-j>", "<C-k>", "<C-l>" }) do
     harpoon:list():select(index)
   end, { desc = "Harpoon: Select " .. index })
 end
-map("n", "<leader>h[", function()
+map("n", "<leader>H[", function()
   harpoon:list():prev()
 end, { desc = "Harpoon: Previous file" })
-map("n", "<leader>h]", function()
+map("n", "<leader>H]", function()
   harpoon:list():next()
 end, { desc = "Harpoon: Next file" })
 

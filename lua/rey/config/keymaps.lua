@@ -80,12 +80,12 @@ map("n", "tmh", "<cmd>-tabmove<cr>", { desc = "Move tab left" })
 map("n", "tml", "<cmd>+tabmove<cr>", { desc = "Move tab right" })
 map("n", "bh", "<cmd>bp<cr>", { desc = "Previous buffer" })
 map("n", "bl", "<cmd>bn<cr>", { desc = "Next buffer" })
--- Ctrl+Shift window navigation. Harpoon keeps <C-h/j/k/l>; these are distinct
--- keys only when the terminal reports CSI-u/modifyOtherKeys.
-map("n", "<C-S-h>", "<C-w>h", { desc = "Window left" })
-map("n", "<C-S-j>", "<C-w>j", { desc = "Window down" })
-map("n", "<C-S-k>", "<C-w>k", { desc = "Window up" })
-map("n", "<C-S-l>", "<C-w>l", { desc = "Window right" })
+-- Leader-based window navigation. Harpoon's add/menu moved to <leader>H;
+-- its Ctrl jumps are unchanged. This avoids terminal/yabai modifier conflicts.
+map("n", "<leader>h", "<C-w>h", { desc = "Window left" })
+map("n", "<leader>j", "<C-w>j", { desc = "Window down" })
+map("n", "<leader>k", "<C-w>k", { desc = "Window up" })
+map("n", "<leader>l", "<C-w>l", { desc = "Window right" })
 
 -- Floating terminal, available from Normal and Terminal modes.
 map({ "n", "t" }, "<C-t>", function()
