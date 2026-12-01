@@ -21,10 +21,6 @@
       "rev": "166c03131e6a3528f692dd89f37668d991f17baa",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
-    "gopher.nvim": {
-      "rev": "f397bed1c35f29f4f85d60a210650e677a8c5cb4",
-      "src": "https://github.com/olexsmir/gopher.nvim"
-    },
     "incline.nvim": {
       "rev": "debd628e9395f7a9da57bdc31ce75ca6b40a880b",
       "src": "https://github.com/b0o/incline.nvim"

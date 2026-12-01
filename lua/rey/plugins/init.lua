@@ -35,7 +35,6 @@ M.specs = {
   { src = "https://github.com/nvim-treesitter/nvim-treesitter-context" },
   { src = "https://github.com/HiPhish/rainbow-delimiters.nvim" },
   { src = "https://github.com/windwp/nvim-ts-autotag" },
-  { src = "https://github.com/olexsmir/gopher.nvim" },
   {
     src = "https://github.com/folke/todo-comments.nvim",
     version = vim.version.range("^1"),
@@ -105,7 +104,6 @@ function M.setup()
   require("rey.plugins.nvim-surround")
   require("rey.plugins.git")
   require("rey.plugins.treesitter")
-  require("rey.plugins.gopher")
   require("rey.plugins.todo-comments")
   require("rey.plugins.aerial")
   require("rey.plugins.telescope")

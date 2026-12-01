@@ -18,7 +18,6 @@ lua/rey/plugins/indent.lua
 lua/rey/plugins/nvim-surround.lua
 lua/rey/plugins/git.lua
 lua/rey/plugins/treesitter.lua
-lua/rey/plugins/gopher.lua
 lua/rey/plugins/todo-comments.lua
 lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
@@ -65,7 +64,6 @@ nvim-pack-lock.json
 | nvim-treesitter-context | Sticky enclosing function/class headers above the window |
 | rainbow-delimiters.nvim | Alternating colors for nested delimiters |
 | nvim-ts-autotag | Close and rename paired HTML/JSX tags |
-| gopher.nvim | Go tags, tests, interfaces, error handling, and JSON conversion |
 | todo-comments.nvim | Highlight TODO/FIX/HACK/NOTE comments |
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
@@ -91,22 +89,6 @@ delimiters by nesting depth; Lua also colors `function`/`if`/`for` blocks.
 
 `nvim-ts-autotag` closes and renames paired tags in HTML, JSX, TSX, XML, Vue,
 Svelte, and similar filetypes when a Treesitter parser is available.
-
-`gopher.nvim` complements gopls instead of replacing it. Useful commands:
-
-| Command | Action |
-| --- | --- |
-| `:GoTagAdd json` | Add `json:"..."` tags to struct fields |
-| `:GoTagRm yaml` | Remove tags from struct fields |
-| `:GoTestAdd` | Generate a test for the function under the cursor |
-| `:GoTestsAll` | Generate tests for all functions in the file |
-| `:GoImpl io.Reader` | Generate interface method stubs |
-| `:GoIfErr` | Wrap the current `err` in `if err != nil { ... }` |
-| `:GoJson {"name":"Alice"}` | Convert JSON to a Go struct |
-| `:GoMod tidy` | Run `go mod tidy` |
-
-Formatting stays in conform (`gofumpt`, `goimports`, `golines`); gopls stays
-the only LSP client.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
