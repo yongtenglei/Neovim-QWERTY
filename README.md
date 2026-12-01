@@ -63,6 +63,7 @@ nvim-pack-lock.json
 | nvim-treesitter | Parser installation plus Treesitter highlighting/indent (main branch) |
 | nvim-treesitter-context | Sticky enclosing function/class headers above the window |
 | rainbow-delimiters.nvim | Alternating colors for nested delimiters |
+| nvim-ts-autotag | Close and rename paired HTML/JSX tags |
 | todo-comments.nvim | Highlight TODO/FIX/HACK/NOTE comments |
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
@@ -85,6 +86,9 @@ runs `:TSUpdate` after the plugin itself is updated.
 `nvim-treesitter-context` pins the enclosing function or class header above the
 window when it scrolls out of view. `rainbow-delimiters.nvim` colors matching
 delimiters by nesting depth; Lua also colors `function`/`if`/`for` blocks.
+
+`nvim-ts-autotag` closes and renames paired tags in HTML, JSX, TSX, XML, Vue,
+Svelte, and similar filetypes when a Treesitter parser is available.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.

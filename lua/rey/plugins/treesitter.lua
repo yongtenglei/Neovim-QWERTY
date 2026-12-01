@@ -105,4 +105,14 @@ vim.g.rainbow_delimiters = {
   },
 }
 
+-- Close and rename paired HTML/JSX tags using Treesitter. The plugin only
+-- attaches to filetypes with a parser and a supported tag query.
+require("nvim-ts-autotag").setup({
+  opts = {
+    enable_close = true, -- typing ">" after <div adds </div>
+    enable_rename = true, -- changing <div> also changes </div>
+    enable_close_on_slash = false, -- don't expand a bare </ automatically
+  },
+})
+
 return M
