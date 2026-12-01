@@ -106,8 +106,9 @@ handling. Folding uses `foldmethod=expr`; `zM`/`zR` and the usual fold commands
 work. Treesitter still provides the main highlighting; conceal remains off
 because `conceallevel` stays at its default `0`.
 
-Harpoon keeps a small ordered file list per project. The four slots use
-`q/w/e/r` instead of numbers; `[` and `]` move through the list.
+Harpoon keeps a small ordered file list per project. The four jumps use
+`<C-h>`/`<C-j>`/`<C-k>`/`<C-l>`; add and menu stay on `<leader>h` because
+`<C-p>` is yanky and `<C-e>` is scroll-line.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
@@ -248,10 +249,10 @@ links resolve without a `.md` extension.
 | --- | --- | --- |
 | n | `<leader>ha` | Add the current file |
 | n | `<leader>hm` | Open the Harpoon menu |
-| n | `<leader>hq` | Select slot 1 |
-| n | `<leader>hw` | Select slot 2 |
-| n | `<leader>he` | Select slot 3 |
-| n | `<leader>hr` | Select slot 4 |
+| n | `<C-h>` | Select slot 1 |
+| n | `<C-j>` | Select slot 2 |
+| n | `<C-k>` | Select slot 3 |
+| n | `<C-l>` | Select slot 4 |
 | n | `<leader>h[` / `<leader>h]` | Previous / next marked file |
 
 ### Incremental selection

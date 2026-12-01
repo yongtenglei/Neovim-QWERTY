@@ -4,16 +4,16 @@ local map = vim.keymap.set
 local gitsigns = require("gitsigns")
 local harpoon = require("harpoon")
 
--- Harpoon file marks. The four slots use q/w/e/r so the keys stay on the
--- letter row; [ and ] move between marks.
+-- Harpoon file marks. Jumps use the old Ctrl-level slots; add/menu stay on
+-- <leader>h because <C-p> is yanky and <C-e> is scroll-line.
 map("n", "<leader>ha", function()
   harpoon:list():add()
 end, { desc = "Harpoon: Add file" })
 map("n", "<leader>hm", function()
   harpoon.ui:toggle_quick_menu(harpoon:list())
 end, { desc = "Harpoon: Menu" })
-for index, key in ipairs({ "q", "w", "e", "r" }) do
-  map("n", "<leader>h" .. key, function()
+for index, lhs in ipairs({ "<C-h>", "<C-j>", "<C-k>", "<C-l>" }) do
+  map("n", lhs, function()
     harpoon:list():select(index)
   end, { desc = "Harpoon: Select " .. index })
 end
