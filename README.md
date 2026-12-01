@@ -138,7 +138,26 @@ to command mode, so Flash skips it. `S` remains nvim-surround.
 cursor and then the next occurrence; `<C-Down>`/`<C-Up>` add vertical cursors.
 The word-selection key is `<C-d>` instead of the plugin default `<C-n>`, so
 yanky keeps `<C-n>` for ring cycling. `<C-d>` replaces Normal-mode half-page
-scrolling. During a session, `n`/`N`, `q`, and `Q` follow the plugin defaults.
+scrolling.
+
+Most VM commands are buffer-local and exist only during a VM session, so the
+defaults do not leak into normal editing. Start with this core:
+
+| Keys | Action |
+| --- | --- |
+| `<C-d>` | Find the word under the cursor / next occurrence |
+| `<C-Down>` / `<C-Up>` | Add a cursor below / above |
+| `<Tab>` | Switch cursor mode / extend mode |
+| `n` / `N` | Next / previous match |
+| `q` / `Q` | Skip / remove the current cursor |
+| `c` / `d` / `y` | Change / delete / yank at every cursor |
+| `i` / `a` / `I` / `A` | Enter Insert mode at every cursor |
+| `R` | Replace pattern in all regions |
+| `<Esc>` | Exit multi-cursor mode |
+
+The remaining VM mappings, including alignment, case conversion, transposition,
+numbering, and running normal/Ex commands at cursors, are documented under
+`:h vm-mappings-all`.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
