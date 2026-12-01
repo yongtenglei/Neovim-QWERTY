@@ -3,6 +3,8 @@
 require("im_select").setup({
   default_im_select = "com.apple.keylayout.ABC",
   default_command = "macism",
+  -- Switch synchronously: the async child can race the next mode change.
+  async_switch_im = false,
 })
 
 -- Without an initial saved state, the first InsertEnter can switch a Chinese
