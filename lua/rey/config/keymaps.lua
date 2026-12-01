@@ -23,15 +23,27 @@ map("n", "<leader>gg", function()
   require("rey.terminal").toggle("lazygit", { width = 0.95, height = 0.95 })
 end, { desc = "Toggle lazygit" })
 
--- Incremental selection in Visual mode. Neovim 0.12 uses Treesitter nodes and
--- falls back to LSP selection ranges when the buffer has no parser.
+-- Incremental selection in Normal/Visual mode. Neovim 0.12 uses Treesitter
+-- nodes and falls back to LSP selection ranges only when a server supports them.
+local function parser_for_buffer()
+  local lang = vim.treesitter.language.get_lang(vim.bo.filetype) or vim.bo.filetype
+  return vim.treesitter.get_parser(0, lang, { error = false })
+end
+
+local function lsp_selection(direction)
+  local clients = vim.lsp.get_clients({ bufnr = 0, method = "textDocument/selectionRange" })
+  if not clients[1] then
+    return false
+  end
+  vim.lsp.buf.selection_range(direction)
+  return true
+end
+
 local function select_scope(target)
-  if vim.treesitter.get_parser(0, nil, { error = false }) then
+  if parser_for_buffer() then
     vim.treesitter.select(target, vim.v.count1)
-  elseif target == "parent" then
-    vim.lsp.buf.selection_range(vim.v.count1)
   else
-    vim.lsp.buf.selection_range(-vim.v.count1)
+    lsp_selection(target == "parent" and vim.v.count1 or -vim.v.count1)
   end
 end
 
@@ -58,9 +70,9 @@ end
 -- the old nvim-treesitter scope_incremental behavior. Fall back to one parent
 -- node when the language has no locals query or no enclosing scope.
 local function select_scope_node()
-  local parser = vim.treesitter.get_parser(0, nil, { error = false })
+  local parser = parser_for_buffer()
   if not parser then
-    pcall(vim.lsp.buf.selection_range, 1)
+    lsp_selection(1)
     return
   end
 

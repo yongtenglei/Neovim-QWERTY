@@ -11,8 +11,9 @@ opt.relativenumber = true
 opt.signcolumn = "yes"
 
 -- Unified gutter: signs on the left, then a right-aligned line number.
--- Wrapped/virtual screen lines stay blank so numbers are not repeated.
-opt.statuscolumn = "%s%=%{v:virtnum ~= 0 ? '' : (v:relnum > 0 ? v:relnum : v:lnum)} "
+-- Wrapped screen lines stay blank so numbers are not repeated.
+-- Avoid ~= here: the statuscolumn expression parser rejects it (E488).
+opt.statuscolumn = "%s%=%{v:virtnum>0?'':(v:relnum>0?v:relnum:v:lnum)} "
 
 -- Highlight the cursor line. Window-local; redraw is slightly slower.
 opt.cursorline = true
