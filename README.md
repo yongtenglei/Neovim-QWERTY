@@ -15,6 +15,7 @@ lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/mini-pairs.lua
 lua/rey/plugins/indent.lua
+lua/rey/plugins/guess-indent.lua
 lua/rey/plugins/nvim-surround.lua
 lua/rey/plugins/git.lua
 lua/rey/plugins/harpoon.lua
@@ -56,6 +57,7 @@ nvim-pack-lock.json
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | mini.pairs | Auto-pairs in insert and command mode |
 | indent-blankline.nvim | Rainbow indent guides (`▎`) |
+| guess-indent.nvim | Detect per-buffer tabs/spaces and indent width |
 | nvim-surround | Add, delete, and change surrounding delimiters |
 | lualine.nvim | Statusline (mode, branch, diff, filename, diagnostics, location) |
 | bufferline.nvim | Buffer tabs with LSP diagnostics and pick mode |
@@ -92,6 +94,11 @@ runs `:TSUpdate` after the plugin itself is updated.
 `nvim-treesitter-context` pins the enclosing function or class header above the
 window when it scrolls out of view. `rainbow-delimiters.nvim` colors matching
 delimiters by nesting depth; Lua also colors `function`/`if`/`for` blocks.
+
+`guess-indent.nvim` overrides the global 2-space defaults per buffer from the
+file's existing indentation. Tabs disable `expandtab`; spaces set `tabstop`,
+`softtabstop`, and `shiftwidth` to the detected width. `.editorconfig` still
+wins; `:GuessIndent` reruns detection manually.
 
 `nvim-ts-autotag` closes and renames paired tags in HTML, JSX, TSX, XML, Vue,
 Svelte, and similar filetypes when a Treesitter parser is available.
