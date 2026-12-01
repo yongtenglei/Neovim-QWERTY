@@ -152,9 +152,6 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>cf` | Format the buffer |
 | v | `<leader>cf` | Format the selection |
 | n | `<leader>uh` | Toggle LSP inlay hints |
-| n | `<leader>tm` | Toggle table mode |
-| n | `<leader>tr` | Realign the current table while table mode is active |
-| n | `<leader>tt` | Turn selected CSV text into a table |
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |
@@ -183,6 +180,27 @@ pure Find prefix so which-key can label and expand it.
 | n | `gt` | Go to type definition |
 | n | `gO` | Document symbols via Telescope |
 | n | `gW` | Workspace symbols via Telescope |
+
+### Markdown tables
+
+These are `vim-table-mode` defaults. Toggle and tableize mappings are global;
+the rest are buffer-local while table mode is active.
+
+| Mode | Keys | Action |
+| --- | --- | --- |
+| n | `<leader>tm` | Toggle table mode |
+| n, x | `<leader>tt` | Turn the selection into a table |
+| x | `<leader>T` | Tableize with a delimiter entered on the command line |
+| n | `<leader>tr` | Realign the current table |
+| n | `[|` / `]|` | Move to the previous / next cell in the row |
+| n | `{|` / `}|` | Move to the cell above / below |
+| n, x | `i|` / `a|` | Inner / around table cell text object |
+| n | `<leader>tdd` | Delete the current row |
+| n | `<leader>tdc` | Delete the current column |
+| n | `<leader>tic` / `<leader>tiC` | Insert a column after / before the cursor |
+| n | `<leader>tfa` / `<leader>tfe` | Add / evaluate a formula |
+| n | `<leader>t?` | Echo the current cell |
+| n | `<leader>ts` | Sort the table |
 
 ### Incremental selection
 
