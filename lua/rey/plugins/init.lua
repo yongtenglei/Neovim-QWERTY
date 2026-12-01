@@ -32,6 +32,8 @@ M.specs = {
     src = "https://github.com/nvim-treesitter/nvim-treesitter",
     version = "main",
   },
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter-context" },
+  { src = "https://github.com/HiPhish/rainbow-delimiters.nvim" },
   {
     src = "https://github.com/folke/todo-comments.nvim",
     version = vim.version.range("^1"),

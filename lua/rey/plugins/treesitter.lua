@@ -66,4 +66,43 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Pin the enclosing function/class header above the window when it scrolls
+-- out of view. Values below are the old config's choices; most are defaults.
+require("treesitter-context").setup({
+  enable = true,
+  max_lines = 0, -- 0 = no limit; a positive number caps the context height
+  min_window_height = 0, -- 0 = always show; hides context in shorter windows
+  line_numbers = true, -- show the source line numbers in the context float
+  multiline_threshold = 20, -- trim a context longer than this many lines
+  trim_scope = "outer", -- discard outer contexts first when max_lines is hit
+  mode = "cursor", -- compute context from the cursor; "topline" uses the top
+  zindex = 20,
+})
+
+-- Alternate colors for matching delimiters. The global strategy colors the
+-- whole buffer; Vim uses the local strategy because its trees are large.
+vim.g.rainbow_delimiters = {
+  strategy = {
+    [""] = "rainbow-delimiters.strategy.global",
+    vim = "rainbow-delimiters.strategy.local",
+  },
+  query = {
+    [""] = "rainbow-delimiters",
+    lua = "rainbow-blocks", -- also color function/if/for ... end blocks
+  },
+  priority = {
+    [""] = 110, -- between semantic tokens and Treesitter highlights
+    lua = 210, -- keep delimiters visible above Lua's Treesitter highlights
+  },
+  highlight = {
+    "RainbowDelimiterRed",
+    "RainbowDelimiterYellow",
+    "RainbowDelimiterBlue",
+    "RainbowDelimiterOrange",
+    "RainbowDelimiterGreen",
+    "RainbowDelimiterViolet",
+    "RainbowDelimiterCyan",
+  },
+}
+
 return M

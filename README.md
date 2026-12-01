@@ -61,6 +61,8 @@ nvim-pack-lock.json
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
 | nvim-treesitter | Parser installation plus Treesitter highlighting/indent (main branch) |
+| nvim-treesitter-context | Sticky enclosing function/class headers above the window |
+| rainbow-delimiters.nvim | Alternating colors for nested delimiters |
 | todo-comments.nvim | Highlight TODO/FIX/HACK/NOTE comments |
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
@@ -79,6 +81,10 @@ nvim-pack-lock.json
 
 `nvim-treesitter` installs its parser list on first start. A `PackChanged` hook
 runs `:TSUpdate` after the plugin itself is updated.
+
+`nvim-treesitter-context` pins the enclosing function or class header above the
+window when it scrolls out of view. `rainbow-delimiters.nvim` colors matching
+delimiters by nesting depth; Lua also colors `function`/`if`/`for` blocks.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
