@@ -91,6 +91,7 @@ nvim-pack-lock.json
 | which-key.nvim | Keymap discovery popup with labeled groups |
 | tiny-cmdline.nvim | Floating ui2 command line, 20% from the top |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
+| gitignore.nvim | Generate `.gitignore` from templates |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
 
@@ -241,6 +242,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>rc` | Edit `init.lua` |
 | n | `<leader>df` | Disable format on save |
 | n | `<leader>ef` | Enable format on save |
+| n | `<leader>ig` | Generate a `.gitignore` from templates |
 | n | `gS` | Toggle split/join for the bracketed code under the cursor |
 | n | `<leader>mp` | Toggle Markdown preview |
 | t | `<Esc><Esc>` | Exit terminal mode |

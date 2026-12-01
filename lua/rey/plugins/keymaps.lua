@@ -107,6 +107,10 @@ map("n", "gS", "<cmd>lua MiniSplitjoin.toggle()<cr>", { desc = "Toggle split/joi
 map("n", "<leader>df", "<cmd>FormatDisable<cr>", { desc = "Disable format on save" })
 map("n", "<leader>ef", "<cmd>FormatEnable<cr>", { desc = "Enable format on save" })
 
+map("n", "<leader>ig", function()
+  require("gitignore").generate()
+end, { desc = "Generate .gitignore" })
+
 map("n", "<leader>fh", builtin.help_tags, { desc = "Find help" })
 map("n", "<leader>fk", builtin.keymaps, { desc = "Find keymaps" })
 map("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
