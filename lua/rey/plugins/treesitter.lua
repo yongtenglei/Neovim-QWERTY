@@ -72,7 +72,7 @@ require("treesitter-context").setup({
   enable = true,
   max_lines = 0, -- 0 = no limit; a positive number caps the context height
   min_window_height = 0, -- 0 = always show; hides context in shorter windows
-  line_numbers = true, -- show the source line numbers in the context float
+  line_numbers = true, -- context gutter; follows statuscolumn/relativenumber
   multiline_threshold = 20, -- trim a context longer than this many lines
   trim_scope = "outer", -- discard outer contexts first when max_lines is hit
   mode = "cursor", -- compute context from the cursor; "topline" uses the top
