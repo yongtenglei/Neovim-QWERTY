@@ -134,8 +134,9 @@ to command mode, so Flash skips it. `S` remains nvim-surround.
 
 `im-select.nvim` uses `macism` to switch to the ABC keyboard on `InsertLeave`
 and `CmdlineLeave`, then restores the previous input method on `InsertEnter`.
-This keeps Normal/Command mode in ASCII while preserving Chinese input in
-Insert mode.
+At startup the current input method is recorded, so the first insert keeps a
+Chinese Normal-mode session instead of forcing ABC. This keeps Normal/Command
+mode in ASCII while preserving Chinese input in Insert mode.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
