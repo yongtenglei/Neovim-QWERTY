@@ -60,6 +60,7 @@ nvim-pack-lock.json
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | mini.pairs | Auto-pairs in insert and command mode |
 | mini.splitjoin | Toggle bracketed code between one line and one item per line |
+| vim-visual-multi | Multiple cursors and selections |
 | indent-blankline.nvim | Rainbow indent guides (`▎`) |
 | guess-indent.nvim | Detect per-buffer tabs/spaces and indent width |
 | nvim-surround | Add, delete, and change surrounding delimiters |
@@ -132,6 +133,11 @@ can navigate windows.
 `flash.nvim` adds search labels: `ss` jumps to a typed pattern, `sS` jumps to
 a Treesitter node. It also enhances `f`/`t`/`F`/`T` and `,`; `;` stays mapped
 to command mode, so Flash skips it. `S` remains nvim-surround.
+
+`vim-visual-multi` adds multiple cursors. Its start/select key is `<C-d>`
+instead of the plugin default `<C-n>`, so yanky keeps `<C-n>` for ring cycling.
+This replaces Normal-mode half-page scrolling with `<C-d>`. During a session,
+`n`/`N`, `q`, and `Q` follow the plugin defaults.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
@@ -243,6 +249,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>df` | Disable format on save |
 | n | `<leader>ef` | Enable format on save |
 | n | `<leader>ig` | Generate a `.gitignore` from templates |
+| n | `<C-d>` | Start multi-cursor selection / select next occurrence |
 | n | `gS` | Toggle split/join for the bracketed code under the cursor |
 | n | `<leader>mp` | Toggle Markdown preview |
 | t | `<Esc><Esc>` | Exit terminal mode |
