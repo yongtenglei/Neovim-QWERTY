@@ -87,6 +87,8 @@ map("n", "<leader>j", "<C-w>j", { desc = "Window down" })
 map("n", "<leader>k", "<C-w>k", { desc = "Window up" })
 map("n", "<leader>l", "<C-w>l", { desc = "Window right" })
 
+map("n", "<leader>mp", "<cmd>Markview toggle<cr>", { desc = "Toggle Markdown preview" })
+
 -- Floating terminal, available from Normal and Terminal modes.
 map({ "n", "t" }, "<C-t>", function()
   require("rey.terminal").toggle()

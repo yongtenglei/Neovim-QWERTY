@@ -13,5 +13,6 @@ require("which-key").setup({
     { "<leader>t", group = "Table" },
     { "<leader>h", group = "Window" },
     { "<leader>H", group = "Harpoon" },
+    { "<leader>m", group = "Markdown" },
   },
 })

@@ -22,6 +22,7 @@ lua/rey/plugins/harpoon.lua
 lua/rey/plugins/flash.lua
 lua/rey/plugins/treesitter.lua
 lua/rey/plugins/markdown.lua
+lua/rey/plugins/markview.lua
 lua/rey/plugins/todo-comments.lua
 lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
@@ -74,6 +75,7 @@ nvim-pack-lock.json
 | vim-table-mode | Create and align Markdown/ReST tables while typing |
 | tabular | Alignment backend used by vim-table-mode |
 | vim-markdown | Markdown heading folds, TOC, and link navigation |
+| markview.nvim | Inline Markdown/HTML/LaTeX preview |
 | todo-comments.nvim | Highlight TODO/FIX/HACK/NOTE comments |
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
@@ -114,6 +116,11 @@ options are overridden.
 handling. Folding uses `foldmethod=expr`; `zM`/`zR` and the usual fold commands
 work. Treesitter still provides the main highlighting; conceal remains off
 because `conceallevel` stays at its default `0`.
+
+`markview.nvim` renders Markdown, HTML, LaTeX, Typst, and YAML previews inline;
+`<leader>mp` toggles the current buffer. It uses mini.icons and leaves `gx` to
+vim-markdown. While previewing, Markview sets `conceallevel=3`; with heading
+folds closed, the folded sections stay hidden until `zR`.
 
 Harpoon keeps a small ordered file list per project. The four jumps use
 `<C-h>`/`<C-j>`/`<C-k>`/`<C-l>`; add/menu use `<leader>H` so `<leader>h/j/k/l`
@@ -228,6 +235,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>cO` / `<leader>co` / `<leader>cA` | Comment above / below / end of line |
 | n | `<leader>sc` | Toggle spell check |
 | n | `<leader>rc` | Edit `init.lua` |
+| n | `<leader>mp` | Toggle Markdown preview |
 | t | `<Esc><Esc>` | Exit terminal mode |
 
 ### Windows and tabs
