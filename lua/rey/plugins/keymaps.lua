@@ -2,6 +2,27 @@
 
 local map = vim.keymap.set
 local gitsigns = require("gitsigns")
+local harpoon = require("harpoon")
+
+-- Harpoon file marks. The four slots use q/w/e/r so the keys stay on the
+-- letter row; [ and ] move between marks.
+map("n", "<leader>ha", function()
+  harpoon:list():add()
+end, { desc = "Harpoon: Add file" })
+map("n", "<leader>hm", function()
+  harpoon.ui:toggle_quick_menu(harpoon:list())
+end, { desc = "Harpoon: Menu" })
+for index, key in ipairs({ "q", "w", "e", "r" }) do
+  map("n", "<leader>h" .. key, function()
+    harpoon:list():select(index)
+  end, { desc = "Harpoon: Select " .. index })
+end
+map("n", "<leader>h[", function()
+  harpoon:list():prev()
+end, { desc = "Harpoon: Previous file" })
+map("n", "<leader>h]", function()
+  harpoon:list():next()
+end, { desc = "Harpoon: Next file" })
 
 -- Hunk navigation. In diff mode use Vim's built-in ]c/[c instead.
 map("n", "]c", function()
