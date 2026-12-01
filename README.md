@@ -243,11 +243,11 @@ pure Find prefix so which-key can label and expand it.
 | n | `th` / `tl` | Previous / next tab |
 | n | `tmh` / `tml` | Move tab left / right |
 | n | `bh` / `bl` | Previous / next buffer |
-| n | `<leader>Wh` / `Wj` / `Wk` / `Wl` | Move focus left / down / up / right |
-| n | `<leader>WW` | Move focus to the next window |
+| n | `<C-S-h>` / `<C-S-j>` / `<C-S-k>` / `<C-S-l>` | Move focus left / down / up / right |
 
-The old `<leader>h/j/k/l` window navigation now lives under `<leader>W...`
-because `<leader>h` is the Harpoon prefix.
+These Ctrl+Shift mappings are distinct from Harpoon's `<C-h/j/k/l>` only when
+the terminal reports CSI-u or modifyOtherKeys input. If the terminal collapses
+Ctrl+Shift+letter to Ctrl+letter, use the built-in `<C-w>h/j/k/l` instead.
 
 Trailing whitespace is removed on save except for `markdown`, `mail`,
 `gitcommit`, `text`, `help`, and buffers without a filetype. Use
