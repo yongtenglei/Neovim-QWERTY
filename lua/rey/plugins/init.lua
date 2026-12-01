@@ -29,6 +29,7 @@ M.specs = {
   },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/folke/flash.nvim" },
+  { src = "https://github.com/keaising/im-select.nvim" },
   {
     src = "https://github.com/ThePrimeagen/harpoon",
     version = "harpoon2",
@@ -116,6 +117,7 @@ function M.setup()
   require("rey.plugins.git")
   require("rey.plugins.harpoon")
   require("rey.plugins.flash")
+  require("rey.plugins.im-select")
   require("rey.plugins.treesitter")
   require("rey.plugins.markdown")
   require("rey.plugins.markview")

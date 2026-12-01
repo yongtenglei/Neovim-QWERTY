@@ -20,6 +20,7 @@ lua/rey/plugins/nvim-surround.lua
 lua/rey/plugins/git.lua
 lua/rey/plugins/harpoon.lua
 lua/rey/plugins/flash.lua
+lua/rey/plugins/im-select.lua
 lua/rey/plugins/treesitter.lua
 lua/rey/plugins/markdown.lua
 lua/rey/plugins/markview.lua
@@ -67,6 +68,7 @@ nvim-pack-lock.json
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | harpoon | Per-project file marks and a quick menu |
 | flash.nvim | Search-label jumps and enhanced f/t motions |
+| im-select.nvim | Switch macOS input method with editor mode |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
 | nvim-treesitter | Parser installation plus Treesitter highlighting/indent (main branch) |
 | nvim-treesitter-context | Sticky enclosing function/class headers above the window |
@@ -129,6 +131,11 @@ can navigate windows.
 `flash.nvim` adds search labels: `ss` jumps to a typed pattern, `sS` jumps to
 a Treesitter node. It also enhances `f`/`t`/`F`/`T` and `,`; `;` stays mapped
 to command mode, so Flash skips it. `S` remains nvim-surround.
+
+`im-select.nvim` uses `macism` to switch to the ABC keyboard on `InsertLeave`
+and `CmdlineLeave`, then restores the previous input method on `InsertEnter`.
+This keeps Normal/Command mode in ASCII while preserving Chinese input in
+Insert mode.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
