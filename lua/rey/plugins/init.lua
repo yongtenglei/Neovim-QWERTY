@@ -37,6 +37,7 @@ M.specs = {
   { src = "https://github.com/windwp/nvim-ts-autotag" },
   { src = "https://github.com/dhruvasagar/vim-table-mode" },
   { src = "https://github.com/godlygeek/tabular" },
+  { src = "https://github.com/preservim/vim-markdown" },
   {
     src = "https://github.com/folke/todo-comments.nvim",
     version = vim.version.range("^1"),
@@ -106,6 +107,7 @@ function M.setup()
   require("rey.plugins.nvim-surround")
   require("rey.plugins.git")
   require("rey.plugins.treesitter")
+  require("rey.plugins.markdown")
   require("rey.plugins.todo-comments")
   require("rey.plugins.aerial")
   require("rey.plugins.telescope")

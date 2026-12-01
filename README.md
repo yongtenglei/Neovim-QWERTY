@@ -18,6 +18,7 @@ lua/rey/plugins/indent.lua
 lua/rey/plugins/nvim-surround.lua
 lua/rey/plugins/git.lua
 lua/rey/plugins/treesitter.lua
+lua/rey/plugins/markdown.lua
 lua/rey/plugins/todo-comments.lua
 lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
@@ -66,6 +67,7 @@ nvim-pack-lock.json
 | nvim-ts-autotag | Close and rename paired HTML/JSX tags |
 | vim-table-mode | Create and align Markdown/ReST tables while typing |
 | tabular | Alignment backend used by vim-table-mode |
+| vim-markdown | Markdown heading folds, TOC, and link navigation |
 | todo-comments.nvim | Highlight TODO/FIX/HACK/NOTE comments |
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
@@ -96,6 +98,11 @@ Svelte, and similar filetypes when a Treesitter parser is available.
 alignment backend. The default `<leader>t` mappings are kept. Markdown and ReST
 filetypes get their own corner characters automatically; no global table-mode
 options are overridden.
+
+`vim-markdown` adds heading folds, TOC commands, header navigation, and link
+handling. Folding uses `foldmethod=expr`; `zM`/`zR` and the usual fold commands
+work. Treesitter still provides the main highlighting; conceal remains off
+because `conceallevel` stays at its default `0`.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
@@ -201,6 +208,34 @@ the rest are buffer-local while table mode is active.
 | n | `<leader>tfa` / `<leader>tfe` | Add / evaluate a formula |
 | n | `<leader>t?` | Echo the current cell |
 | n | `<leader>ts` | Sort the table |
+
+### Markdown navigation
+
+These are `vim-markdown` defaults. `gx` and `ge` work in normal and visual
+mode; the header motions also work in both modes.
+
+| Mode | Keys | Action |
+| --- | --- | --- |
+| n, x | `gx` | Open the link under the cursor in the system handler |
+| n, x | `ge` | Open the linked Markdown file for editing; falls back to `gf` |
+| n, x | `]]` / `[[` | Next / previous header |
+| n, x | `][` / `[]` | Next / previous sibling header |
+| n, x | `]h` | Go to the current header |
+| n, x | `]u` | Go to the parent header |
+
+Useful commands:
+
+| Command | Action |
+| --- | --- |
+| `:Toc` | Open a vertical TOC window |
+| `:Toch` / `:Toct` | Open the TOC horizontally / in a new tab |
+| `:InsertToc [level]` | Insert a TOC at the cursor |
+| `:HeaderIncrease` / `:HeaderDecrease` | Shift heading levels |
+| `:TableFormat` | Format the Markdown table under the cursor |
+
+`ge` replaces Vim's backward end-of-word motion in Markdown buffers. The old
+config also set `vim_markdown_no_extensions_in_markdown = 1`, so wiki-style
+links resolve without a `.md` extension.
 
 ### Incremental selection
 
