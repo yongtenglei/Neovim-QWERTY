@@ -93,6 +93,10 @@ Svelte, and similar filetypes when a Treesitter parser is available.
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
 
+Inlay hints are enabled per buffer when an LSP client attaches. gopls,
+basedpyright, and rust-analyzer request their own hint types in `lsp/*.lua`;
+`<leader>uh` toggles the hints for the current buffer.
+
 blink.cmp uses its native snippet preset and downloads the prebuilt Rust fuzzy
 library from its release tag; if that fails it falls back to the Lua matcher.
 
@@ -140,6 +144,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>fv` | Find symbols via aerial |
 | n | `<leader>cf` | Format the buffer |
 | v | `<leader>cf` | Format the selection |
+| n | `<leader>uh` | Toggle LSP inlay hints |
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |

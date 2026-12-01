@@ -114,6 +114,10 @@ map("n", "<leader>fn", function()
   builtin.find_files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "Find Neovim files" })
 
+map("n", "<leader>uh", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+end, { desc = "Toggle inlay hints" })
+
 -- LSP keymaps attach per buffer, following the previous config.
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),

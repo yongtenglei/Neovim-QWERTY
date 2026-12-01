@@ -44,3 +44,12 @@ vim.lsp.enable({
   "rust_analyzer",
   "basedpyright",
 })
+
+-- Servers only send inlay hints when they are enabled. gopls, basedpyright,
+-- and rust-analyzer already request specific hints in lsp/*.lua.
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("lsp-inlay-hints", { clear = true }),
+  callback = function(args)
+    vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+  end,
+})
