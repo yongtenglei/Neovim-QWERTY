@@ -9,5 +9,6 @@ require("which-key").setup({
     { "<leader>g", group = "Git" },
     { "<leader>c", group = "Code" },
     { "<leader>r", group = "Rename" },
+    { "<leader>u", group = "UI" },
   },
 })
