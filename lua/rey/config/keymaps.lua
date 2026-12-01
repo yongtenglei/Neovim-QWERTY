@@ -12,6 +12,80 @@ map("n", "<leader><cr>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight
 -- Tradeoff: this shadows the built-in `;` (repeat last f/t search).
 map("n", ";", ":", { desc = "Enter command mode" })
 
+-- Personal motions from the old config.
+map("n", "H", "0", { desc = "Start of line" })
+map("n", "L", "$", { desc = "End of line" })
+map({ "n", "v" }, "J", "5j", { desc = "Move 5 lines down" })
+map({ "n", "v" }, "K", "5k", { desc = "Move 5 lines up" })
+map("n", "=", "nzz", { desc = "Next search, centered" })
+map("n", "-", "Nzz", { desc = "Previous search, centered" })
+
+-- Line indentation without leaving Normal mode; Visual keeps the selection.
+map("n", "<", "<<", { desc = "Indent line" })
+map("n", ">", ">>", { desc = "Deindent line" })
+map("v", "<", "<gv", { desc = "Indent selection" })
+map("v", ">", ">gv", { desc = "Deindent selection" })
+map("v", "<A-Down>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "<A-Up>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+
+-- Personal comment and misc mappings.
+local function comment_line(position)
+  local lnum = vim.fn.line(".")
+  local indent = vim.fn.matchstr(vim.fn.getline(lnum), "^\\s*")
+  local cs = vim.bo.commentstring:gsub("%%s", "")
+  if position == "above" then
+    vim.api.nvim_buf_set_lines(0, lnum - 1, lnum - 1, false, { indent .. cs })
+  elseif position == "below" then
+    vim.api.nvim_buf_set_lines(0, lnum, lnum, false, { indent .. cs })
+  else
+    local line = vim.fn.getline(lnum)
+    if line:find("%S") then
+      vim.fn.setline(lnum, line .. " " .. cs)
+    end
+  end
+end
+
+map("n", "<leader>cc", "gcc", { desc = "Comment line", remap = true })
+map("n", "<leader>cu", "gbc", { desc = "Comment block", remap = true })
+map("n", "<leader>cO", function()
+  comment_line("above")
+end, { desc = "Comment above" })
+map("n", "<leader>co", function()
+  comment_line("below")
+end, { desc = "Comment below" })
+map("n", "<leader>cA", function()
+  comment_line("eol")
+end, { desc = "Comment end of line" })
+
+map("n", "Q", "<cmd>q!<cr>", { desc = "Quick exit" })
+map("n", "<leader>sc", "<cmd>set spell!<cr>", { desc = "Toggle spell check" })
+map("n", "<leader>rc", "<cmd>edit " .. vim.fn.stdpath("config") .. "/init.lua<cr>", { desc = "Edit config" })
+map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+
+-- Personal window, tab, and buffer management.
+map("n", "sk", "<cmd>set nosplitbelow<cr><cmd>split<cr><cmd>set splitbelow<cr>", { desc = "Split above" })
+map("n", "sj", "<cmd>set splitbelow<cr><cmd>split<cr>", { desc = "Split below" })
+map("n", "sh", "<cmd>set nosplitright<cr><cmd>vsplit<cr><cmd>set splitright<cr>", { desc = "Split left" })
+map("n", "sl", "<cmd>set splitright<cr><cmd>vsplit<cr>", { desc = "Split right" })
+map("n", "srh", "<C-w>b<C-w>K", { desc = "Rotate window up" })
+map("n", "srv", "<C-w>b<C-w>H", { desc = "Rotate window left" })
+map("n", "<Up>", "<cmd>res +5<cr>", { desc = "Increase height" })
+map("n", "<Down>", "<cmd>res -5<cr>", { desc = "Decrease height" })
+map("n", "<Left>", "<cmd>vertical resize+5<cr>", { desc = "Increase width" })
+map("n", "<Right>", "<cmd>vertical resize-5<cr>", { desc = "Decrease width" })
+map("n", "ti", "<cmd>tabe<cr>", { desc = "New tab" })
+map("n", "th", "<cmd>-tabnext<cr>", { desc = "Previous tab" })
+map("n", "tl", "<cmd>+tabnext<cr>", { desc = "Next tab" })
+map("n", "tmh", "<cmd>-tabmove<cr>", { desc = "Move tab left" })
+map("n", "tml", "<cmd>+tabmove<cr>", { desc = "Move tab right" })
+map("n", "bh", "<cmd>bp<cr>", { desc = "Previous buffer" })
+map("n", "bl", "<cmd>bn<cr>", { desc = "Next buffer" })
+map("n", "<leader>Wh", "<C-w>h", { desc = "Window left" })
+map("n", "<leader>Wj", "<C-w>j", { desc = "Window down" })
+map("n", "<leader>Wk", "<C-w>k", { desc = "Window up" })
+map("n", "<leader>Wl", "<C-w>l", { desc = "Window right" })
+map("n", "<leader>WW", "<C-w>w", { desc = "Next window" })
+
 -- Floating terminal, available from Normal and Terminal modes.
 map({ "n", "t" }, "<C-t>", function()
   require("rey.terminal").toggle()

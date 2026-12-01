@@ -53,3 +53,31 @@ vim.api.nvim_create_autocmd("BufReadPre", {
     })
   end,
 })
+
+-- Trim trailing whitespace on save. Markdown and prose formats keep trailing
+-- spaces because they can be meaningful.
+local trim_skip = {
+  mail = true,
+  markdown = true,
+  gitcommit = true,
+  text = true,
+  help = true,
+  [""] = true,
+}
+
+local function trim_trailing_whitespace()
+  local view = vim.fn.winsaveview()
+  vim.cmd([[keeppatterns %s/\s\+$//e]])
+  vim.fn.winrestview(view)
+end
+
+vim.api.nvim_create_user_command("TrimWhitespace", trim_trailing_whitespace, {})
+
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = vim.api.nvim_create_augroup("trim-whitespace", { clear = true }),
+  callback = function()
+    if not vim.bo.binary and not trim_skip[vim.bo.filetype] then
+      trim_trailing_whitespace()
+    end
+  end,
+})

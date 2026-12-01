@@ -207,6 +207,52 @@ pure Find prefix so which-key can label and expand it.
 | n | `gO` | Document symbols via Telescope |
 | n | `gW` | Workspace symbols via Telescope |
 
+### Personal motions
+
+| Mode | Keys | Action |
+| --- | --- | --- |
+| n | `H` | Start of line |
+| n | `L` | End of line |
+| n, v | `J` / `K` | Move 5 lines down / up |
+| n | `=` / `-` | Next / previous search, centered |
+| n | `Q` | Quit without saving |
+
+### Personal editing
+
+| Mode | Keys | Action |
+| --- | --- | --- |
+| n | `<` / `>` | Indent / deindent the current line |
+| v | `<` / `>` | Indent / deindent the selection, keep it selected |
+| v | `<A-Down>` / `<A-Up>` | Move the selected lines down / up |
+| n | `<leader>cc` / `<leader>cu` | Comment line / block |
+| n | `<leader>cO` / `<leader>co` / `<leader>cA` | Comment above / below / end of line |
+| n | `<leader>sc` | Toggle spell check |
+| n | `<leader>rc` | Edit `init.lua` |
+| t | `<Esc><Esc>` | Exit terminal mode |
+
+### Windows and tabs
+
+| Mode | Keys | Action |
+| --- | --- | --- |
+| n | `sk` / `sj` | Split above / below |
+| n | `sh` / `sl` | Split left / right |
+| n | `srh` / `srv` | Rotate the window layout |
+| n | `<Up>` / `<Down>` | Increase / decrease window height |
+| n | `<Left>` / `<Right>` | Increase / decrease window width |
+| n | `ti` | New tab |
+| n | `th` / `tl` | Previous / next tab |
+| n | `tmh` / `tml` | Move tab left / right |
+| n | `bh` / `bl` | Previous / next buffer |
+| n | `<leader>Wh` / `Wj` / `Wk` / `Wl` | Move focus left / down / up / right |
+| n | `<leader>WW` | Move focus to the next window |
+
+The old `<leader>h/j/k/l` window navigation now lives under `<leader>W...`
+because `<leader>h` is the Harpoon prefix.
+
+Trailing whitespace is removed on save except for `markdown`, `mail`,
+`gitcommit`, `text`, `help`, and buffers without a filetype. Use
+`:TrimWhitespace` to run it manually.
+
 ### Markdown tables
 
 These are `vim-table-mode` defaults. Toggle and tableize mappings are global;
