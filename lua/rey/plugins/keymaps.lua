@@ -102,6 +102,9 @@ map("v", "<leader>cf", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format selection" })
 
+map("n", "<leader>df", "<cmd>FormatDisable<cr>", { desc = "Disable format on save" })
+map("n", "<leader>ef", "<cmd>FormatEnable<cr>", { desc = "Enable format on save" })
+
 map("n", "<leader>fh", builtin.help_tags, { desc = "Find help" })
 map("n", "<leader>fk", builtin.keymaps, { desc = "Find keymaps" })
 map("n", "<leader>ff", builtin.find_files, { desc = "Find files" })

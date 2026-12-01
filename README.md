@@ -144,9 +144,11 @@ Bufferline shows listed buffers; Incline adds a floating filename label in the
 top-right of each window, but only when the layout has more than one window.
 
 Conform formats supported filetypes on save; `vim.b.disable_autoformat = true`
-or `vim.g.disable_autoformat = true` disables it. Lint runs on buffer enter,
-after writes, and after insert mode. Diagnostics are severity-sorted with
-rounded floats, inline messages, and error-only underlines.
+or `vim.g.disable_autoformat = true` disables it. `<leader>df` disables it
+globally, `<leader>ef` re-enables it, and `:FormatDisable!` disables it only
+for the current buffer. Lint runs on buffer enter, after writes, and after
+insert mode. Diagnostics are severity-sorted with rounded floats, inline
+messages, and error-only underlines.
 
 The first startup with frecency master migrates `file_frecency.bin` to
 `file_frecency_v2.bin`; the v1 file is kept for rollback.
@@ -235,6 +237,8 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>cO` / `<leader>co` / `<leader>cA` | Comment above / below / end of line |
 | n | `<leader>sc` | Toggle spell check |
 | n | `<leader>rc` | Edit `init.lua` |
+| n | `<leader>df` | Disable format on save |
+| n | `<leader>ef` | Enable format on save |
 | n | `<leader>mp` | Toggle Markdown preview |
 | t | `<Esc><Esc>` | Exit terminal mode |
 
