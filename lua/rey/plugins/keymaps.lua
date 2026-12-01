@@ -3,6 +3,15 @@
 local map = vim.keymap.set
 local gitsigns = require("gitsigns")
 local harpoon = require("harpoon")
+local flash = require("flash")
+
+-- Flash jump labels. S alone stays nvim-surround; sS is the Treesitter jump.
+map({ "n", "x", "o" }, "ss", function()
+  flash.jump()
+end, { desc = "Flash jump" })
+map({ "n", "x", "o" }, "sS", function()
+  flash.treesitter()
+end, { desc = "Flash Treesitter" })
 
 -- Harpoon file marks. Jumps use the old Ctrl-level slots; add/menu stay on
 -- <leader>h because <C-p> is yanky and <C-e> is scroll-line.

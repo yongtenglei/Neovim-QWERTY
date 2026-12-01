@@ -19,6 +19,7 @@ lua/rey/plugins/guess-indent.lua
 lua/rey/plugins/nvim-surround.lua
 lua/rey/plugins/git.lua
 lua/rey/plugins/harpoon.lua
+lua/rey/plugins/flash.lua
 lua/rey/plugins/treesitter.lua
 lua/rey/plugins/markdown.lua
 lua/rey/plugins/todo-comments.lua
@@ -64,6 +65,7 @@ nvim-pack-lock.json
 | incline.nvim | Floating filename labels in each window |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | harpoon | Per-project file marks and a quick menu |
+| flash.nvim | Search-label jumps and enhanced f/t motions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
 | nvim-treesitter | Parser installation plus Treesitter highlighting/indent (main branch) |
 | nvim-treesitter-context | Sticky enclosing function/class headers above the window |
@@ -116,6 +118,10 @@ because `conceallevel` stays at its default `0`.
 Harpoon keeps a small ordered file list per project. The four jumps use
 `<C-h>`/`<C-j>`/`<C-k>`/`<C-l>`; add and menu stay on `<leader>h` because
 `<C-p>` is yanky and `<C-e>` is scroll-line.
+
+`flash.nvim` adds search labels: `ss` jumps to a typed pattern, `sS` jumps to
+a Treesitter node. It also enhances `f`/`t`/`F`/`T` and `,`; `;` stays mapped
+to command mode, so Flash skips it. `S` remains nvim-surround.
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
@@ -261,6 +267,8 @@ links resolve without a `.md` extension.
 | n | `<C-k>` | Select slot 3 |
 | n | `<C-l>` | Select slot 4 |
 | n | `<leader>h[` / `<leader>h]` | Previous / next marked file |
+| n, x, o | `ss` | Flash jump to a typed pattern |
+| n, x, o | `sS` | Flash jump to a Treesitter node |
 
 ### Incremental selection
 
