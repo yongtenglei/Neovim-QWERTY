@@ -76,6 +76,7 @@ M.specs = {
     version = vim.version.range("^1"),
   },
   { src = "https://github.com/moyiz/blink-emoji.nvim" },
+  { src = "https://github.com/rafamadriz/friendly-snippets" },
   { src = "https://github.com/stevearc/conform.nvim" },
   { src = "https://github.com/mfussenegger/nvim-lint" },
   { src = "https://github.com/gbprod/yanky.nvim" },

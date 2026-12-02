@@ -74,6 +74,7 @@ nvim-pack-lock.json
 | symbol-usage.nvim | LSP symbol usage counts above definitions |
 | harpoon-lualine | Harpoon slot indicator in lualine |
 | blink-emoji.nvim | Emoji completion source for blink.cmp |
+| friendly-snippets | VS Code snippet collection loaded by blink's native source |
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | mini.pairs | Auto-pairs in insert and command mode |
 | mini.splitjoin | Toggle bracketed code between one line and one item per line |
@@ -223,7 +224,8 @@ grep, settings, and quit.
 `modes.nvim` colors the cursorline, line numbers, and sign column by mode.
 `symbol-usage.nvim` adds LSP reference/definition/implementation counts above
 symbols. The lualine `harpoon2` component shows marked Harpoon slots, and
-blink.cmp includes an emoji source triggered by `:`.
+blink.cmp includes an emoji source triggered by `:`. Friendly-snippets is
+loaded by blink's native snippet source; LuaSnip is not required.
 
 Conform formats supported filetypes on save; `vim.b.disable_autoformat = true`
 or `vim.g.disable_autoformat = true` disables it. `<leader>df` disables it
