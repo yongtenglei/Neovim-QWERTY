@@ -331,6 +331,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `L` | End of line |
 | n, v | `J` / `K` | Move 5 lines down / up |
 | n | `=` / `-` | Next / previous search, centered |
+| n | `ZR` | Restart Neovim and restore the session |
 | n | `Q` | Quit without saving |
 
 ### Personal editing

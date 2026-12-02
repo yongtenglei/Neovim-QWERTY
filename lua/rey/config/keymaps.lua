@@ -79,6 +79,7 @@ map("n", "<leader>cA", function()
 end, { desc = "Comment end of line" })
 
 map("n", "Q", "<cmd>q!<cr>", { desc = "Quick exit" })
+map("n", "ZR", "<cmd>restart<cr>", { desc = "Restart Neovim" })
 map("n", "<leader>sc", "<cmd>set spell!<cr>", { desc = "Toggle spell check" })
 map("n", "<leader>rc", "<cmd>edit " .. vim.fn.stdpath("config") .. "/init.lua<cr>", { desc = "Edit config" })
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
