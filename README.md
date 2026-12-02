@@ -105,6 +105,10 @@ runs `:TSUpdate` after the plugin itself is updated.
 window when it scrolls out of view. `rainbow-delimiters.nvim` colors matching
 delimiters by nesting depth; Lua also colors `function`/`if`/`for` blocks.
 
+`mini.map` opens its minimap at startup. `<leader>mm` toggles it; because the
+prefix is still labeled Markdown for `<leader>mp`, the minimap entry appears in
+that which-key group.
+
 `guess-indent.nvim` overrides the global 2-space defaults per buffer from the
 file's existing indentation. Tabs disable `expandtab`; spaces set `tabstop`,
 `softtabstop`, and `shiftwidth` to the detected width. `.editorconfig` still
