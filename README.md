@@ -30,6 +30,7 @@ lua/rey/plugins/aerial.lua
 lua/rey/plugins/telescope.lua
 lua/rey/plugins/blink.lua
 lua/rey/plugins/lsp.lua
+lua/rey/plugins/whichpy.lua
 lua/rey/plugins/conform.lua
 lua/rey/plugins/lint.lua
 lua/rey/plugins/diagnostics.lua
@@ -85,6 +86,7 @@ nvim-pack-lock.json
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
 | nvim-lspconfig | Default configurations for language servers |
+| whichpy.nvim | Select the Python interpreter for LSPs |
 | blink.cmp | Completion, snippets, signature help, and Rust fuzzy matching |
 | conform.nvim | Formatting on save and on demand |
 | nvim-lint | Filetype-based linting after edits and writes |
@@ -168,6 +170,10 @@ numbering, and running normal/Ex commands at cursors, are documented under
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
 
+`whichpy.nvim` selects a Python interpreter for basedpyright and remembers it
+per directory. `<leader>fP` opens the Telescope picker; debugger integration is
+left unconfigured.
+
 Inlay hints are enabled per buffer when an LSP client attaches. gopls,
 basedpyright, and rust-analyzer request their own hint types in `lsp/*.lua`;
 `<leader>uh` toggles the hints for the current buffer.
@@ -225,6 +231,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |
+| n | `<leader>fP` | Select the Python interpreter |
 | n | `<leader>fF` | Find files via frecency in the current workspace |
 | n | `<leader>fs` | Select a Telescope picker |
 | n | `<leader>fw` | Grep the word under the cursor |

@@ -167,6 +167,10 @@
       "src": "https://github.com/folke/which-key.nvim.git",
       "version": "3.0.0 - 4.0.0"
     },
+    "whichpy.nvim": {
+      "rev": "96bc91d36d52fd64f1e5ab358c1b85f313c11628",
+      "src": "https://github.com/neolooong/whichpy.nvim"
+    },
     "yanky.nvim": {
       "rev": "edcbe0f6d693b9e7860626094f886a2d79cfe63b",
       "src": "https://github.com/gbprod/yanky.nvim"
