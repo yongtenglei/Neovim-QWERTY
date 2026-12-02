@@ -20,7 +20,6 @@ lua/rey/plugins/indent.lua
 lua/rey/plugins/guess-indent.lua
 lua/rey/plugins/nvim-surround.lua
 lua/rey/plugins/git.lua
-lua/rey/plugins/project.lua
 lua/rey/plugins/harpoon.lua
 lua/rey/plugins/flash.lua
 lua/rey/plugins/treesitter.lua
@@ -71,7 +70,6 @@ nvim-pack-lock.json
 | bufferline.nvim | Buffer tabs with LSP diagnostics and pick mode |
 | incline.nvim | Floating filename labels in each window |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
-| project.nvim | Set cwd to the detected project root |
 | harpoon | Per-project file marks and a quick menu |
 | flash.nvim | Search-label jumps and enhanced f/t motions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
@@ -137,10 +135,6 @@ folds closed, the folded sections stay hidden until `zR`.
 Harpoon keeps a small ordered file list per project. The four jumps use
 `<C-h>`/`<C-j>`/`<C-k>`/`<C-l>`; add/menu use `<leader>H` so `<leader>h/j/k/l`
 can navigate windows.
-
-`project.nvim` detects project roots from `go.mod`, `go.work`, `Cargo.toml`,
-`package.json`, or git, and changes the working directory to that root. The
-`:Project` command exposes its project history and management menu.
 
 `flash.nvim` adds search labels: `ss` jumps to a typed pattern, `sS` jumps to
 a Treesitter node. It also enhances `f`/`t`/`F`/`T` and `,`; `;` stays mapped
@@ -231,7 +225,6 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |
-| n | `<leader>fp` | Open the project picker |
 | n | `<leader>fF` | Find files via frecency in the current workspace |
 | n | `<leader>fs` | Select a Telescope picker |
 | n | `<leader>fw` | Grep the word under the cursor |
