@@ -231,6 +231,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |
+| n | `<leader>fp` | Open the project picker |
 | n | `<leader>fF` | Find files via frecency in the current workspace |
 | n | `<leader>fs` | Select a Telescope picker |
 | n | `<leader>fw` | Grep the word under the cursor |
