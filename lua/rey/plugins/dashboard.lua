@@ -109,14 +109,6 @@ vim.api.nvim_create_autocmd("FileType", {
   group = alpha_group,
   callback = clean_alpha_window,
 })
-vim.api.nvim_create_autocmd("FileType", {
-  group = alpha_group,
-  callback = function()
-    if vim.bo.filetype ~= "alpha" then
-      restore_window()
-    end
-  end,
-})
 vim.api.nvim_create_autocmd("BufWinLeave", {
   group = alpha_group,
   callback = function()
