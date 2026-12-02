@@ -33,11 +33,22 @@ map("n", "<leader>H]", function()
   harpoon:list():next()
 end, { desc = "Harpoon: Next file" })
 
--- Hunk navigation is mapped by mini.diff as ]c/[c. Gitsigns still owns signs,
--- blame, and staging.
-map("n", "<leader>gd", function()
-  require("mini.diff").toggle_overlay()
-end, { desc = "Toggle diff overlay" })
+-- Hunk navigation. In diff mode use Vim's built-in ]c/[c instead.
+map("n", "]c", function()
+  if vim.wo.diff then
+    vim.cmd.normal({ "]c", bang = true })
+  else
+    gitsigns.nav_hunk("next")
+  end
+end, { desc = "Next git hunk" })
+
+map("n", "[c", function()
+  if vim.wo.diff then
+    vim.cmd.normal({ "[c", bang = true })
+  else
+    gitsigns.nav_hunk("prev")
+  end
+end, { desc = "Previous git hunk" })
 
 -- Blame the current line (float) or the whole buffer (vertical split).
 map("n", "<leader>gb", gitsigns.blame_line, { desc = "Blame line" })

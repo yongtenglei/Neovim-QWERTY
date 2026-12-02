@@ -16,12 +16,3 @@ require("gitsigns").setup({
   },
   current_line_blame_formatter = "<author>, <author_time:%Y-%m-%d> - <summary>",
 })
-
--- Group adjacent hunks like `git diff` and provide an inline overlay.
-require("mini.diff").setup({
-  view = { overlay_style = "hunk" },
-  mappings = {
-    goto_next = "]c",
-    goto_prev = "[c",
-  },
-})
