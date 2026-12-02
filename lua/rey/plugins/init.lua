@@ -20,6 +20,7 @@ M.specs = {
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/nvim-mini/mini.pairs" },
   { src = "https://github.com/nvim-mini/mini.splitjoin" },
+  { src = "https://github.com/nvim-mini/mini.map" },
   { src = "https://github.com/mg979/vim-visual-multi" },
   {
     src = "https://github.com/lukas-reineke/indent-blankline.nvim",
@@ -123,6 +124,7 @@ function M.setup()
   require("rey.plugins.ui")
   require("rey.plugins.mini-pairs")
   require("rey.plugins.mini-splitjoin")
+  require("rey.plugins.mini-map")
   require("rey.plugins.indent")
   require("rey.plugins.guess-indent")
   require("rey.plugins.nvim-surround")

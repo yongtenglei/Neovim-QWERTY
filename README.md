@@ -15,6 +15,7 @@ lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/mini-pairs.lua
 lua/rey/plugins/mini-splitjoin.lua
+lua/rey/plugins/mini-map.lua
 lua/rey/plugins/indent.lua
 lua/rey/plugins/guess-indent.lua
 lua/rey/plugins/nvim-surround.lua
@@ -60,6 +61,7 @@ nvim-pack-lock.json
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | mini.pairs | Auto-pairs in insert and command mode |
 | mini.splitjoin | Toggle bracketed code between one line and one item per line |
+| mini.map | Optional minimap |
 | vim-visual-multi | Multiple cursors and selections |
 | indent-blankline.nvim | Rainbow indent guides (`▎`) |
 | guess-indent.nvim | Detect per-buffer tabs/spaces and indent width |
@@ -269,6 +271,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>df` | Disable format on save |
 | n | `<leader>ef` | Enable format on save |
 | n | `<leader>ig` | Generate a `.gitignore` from templates |
+| n | `<leader>mm` | Toggle the minimap |
 | n | `<C-d>` | Select the word under the cursor / next occurrence |
 | n | `<C-Down>` / `<C-Up>` | Add a cursor below / above |
 | n | `n` / `N` | Next / previous match in a multi-cursor session |

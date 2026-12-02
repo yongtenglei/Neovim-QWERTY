@@ -103,6 +103,7 @@ map("v", "<leader>cf", function()
 end, { desc = "Format selection" })
 
 map("n", "gS", "<cmd>lua MiniSplitjoin.toggle()<cr>", { desc = "Toggle split/join" })
+map("n", "<leader>mm", "<cmd>lua MiniMap.toggle()<cr>", { desc = "Toggle minimap" })
 
 map("n", "<leader>df", "<cmd>FormatDisable<cr>", { desc = "Disable format on save" })
 map("n", "<leader>ef", "<cmd>FormatEnable<cr>", { desc = "Enable format on save" })
