@@ -1,5 +1,4 @@
--- Python interpreter selection for basedpyright and optional DAP. The picker
--- uses Telescope; DAP integration is available but not configured here.
+-- Python interpreter selection for basedpyright. The picker uses Telescope.
 require("whichpy").setup({
   picker = { name = "telescope" },
   locator = {

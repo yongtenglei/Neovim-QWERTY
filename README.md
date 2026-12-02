@@ -188,8 +188,7 @@ enabled with `vim.lsp.enable`.
 `whichpy.nvim` selects a Python interpreter for basedpyright and remembers it
 per directory. `<leader>fP` opens the Telescope picker; the uv locator is
 enabled alongside workspace, pyenv, poetry, pdm, and conda. The selected
-interpreter appears in the lualine `whichpy` component. Debugger integration is
-left unconfigured.
+interpreter appears in the lualine `whichpy` component.
 
 Inlay hints are enabled per buffer when an LSP client attaches. gopls,
 basedpyright, and rust-analyzer request their own hint types in `lsp/*.lua`;

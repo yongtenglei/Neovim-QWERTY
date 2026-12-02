@@ -28,7 +28,6 @@ require("mason-tool-installer").setup({
     "stylelint",
     "jsonlint",
     "hadolint",
-    "vale",
   },
   auto_update = false,
 })
