@@ -9,7 +9,6 @@ lint.linters_by_ft = {
   css = { "stylelint" },
   json = { "jsonlint" },
   dockerfile = { "hadolint" },
-  text = { "vale" },
 }
 
 local group = vim.api.nvim_create_augroup("lint", { clear = true })
