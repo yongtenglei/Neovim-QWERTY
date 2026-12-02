@@ -76,7 +76,7 @@ vim.api.nvim_create_user_command("TrimWhitespace", trim_trailing_whitespace, {})
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("trim-whitespace", { clear = true }),
   callback = function()
-    if not vim.bo.binary and not trim_skip[vim.bo.filetype] then
+    if vim.bo.modifiable and vim.bo.buftype == "" and not vim.bo.binary and not trim_skip[vim.bo.filetype] then
       trim_trailing_whitespace()
     end
   end,
