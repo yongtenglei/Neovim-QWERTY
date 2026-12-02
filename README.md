@@ -119,6 +119,7 @@ nvim-pack-lock.json
 | duck.nvim | Hatch and cook a floating duck for fun |
 | let-it-snow.nvim | Let snow fall in the current buffer |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
+| plenary.nvim | Lua utility library used by Telescope and other plugins |
 | gitignore.nvim | Generate `.gitignore` from templates |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
 | telescope-frecency.nvim | Frecency-ranked file picker; tracks master (v2 algorithm/DB) |
@@ -130,9 +131,9 @@ runs `:TSUpdate` after the plugin itself is updated.
 window when it scrolls out of view. `rainbow-delimiters.nvim` colors matching
 delimiters by nesting depth; Lua also colors `function`/`if`/`for` blocks.
 
-`mini.map` opens its minimap at startup. `<leader>mm` toggles it; because the
-prefix is still labeled Markdown for `<leader>mp`, the minimap entry appears in
-that which-key group.
+`mini.map` opens when the first normal file buffer is shown; the dashboard is
+excluded. `<leader>mm` toggles it; because the prefix is still labeled Markdown
+for `<leader>mp`, the minimap entry appears in that which-key group.
 
 `guess-indent.nvim` overrides the global 2-space defaults per buffer from the
 file's existing indentation. Tabs disable `expandtab`; spaces set `tabstop`,
@@ -284,7 +285,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader><CR>` | Clear search highlight |
 | n | `<leader>yf` | Copy the relative path and line number |
 | n | `<leader>yp` | Copy the absolute path and line number |
-| n | `<leader>yc` | Copy the selection as a Markdown code block |
+| x | `<leader>yc` | Copy the selection as a Markdown code block |
 | n | `<leader>bd` | Delete the current buffer |
 | n | `<leader>bD` | Delete hidden, unmodified buffers |
 | n | `<leader>pc` | Toggle automatic project cwd |
@@ -342,6 +343,19 @@ pure Find prefix so which-key can label and expand it.
 | n | `gt` | Go to type definition |
 | n | `gO` | Document symbols via Telescope |
 | n | `gW` | Workspace symbols via Telescope |
+
+### Dashboard
+
+The alpha dashboard is buffer-local; these keys work only on the startup screen.
+
+| Mode | Keys | Action |
+| --- | --- | --- |
+| n | `e` | New file |
+| n | `r` | Recently used files via Telescope |
+| n | `f` | Find files |
+| n | `t` | Find text |
+| n | `s` | Open the Neovim config |
+| n | `q` | Quit Neovim |
 
 ### Personal motions
 
