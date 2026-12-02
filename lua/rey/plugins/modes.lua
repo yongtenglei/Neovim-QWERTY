@@ -1,6 +1,5 @@
--- modes.nvim uses its default colors and cursor/line toggles. Keep only the
--- stronger blend from the old config and the dashboard exclusion.
+-- modes.nvim already ignores special buffers (including alpha) by buftype.
+-- Keep only the stronger line blend from the old config.
 require("modes").setup({
   line_opacity = 0.45,
-  ignore = { "NvimTree", "TelescopePrompt", "alpha" },
 })
