@@ -12,6 +12,7 @@ lua/rey/config/keymaps.lua
 lua/rey/config/autocmds.lua
 lua/rey/terminal.lua
 lua/rey/agent.lua
+lua/rey/buffers.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/mini-pairs.lua
@@ -230,6 +231,10 @@ mappings keep the old config's `Enter/i`, `Tab`, `a/d/r`, `x/c/p`, `H/I`,
 `R`, `q`, and split keys. oil remains available at `<leader>-` for editable
 directory buffers.
 
+Entering a normal file buffer changes Neovim's cwd to the nearest project
+root containing `.git`, `pyproject.toml`, `package.json`, `Cargo.toml`,
+`go.mod`, or `Makefile`. Unnamed and special buffers are ignored.
+
 The first startup with frecency master migrates `file_frecency.bin` to
 `file_frecency_v2.bin`; the v1 file is kept for rollback.
 
@@ -255,7 +260,9 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader><CR>` | Clear search highlight |
 | n | `<leader>yf` | Copy the relative path and line number |
 | n | `<leader>yp` | Copy the absolute path and line number |
-| x | `<leader>yc` | Copy the selection as a Markdown code block |
+| n | `<leader>yc` | Copy the selection as a Markdown code block |
+| n | `<leader>bd` | Delete the current buffer |
+| n | `<leader>bD` | Delete hidden, unmodified buffers |
 | n | `<leader>w` | Write buffer |
 | n | `<leader>q` | Quit window |
 | n, t | `<C-t>` | Toggle floating terminal |

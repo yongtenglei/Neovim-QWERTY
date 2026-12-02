@@ -54,6 +54,26 @@ vim.api.nvim_create_autocmd("BufReadPre", {
   end,
 })
 
+-- Follow the project root when entering a normal file buffer. This is a
+-- lightweight alternative to project.nvim: it only changes cwd when the file
+-- has a recognizable project marker and never runs for special buffers.
+local root_markers = { ".git", "pyproject.toml", "package.json", "Cargo.toml", "go.mod", "Makefile" }
+vim.api.nvim_create_autocmd("BufEnter", {
+  group = vim.api.nvim_create_augroup("project-cwd", { clear = true }),
+  callback = function(args)
+    local buftype = vim.bo[args.buf].buftype
+    local ft = vim.bo[args.buf].filetype
+    if buftype ~= "" or vim.api.nvim_buf_get_name(args.buf) == "" or ft == "oil" or ft == "NvimTree" or ft == "minimap" or ft == "TelescopePrompt" then
+      return
+    end
+
+    local root = vim.fs.root(args.buf, root_markers)
+    if root and root ~= vim.fn.getcwd() then
+      vim.cmd("cd " .. vim.fn.fnameescape(root))
+    end
+  end,
+})
+
 -- Trim trailing whitespace on save. Markdown and prose formats keep trailing
 -- spaces because they can be meaningful.
 local trim_skip = {

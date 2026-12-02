@@ -20,6 +20,13 @@ map("x", "<leader>yc", function()
   require("rey.agent").copy_codeblock()
 end, { desc = "Copy selection as Markdown code block" })
 
+map("n", "<leader>bd", function()
+  require("rey.buffers").delete_current()
+end, { desc = "Delete current buffer" })
+map("n", "<leader>bD", function()
+  require("rey.buffers").delete_hidden()
+end, { desc = "Delete hidden buffers" })
+
 -- Tradeoff: this shadows the built-in `;` (repeat last f/t search).
 map("n", ";", ":", { desc = "Enter command mode" })
 
