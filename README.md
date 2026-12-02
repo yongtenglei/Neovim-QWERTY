@@ -39,6 +39,7 @@ lua/rey/plugins/oil.lua
 lua/rey/plugins/tree.lua
 lua/rey/plugins/which-key.lua
 lua/rey/plugins/tiny-cmdline.lua
+lua/rey/plugins/im-select.lua
 lua/rey/plugins/just-for-fun.lua
 lua/rey/plugins/keymaps.lua
 lsp/lua_ls.lua
@@ -98,6 +99,7 @@ nvim-pack-lock.json
 | nvim-tree.lua | Primary file tree explorer |
 | which-key.nvim | Keymap discovery popup with labeled groups |
 | tiny-cmdline.nvim | Floating ui2 command line, 20% from the top |
+| im-select.nvim | Switch to ABC in Normal mode and restore the IME in Insert mode |
 | duck.nvim | Hatch and cook a floating duck for fun |
 | let-it-snow.nvim | Let snow fall in the current buffer |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
@@ -124,6 +126,10 @@ wins; `:GuessIndent` reruns detection manually.
 `duck.nvim` and `let-it-snow.nvim` are opt-in fun: `<leader>dd` hatches a duck,
 `<leader>dk` cooks it, and `<leader>sn` toggles snow in the current buffer.
 Neither plugin affects normal editing.
+
+`im-select.nvim` uses `macism` on macOS. It switches to
+`com.apple.keylayout.ABC` on `InsertLeave` and restores the previous input
+method on `InsertEnter`; no extra keymaps are needed.
 
 `nvim-ts-autotag` closes and renames paired tags in HTML, JSX, TSX, XML, Vue,
 Svelte, and similar filetypes when a Treesitter parser is available.
