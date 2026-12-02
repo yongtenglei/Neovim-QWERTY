@@ -136,10 +136,9 @@ to command mode, so Flash skips it. `S` remains nvim-surround.
 
 `vim-visual-multi` adds multiple cursors. `<C-d>` selects the word under the
 cursor and then the next occurrence; `<C-Down>`/`<C-Up>` add vertical cursors.
-macOS can capture Ctrl+Down/Up for Mission Control, so `<M-Down>`/`<M-Up>` are
-mapped as an Alt fallback. The word-selection key is `<C-d>` instead of the
-plugin default `<C-n>`, so yanky keeps `<C-n>` for ring cycling. `<C-d>`
-replaces Normal-mode half-page scrolling.
+The word-selection key is `<C-d>` instead of the plugin default `<C-n>`, so
+yanky keeps `<C-n>` for ring cycling. `<C-d>` replaces Normal-mode half-page
+scrolling.
 
 Most VM commands are buffer-local and exist only during a VM session, so the
 defaults do not leak into normal editing. Start with this core:
@@ -272,7 +271,6 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>ig` | Generate a `.gitignore` from templates |
 | n | `<C-d>` | Select the word under the cursor / next occurrence |
 | n | `<C-Down>` / `<C-Up>` | Add a cursor below / above |
-| n | `<M-Down>` / `<M-Up>` | Alt fallback when macOS captures Ctrl+Down/Up |
 | n | `n` / `N` | Next / previous match in a multi-cursor session |
 | n | `q` / `Q` | Skip / remove the current cursor |
 | n | `gS` | Toggle split/join for the bracketed code under the cursor |

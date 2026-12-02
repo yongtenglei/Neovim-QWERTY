@@ -111,10 +111,6 @@ map("n", "<leader>ig", function()
   require("gitignore").generate()
 end, { desc = "Generate .gitignore" })
 
--- Fallback for macOS setups where Ctrl-Down/Up is captured by Mission Control.
-map("n", "<M-Down>", "<Plug>(VM-Add-Cursor-Down)", { desc = "Add cursor down (Alt fallback)" })
-map("n", "<M-Up>", "<Plug>(VM-Add-Cursor-Up)", { desc = "Add cursor up (Alt fallback)" })
-
 map("n", "<leader>fh", builtin.help_tags, { desc = "Find help" })
 map("n", "<leader>fk", builtin.keymaps, { desc = "Find keymaps" })
 map("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
