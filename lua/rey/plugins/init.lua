@@ -76,6 +76,7 @@ M.specs = {
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
   { src = "https://github.com/wintermute-cell/gitignore.nvim" },
   { src = "https://github.com/neolooong/whichpy.nvim" },
+  { src = "https://github.com/nvim-tree/nvim-tree.lua" },
   { src = "https://github.com/stevearc/oil.nvim" },
   { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
   {
@@ -143,6 +144,7 @@ function M.setup()
   require("rey.plugins.whichpy")
   require("rey.plugins.yanky")
   require("rey.plugins.oil")
+  require("rey.plugins.tree")
   require("rey.plugins.conform")
   require("rey.plugins.lint")
   require("rey.plugins.diagnostics")

@@ -4,6 +4,10 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- nvim-tree owns directory browsing; disable netrw before plugins load.
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 require("rey.config.options")
 require("rey.config.keymaps")
 require("rey.config.autocmds")

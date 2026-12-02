@@ -36,6 +36,7 @@ lua/rey/plugins/lint.lua
 lua/rey/plugins/diagnostics.lua
 lua/rey/plugins/yanky.lua
 lua/rey/plugins/oil.lua
+lua/rey/plugins/tree.lua
 lua/rey/plugins/which-key.lua
 lua/rey/plugins/tiny-cmdline.lua
 lua/rey/plugins/keymaps.lua
@@ -93,6 +94,7 @@ nvim-pack-lock.json
 | yanky.nvim | Persistent yank ring, SQLite storage |
 | sqlite.lua | SQLite bindings for yanky |
 | oil.nvim | File explorer as an editable directory buffer |
+| nvim-tree.lua | Primary file tree explorer |
 | which-key.nvim | Keymap discovery popup with labeled groups |
 | tiny-cmdline.nvim | Floating ui2 command line, 20% from the top |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
@@ -193,6 +195,11 @@ for the current buffer. Lint runs on buffer enter, after writes, and after
 insert mode. Diagnostics are severity-sorted with rounded floats, inline
 messages, and error-only underlines.
 
+`nvim-tree` is the primary explorer; `tt` toggles it, and its buffer-local
+mappings keep the old config's `Enter/i`, `Tab`, `a/d/r`, `x/c/p`, `H/I`,
+`R`, `q`, and split keys. oil remains available at `<leader>-` for editable
+directory buffers.
+
 The first startup with frecency master migrates `file_frecency.bin` to
 `file_frecency_v2.bin`; the v1 file is kept for rollback.
 
@@ -245,6 +252,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>fy` | Open yank history |
 | n | `<leader>ft` | Search project todos with Telescope |
 | n | `<leader>-` | Open the parent directory in oil |
+| n | `tt` | Toggle nvim-tree |
 | n | `<leader>/` | Fuzzy search the current buffer |
 | n | `<leader>f/` | Live grep open files |
 | n | `<leader>fn` | Find Neovim config files |
