@@ -39,6 +39,7 @@ lua/rey/plugins/oil.lua
 lua/rey/plugins/tree.lua
 lua/rey/plugins/which-key.lua
 lua/rey/plugins/tiny-cmdline.lua
+lua/rey/plugins/just-for-fun.lua
 lua/rey/plugins/keymaps.lua
 lsp/lua_ls.lua
 lsp/gopls.lua
@@ -97,6 +98,8 @@ nvim-pack-lock.json
 | nvim-tree.lua | Primary file tree explorer |
 | which-key.nvim | Keymap discovery popup with labeled groups |
 | tiny-cmdline.nvim | Floating ui2 command line, 20% from the top |
+| duck.nvim | Hatch and cook a floating duck for fun |
+| let-it-snow.nvim | Let snow fall in the current buffer |
 | telescope.nvim | Fuzzy picker (depends on plenary.nvim) |
 | gitignore.nvim | Generate `.gitignore` from templates |
 | telescope-fzf-native.nvim | Native fzf sorter for Telescope; compiled by a `PackChanged` hook (`make`) |
@@ -117,6 +120,10 @@ that which-key group.
 file's existing indentation. Tabs disable `expandtab`; spaces set `tabstop`,
 `softtabstop`, and `shiftwidth` to the detected width. `.editorconfig` still
 wins; `:GuessIndent` reruns detection manually.
+
+`duck.nvim` and `let-it-snow.nvim` are opt-in fun: `<leader>dd` hatches a duck,
+`<leader>dk` cooks it, and `<leader>sn` toggles snow in the current buffer.
+Neither plugin affects normal editing.
 
 `nvim-ts-autotag` closes and renames paired tags in HTML, JSX, TSX, XML, Vue,
 Svelte, and similar filetypes when a Treesitter parser is available.
@@ -299,6 +306,9 @@ pure Find prefix so which-key can label and expand it.
 | n | `q` / `Q` | Skip / remove the current cursor |
 | n | `gS` | Toggle split/join for the bracketed code under the cursor |
 | n | `<leader>mp` | Toggle Markdown preview |
+| n | `<leader>dd` | Hatch a duck |
+| n | `<leader>dk` | Cook the duck |
+| n | `<leader>sn` | Toggle snow in the current buffer |
 | t | `<Esc><Esc>` | Exit terminal mode |
 
 ### Windows and tabs

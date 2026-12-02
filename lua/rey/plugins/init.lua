@@ -78,6 +78,8 @@ M.specs = {
   { src = "https://github.com/neolooong/whichpy.nvim" },
   { src = "https://github.com/nvim-tree/nvim-tree.lua" },
   { src = "https://github.com/stevearc/oil.nvim" },
+  { src = "https://github.com/tamton-aquib/duck.nvim" },
+  { src = "https://github.com/marcussimonsen/let-it-snow.nvim" },
   { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
   {
     src = "https://github.com/nvim-telescope/telescope-frecency.nvim",
@@ -150,6 +152,7 @@ function M.setup()
   require("rey.plugins.diagnostics")
   require("rey.plugins.which-key")
   require("rey.plugins.tiny-cmdline")
+  require("rey.plugins.just-for-fun")
 
   -- Plugin-backed keymaps go last.
   require("rey.plugins.keymaps")
