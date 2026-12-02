@@ -40,6 +40,7 @@ M.specs = {
     version = vim.version.range("^3"),
   },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
+  { src = "https://github.com/DrKJeff16/project.nvim" },
   { src = "https://github.com/folke/flash.nvim" },
   {
     src = "https://github.com/ThePrimeagen/harpoon",
@@ -129,6 +130,7 @@ function M.setup()
   require("rey.plugins.guess-indent")
   require("rey.plugins.nvim-surround")
   require("rey.plugins.git")
+  require("rey.plugins.project")
   require("rey.plugins.harpoon")
   require("rey.plugins.flash")
   require("rey.plugins.treesitter")
