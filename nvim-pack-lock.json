@@ -116,8 +116,8 @@
       "src": "https://github.com/nvim-mini/mini.splitjoin"
     },
     "modes.nvim": {
-      "rev": "ace5186e3249d6a381f1a2e55a518f11a3a6fe73",
-      "src": "https://github.com/mvllow/modes.nvim"
+      "rev": "01e1535d7ecd9e8b599d33d2c2662763021cb6b0",
+      "src": "https://git.sr.ht/~mellow/modes.nvim"
     },
     "nvim-highlight-colors": {
       "rev": "e4c7af0211866162d999ce0bdd6a029302e19139",

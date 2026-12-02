@@ -17,7 +17,6 @@ lua/rey/project.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/dashboard.lua
-lua/rey/plugins/modes.lua
 lua/rey/plugins/symbol-usage.lua
 lua/rey/plugins/mini-pairs.lua
 lua/rey/plugins/mini-splitjoin.lua
@@ -222,9 +221,9 @@ The alpha dashboard opens on startup. Its `r` button runs
 project cwd automatically. Other buttons cover a new file, file search, live
 grep, settings, and quit.
 
-`modes.nvim` colors the cursorline, line numbers, and sign column by mode.
-`symbol-usage.nvim` adds LSP reference/definition/implementation counts above
-symbols. The lualine `harpoon2` component shows marked Harpoon slots, and
+`modes.nvim` auto-enables from its SourceHut repository and derives mode
+colors from the `Diagnostic*` groups. `symbol-usage.nvim` adds LSP
+reference/definition/implementation counts above symbols. The lualine `harpoon2` component shows marked Harpoon slots, and
 blink.cmp includes an emoji source triggered by `:`. Friendly-snippets is
 loaded by blink's native snippet source; LuaSnip is not required.
 

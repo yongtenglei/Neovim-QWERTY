@@ -35,7 +35,7 @@ M.specs = {
   },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
   { src = "https://github.com/letieu/harpoon-lualine" },
-  { src = "https://github.com/mvllow/modes.nvim" },
+  { src = "https://git.sr.ht/~mellow/modes.nvim" },
   { src = "https://github.com/Wansmer/symbol-usage.nvim" },
   { src = "https://github.com/akinsho/bufferline.nvim" },
   { src = "https://github.com/b0o/incline.nvim" },
@@ -137,7 +137,6 @@ function M.setup()
   -- Group configs run after add() so require() can find the plugins.
   require("rey.plugins.ui")
   require("rey.plugins.dashboard")
-  require("rey.plugins.modes")
   require("rey.plugins.symbol-usage")
   require("rey.plugins.mini-pairs")
   require("rey.plugins.mini-splitjoin")
