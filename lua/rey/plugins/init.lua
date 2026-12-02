@@ -42,6 +42,7 @@ M.specs = {
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/esmuellert/codediff.nvim" },
   { src = "https://github.com/linrongbin16/gitlinker.nvim" },
+  { src = "https://github.com/brenoprata10/nvim-highlight-colors" },
   { src = "https://github.com/folke/flash.nvim" },
   {
     src = "https://github.com/ThePrimeagen/harpoon",
@@ -150,6 +151,7 @@ function M.setup()
   require("rey.plugins.yanky")
   require("rey.plugins.oil")
   require("rey.plugins.tree")
+  require("rey.plugins.colors")
   require("rey.plugins.conform")
   require("rey.plugins.lint")
   require("rey.plugins.diagnostics")

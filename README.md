@@ -38,6 +38,7 @@ lua/rey/plugins/diagnostics.lua
 lua/rey/plugins/yanky.lua
 lua/rey/plugins/oil.lua
 lua/rey/plugins/tree.lua
+lua/rey/plugins/colors.lua
 lua/rey/plugins/which-key.lua
 lua/rey/plugins/tiny-cmdline.lua
 lua/rey/plugins/im-select.lua
@@ -77,6 +78,7 @@ nvim-pack-lock.json
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | codediff.nvim | Side-by-side review workspace and Git history |
 | gitlinker.nvim | Copy or open a stable URL for a line or range |
+| nvim-highlight-colors | Paint hex, RGB, HSL, ANSI, and CSS variable colors |
 | harpoon | Per-project file marks and a quick menu |
 | flash.nvim | Search-label jumps and enhanced f/t motions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
@@ -209,6 +211,10 @@ globally, `<leader>ef` re-enables it, and `:FormatDisable!` disables it only
 for the current buffer. Lint runs on buffer enter, after writes, and after
 insert mode. Diagnostics are severity-sorted with rounded floats, inline
 messages, and error-only underlines.
+
+`nvim-highlight-colors` paints color literals with their actual color. It
+handles hex, RGB, HSL, ANSI, and CSS variables; Tailwind is off. LSP document
+colors are disabled so the same value is not painted twice.
 
 `gitsigns` provides the sign column, inline blame, and hunk staging.
 `codediff.nvim` opens a side-by-side review workspace for local changes;
