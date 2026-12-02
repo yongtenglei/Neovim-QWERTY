@@ -26,7 +26,7 @@ end, { desc = "Delete current buffer" })
 map("n", "<leader>bD", function()
   require("rey.buffers").delete_hidden()
 end, { desc = "Delete hidden buffers" })
-map("n", "<leader>uc", function()
+map("n", "<leader>pc", function()
   require("rey.project").toggle()
 end, { desc = "Toggle automatic cwd" })
 
