@@ -13,6 +13,7 @@ lua/rey/config/autocmds.lua
 lua/rey/terminal.lua
 lua/rey/agent.lua
 lua/rey/buffers.lua
+lua/rey/project.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/mini-pairs.lua
@@ -232,8 +233,11 @@ mappings keep the old config's `Enter/i`, `Tab`, `a/d/r`, `x/c/p`, `H/I`,
 directory buffers.
 
 Entering a normal file buffer changes Neovim's cwd to the nearest project
-root containing `.git`, `pyproject.toml`, `package.json`, `Cargo.toml`,
-`go.mod`, or `Makefile`. Unnamed and special buffers are ignored.
+root. It checks VCS markers first (`.git`, `.hg`, `.svn`), then common project
+files (`pyproject.toml`, `package.json`, `Cargo.toml`, `go.mod`, `Makefile`,
+`tsconfig.json`, and similar), then the attached LSP's root. Unnamed and
+special buffers are ignored. Set `vim.g.auto_cwd = false` before startup to
+disable this behavior.
 
 The first startup with frecency master migrates `file_frecency.bin` to
 `file_frecency_v2.bin`; the v1 file is kept for rollback.
