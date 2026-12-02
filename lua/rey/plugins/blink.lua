@@ -47,7 +47,15 @@ require("blink.cmp").setup({
   },
 
   sources = {
-    default = { "lsp", "path", "snippets", "buffer" },
+    default = { "lsp", "path", "snippets", "buffer", "emoji" },
+    providers = {
+      emoji = {
+        module = "blink-emoji",
+        name = "Emoji",
+        score_offset = 15,
+        opts = { insert = true },
+      },
+    },
   },
 
   snippets = { preset = "default" },
