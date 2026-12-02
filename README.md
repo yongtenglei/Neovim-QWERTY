@@ -75,6 +75,7 @@ nvim-pack-lock.json
 | incline.nvim | Floating filename labels in each window |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
 | codediff.nvim | Side-by-side review workspace and Git history |
+| gitlinker.nvim | Copy or open a stable URL for a line or range |
 | harpoon | Per-project file marks and a quick menu |
 | flash.nvim | Search-label jumps and enhanced f/t motions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
@@ -213,6 +214,10 @@ messages, and error-only underlines.
 `<leader>dv` opens it, `<leader>dh` shows the current file's history, and
 `<leader>dH` shows repository history.
 
+`gitlinker.nvim` copies a GitHub permalink for the current line or visual
+selection with `<leader>gy`; `<leader>gY` opens the same URL in the browser.
+The URL is pinned to a commit, so it remains valid as the branch moves.
+
 `nvim-tree` is the primary explorer; `tt` toggles it, and its buffer-local
 mappings keep the old config's `Enter/i`, `Tab`, `a/d/r`, `x/c/p`, `H/I`,
 `R`, `q`, and split keys. oil remains available at `<leader>-` for editable
@@ -250,6 +255,8 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>dv` | Open the CodeDiff review workspace |
 | n | `<leader>dh` | Show the current file's history |
 | n | `<leader>dH` | Show repository history |
+| n, x | `<leader>gy` | Copy a Git permalink for the line or range |
+| n, x | `<leader>gY` | Open the Git permalink in the browser |
 | n | `<leader>gs` | Stage the buffer; unstage it when nothing is left |
 | n | `<leader>gh` | Stage or unstage the hunk under the cursor |
 | n | `<leader>gr` | Reset the hunk (discard its unstaged changes) |

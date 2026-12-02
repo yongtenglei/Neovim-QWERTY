@@ -33,6 +33,10 @@
       "rev": "15ed88abbaeb5deffe6d7c6d51af9b6ff784135f",
       "src": "https://github.com/wintermute-cell/gitignore.nvim"
     },
+    "gitlinker.nvim": {
+      "rev": "e035542b103876f7ecafaf5c7f1ff4764ca6ff55",
+      "src": "https://github.com/linrongbin16/gitlinker.nvim"
+    },
     "gitsigns.nvim": {
       "rev": "8ea60d7e3a4379bc1700231d4e5c8869175a6967",
       "src": "https://github.com/lewis6991/gitsigns.nvim"

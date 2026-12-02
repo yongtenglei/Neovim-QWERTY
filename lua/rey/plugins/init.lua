@@ -41,6 +41,7 @@ M.specs = {
   },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/esmuellert/codediff.nvim" },
+  { src = "https://github.com/linrongbin16/gitlinker.nvim" },
   { src = "https://github.com/folke/flash.nvim" },
   {
     src = "https://github.com/ThePrimeagen/harpoon",

@@ -60,6 +60,10 @@ map("n", "<leader>dv", "<cmd>CodeDiff<cr>", { desc = "Open CodeDiff" })
 map("n", "<leader>dh", "<cmd>CodeDiff history %<cr>", { desc = "File history" })
 map("n", "<leader>dH", "<cmd>CodeDiff history<cr>", { desc = "Repository history" })
 
+-- Copy/open a stable URL for the current line or visual range.
+map({ "n", "x" }, "<leader>gy", "<cmd>GitLink<cr>", { desc = "Copy git permalink" })
+map({ "n", "x" }, "<leader>gY", "<cmd>GitLink!<cr>", { desc = "Open git permalink" })
+
 -- Stage the buffer; when nothing is left to stage, unstage it instead.
 local function stage_or_unstage_buffer()
   local status = vim.b.gitsigns_status_dict
