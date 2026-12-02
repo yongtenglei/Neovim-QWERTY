@@ -11,12 +11,20 @@ opt.relativenumber = true
 opt.signcolumn = "yes"
 
 -- Unified gutter: signs on the left, then a right-aligned line number.
--- Wrapped screen lines stay blank so numbers are not repeated.
--- Avoid ~= here: the statuscolumn expression parser rejects it (E488).
-opt.statuscolumn = "%s%=%{v:virtnum>0?'':(v:relnum>0?v:relnum:v:lnum)} "
+-- Wrapped screen lines stay blank so numbers are not repeated. CursorLineNr
+-- is used for the current line so modes.nvim can recolor the number too.
+opt.statuscolumn = "%s%=%#CursorLineNr#%{v:relnum==0?v:lnum:''}%#LineNr#%{v:relnum>0&&v:virtnum==0?v:relnum:''} "
 
 -- Highlight the cursor line. Window-local; redraw is slightly slower.
 opt.cursorline = true
+
+-- Cursor shapes and blink timing from the old config. modes.nvim also
+-- appends its Cursor highlight group for per-mode colors.
+opt.guicursor = {
+  "n-v-c:block-Cursor/lCursor-blinkwait1000-blinkon1000-blinkoff1000",
+  "i-ci:ver1-Cursor/lCursor-blinkwait1000-blinkon1000-blinkoff1000",
+  "r:hor50-Cursor/lCursor-blinkwait100-blinkon100-blinkoff100",
+}
 
 -- Use the system clipboard for the unnamed register.
 -- Requires a working provider (:checkhealth clipboard).
