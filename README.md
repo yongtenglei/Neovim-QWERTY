@@ -11,6 +11,7 @@ lua/rey/config/options.lua
 lua/rey/config/keymaps.lua
 lua/rey/config/autocmds.lua
 lua/rey/terminal.lua
+lua/rey/agent.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
 lua/rey/plugins/mini-pairs.lua
@@ -230,6 +231,11 @@ The first startup with frecency master migrates `file_frecency.bin` to
 
 Leader is `<Space>`.
 
+The `<leader>y` mappings copy agent-ready context: `<leader>yf` and
+`<leader>yp` copy a relative or absolute path with `#L<line>`; in Visual mode,
+`<leader>yc` copies the selected lines as a Markdown code block with
+`filename` and `line` attributes.
+
 Neovim 0.12 `ui2` is enabled with `cmdheight=0`; tiny-cmdline renders `:`
 commands as a centered floating window 20% from the top, aligned with blink's
 completion menu.
@@ -241,6 +247,9 @@ pure Find prefix so which-key can label and expand it.
 | --- | --- | --- |
 | n | `;` | Enter command mode |
 | n | `<leader><CR>` | Clear search highlight |
+| n | `<leader>yf` | Copy the relative path and line number |
+| n | `<leader>yp` | Copy the absolute path and line number |
+| x | `<leader>yc` | Copy the selection as a Markdown code block |
 | n | `<leader>w` | Write buffer |
 | n | `<leader>q` | Quit window |
 | n, t | `<C-t>` | Toggle floating terminal |

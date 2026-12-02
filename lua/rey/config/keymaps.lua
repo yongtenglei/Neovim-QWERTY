@@ -9,6 +9,17 @@ map("n", "<leader>w", "<cmd>write<cr>", { desc = "Write buffer" })
 map("n", "<leader>q", "<cmd>quit<cr>", { desc = "Quit window" })
 map("n", "<leader><cr>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 
+-- Agent context: copy paths with line numbers or a visual range as Markdown.
+map("n", "<leader>yf", function()
+  require("rey.agent").copy_relative_path()
+end, { desc = "Copy relative path and line" })
+map("n", "<leader>yp", function()
+  require("rey.agent").copy_absolute_path()
+end, { desc = "Copy absolute path and line" })
+map("x", "<leader>yc", function()
+  require("rey.agent").copy_codeblock()
+end, { desc = "Copy selection as Markdown code block" })
+
 -- Tradeoff: this shadows the built-in `;` (repeat last f/t search).
 map("n", ";", ":", { desc = "Enter command mode" })
 
