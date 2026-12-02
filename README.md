@@ -74,6 +74,7 @@ nvim-pack-lock.json
 | bufferline.nvim | Buffer tabs with LSP diagnostics and pick mode |
 | incline.nvim | Floating filename labels in each window |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
+| mini.diff | Grouped Git hunks and inline diff overlay |
 | harpoon | Per-project file marks and a quick menu |
 | flash.nvim | Search-label jumps and enhanced f/t motions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
@@ -207,6 +208,12 @@ for the current buffer. Lint runs on buffer enter, after writes, and after
 insert mode. Diagnostics are severity-sorted with rounded floats, inline
 messages, and error-only underlines.
 
+`gitsigns` provides the sign column, inline blame, and hunk staging.
+`mini.diff` uses the same Git index as its reference and adds grouped hunks
+with a `git diff`-style inline overlay. `<leader>gd` toggles the overlay;
+`]c` and `[c` jump to the next and previous hunk. Gitsigns remains responsible
+for staging and resetting hunks.
+
 `nvim-tree` is the primary explorer; `tt` toggles it, and its buffer-local
 mappings keep the old config's `Enter/i`, `Tab`, `a/d/r`, `x/c/p`, `H/I`,
 `R`, `q`, and split keys. oil remains available at `<leader>-` for editable
@@ -235,12 +242,13 @@ pure Find prefix so which-key can label and expand it.
 | n, t | `<C-t>` | Toggle floating terminal |
 | n | `<leader>gg` | Toggle lazygit in a large floating terminal (95% of the screen) |
 | n | `gb` | Pick a buffer from the bufferline |
-| n | `]c` | Next git hunk (Vim's `]c` in diff mode) |
-| n | `[c` | Previous git hunk (Vim's `[c` in diff mode) |
+| n | `]c` | Next diff hunk |
+| n | `[c` | Previous diff hunk |
 | n | `]t` | Next todo comment |
 | n | `[t` | Previous todo comment |
 | n | `<leader>gb` | Blame current line in a float |
 | n | `<leader>gB` | Blame the buffer in a vertical split |
+| n | `<leader>gd` | Toggle the inline diff overlay |
 | n | `<leader>gs` | Stage the buffer; unstage it when nothing is left |
 | n | `<leader>gh` | Stage or unstage the hunk under the cursor |
 | n | `<leader>gr` | Reset the hunk (discard its unstaged changes) |
