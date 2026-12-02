@@ -74,6 +74,7 @@ nvim-pack-lock.json
 | bufferline.nvim | Buffer tabs with LSP diagnostics and pick mode |
 | incline.nvim | Floating filename labels in each window |
 | gitsigns.nvim | Git signs, inline blame, hunk actions |
+| codediff.nvim | Side-by-side review workspace and Git history |
 | harpoon | Per-project file marks and a quick menu |
 | flash.nvim | Search-label jumps and enhanced f/t motions |
 | aerial.nvim | Symbol outline and Telescope symbol picker |
@@ -208,6 +209,9 @@ insert mode. Diagnostics are severity-sorted with rounded floats, inline
 messages, and error-only underlines.
 
 `gitsigns` provides the sign column, inline blame, and hunk staging.
+`codediff.nvim` opens a side-by-side review workspace for local changes;
+`<leader>dv` opens it, `<leader>dh` shows the current file's history, and
+`<leader>dH` shows repository history.
 
 `nvim-tree` is the primary explorer; `tt` toggles it, and its buffer-local
 mappings keep the old config's `Enter/i`, `Tab`, `a/d/r`, `x/c/p`, `H/I`,
@@ -243,6 +247,9 @@ pure Find prefix so which-key can label and expand it.
 | n | `[t` | Previous todo comment |
 | n | `<leader>gb` | Blame current line in a float |
 | n | `<leader>gB` | Blame the buffer in a vertical split |
+| n | `<leader>dv` | Open the CodeDiff review workspace |
+| n | `<leader>dh` | Show the current file's history |
+| n | `<leader>dH` | Show repository history |
 | n | `<leader>gs` | Stage the buffer; unstage it when nothing is left |
 | n | `<leader>gh` | Stage or unstage the hunk under the cursor |
 | n | `<leader>gr` | Reset the hunk (discard its unstaged changes) |

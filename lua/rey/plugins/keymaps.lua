@@ -54,6 +54,12 @@ end, { desc = "Previous git hunk" })
 map("n", "<leader>gb", gitsigns.blame_line, { desc = "Blame line" })
 map("n", "<leader>gB", gitsigns.blame, { desc = "Blame buffer" })
 
+-- Side-by-side review workspace. history % is the current file; history is
+-- the repository.
+map("n", "<leader>dv", "<cmd>CodeDiff<cr>", { desc = "Open CodeDiff" })
+map("n", "<leader>dh", "<cmd>CodeDiff history %<cr>", { desc = "File history" })
+map("n", "<leader>dH", "<cmd>CodeDiff history<cr>", { desc = "Repository history" })
+
 -- Stage the buffer; when nothing is left to stage, unstage it instead.
 local function stage_or_unstage_buffer()
   local status = vim.b.gitsigns_status_dict
