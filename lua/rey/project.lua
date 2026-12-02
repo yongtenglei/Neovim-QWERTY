@@ -70,6 +70,16 @@ function M.change(buf)
   end
 end
 
+function M.toggle()
+  vim.g.auto_cwd = not (vim.g.auto_cwd ~= false)
+  if vim.g.auto_cwd then
+    M.change(vim.api.nvim_get_current_buf())
+    vim.notify("Automatic cwd enabled", vim.log.levels.INFO)
+  else
+    vim.notify("Automatic cwd disabled", vim.log.levels.INFO)
+  end
+end
+
 function M.setup()
   if vim.g.auto_cwd == nil then
     vim.g.auto_cwd = true

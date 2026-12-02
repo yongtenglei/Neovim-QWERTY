@@ -237,7 +237,7 @@ root. It checks VCS markers first (`.git`, `.hg`, `.svn`), then common project
 files (`pyproject.toml`, `package.json`, `Cargo.toml`, `go.mod`, `Makefile`,
 `tsconfig.json`, and similar), then the attached LSP's root. Unnamed and
 special buffers are ignored. Set `vim.g.auto_cwd = false` before startup to
-disable this behavior.
+start with it disabled, or press `<leader>uc` to toggle it at runtime.
 
 The first startup with frecency master migrates `file_frecency.bin` to
 `file_frecency_v2.bin`; the v1 file is kept for rollback.
@@ -267,6 +267,7 @@ pure Find prefix so which-key can label and expand it.
 | n | `<leader>yc` | Copy the selection as a Markdown code block |
 | n | `<leader>bd` | Delete the current buffer |
 | n | `<leader>bD` | Delete hidden, unmodified buffers |
+| n | `<leader>uc` | Toggle automatic project cwd |
 | n | `<leader>w` | Write buffer |
 | n | `<leader>q` | Quit window |
 | n, t | `<C-t>` | Toggle floating terminal |

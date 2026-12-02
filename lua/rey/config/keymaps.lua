@@ -26,6 +26,9 @@ end, { desc = "Delete current buffer" })
 map("n", "<leader>bD", function()
   require("rey.buffers").delete_hidden()
 end, { desc = "Delete hidden buffers" })
+map("n", "<leader>uc", function()
+  require("rey.project").toggle()
+end, { desc = "Toggle automatic cwd" })
 
 -- Tradeoff: this shadows the built-in `;` (repeat last f/t search).
 map("n", ";", ":", { desc = "Enter command mode" })
