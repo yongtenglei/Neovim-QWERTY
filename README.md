@@ -16,6 +16,7 @@ lua/rey/buffers.lua
 lua/rey/project.lua
 lua/rey/plugins/init.lua
 lua/rey/plugins/ui.lua
+lua/rey/plugins/dashboard.lua
 lua/rey/plugins/mini-pairs.lua
 lua/rey/plugins/mini-splitjoin.lua
 lua/rey/plugins/mini-map.lua
@@ -66,6 +67,7 @@ nvim-pack-lock.json
 | Plugin | Purpose |
 | --- | --- |
 | tokyonight.nvim | Colorscheme (`tokyonight-night`) |
+| alpha-nvim | Startup dashboard with recent files and project shortcuts |
 | mini.icons | Icon source; mocks `nvim-web-devicons` |
 | mini.pairs | Auto-pairs in insert and command mode |
 | mini.splitjoin | Toggle bracketed code between one line and one item per line |
@@ -206,6 +208,11 @@ library from its release tag; if that fails it falls back to the Lua matcher.
 
 Bufferline shows listed buffers; Incline adds a floating filename label in the
 top-right of each window, but only when the layout has more than one window.
+
+The alpha dashboard opens on startup. Its `r` button runs
+`:Telescope oldfiles`; selecting a recent file also follows that file's
+project cwd automatically. Other buttons cover a new file, file search, live
+grep, settings, and quit.
 
 Conform formats supported filetypes on save; `vim.b.disable_autoformat = true`
 or `vim.g.disable_autoformat = true` disables it. `<leader>df` disables it

@@ -16,6 +16,7 @@ vim.g.VM_maps = {
 M.specs = {
   -- Old config's colorscheme, kept as the first plugin.
   { src = "https://github.com/folke/tokyonight.nvim" },
+  { src = "https://github.com/goolord/alpha-nvim" },
   -- One icon source; also mocks nvim-web-devicons for other plugins.
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/nvim-mini/mini.pairs" },
@@ -130,6 +131,7 @@ function M.setup()
 
   -- Group configs run after add() so require() can find the plugins.
   require("rey.plugins.ui")
+  require("rey.plugins.dashboard")
   require("rey.plugins.mini-pairs")
   require("rey.plugins.mini-splitjoin")
   require("rey.plugins.mini-map")
