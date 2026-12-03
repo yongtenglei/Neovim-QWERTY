@@ -14,7 +14,7 @@ vim.g.VM_maps = {
 }
 
 M.specs = {
-  -- Old config's colorscheme, kept as the first plugin.
+  -- Colorscheme, loaded first so later plugins can use its highlights.
   { src = "https://github.com/folke/tokyonight.nvim" },
   { src = "https://github.com/goolord/alpha-nvim" },
   -- One icon source; also mocks nvim-web-devicons for other plugins.

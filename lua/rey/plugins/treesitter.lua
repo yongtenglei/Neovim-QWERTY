@@ -5,8 +5,7 @@ local treesitter = require("nvim-treesitter")
 
 local M = {}
 
--- Guide §4.1. Old-config-only languages (r, vue, latex, gotmpl) can be
--- appended when they are actually needed.
+-- Add optional languages here when they are actually needed.
 M.parsers = {
   "astro",
   "bash",
@@ -67,7 +66,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- Pin the enclosing function/class header above the window when it scrolls
--- out of view. Values below are the old config's choices; most are defaults.
+-- out of view. Values below are explicit; most are defaults.
 require("treesitter-context").setup({
   enable = true,
   max_lines = 0, -- 0 = no limit; a positive number caps the context height

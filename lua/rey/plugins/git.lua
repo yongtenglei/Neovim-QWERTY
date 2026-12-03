@@ -1,4 +1,4 @@
--- Git group: signs and inline blame, kept from the old config.
+-- Git group: signs and inline blame.
 require("gitsigns").setup({
   signs = {
     add = { text = "+" },

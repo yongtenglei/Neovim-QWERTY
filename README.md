@@ -1,7 +1,7 @@
 # Neovim config
 
-Minimal Neovim 0.12 config built on the built-in `vim.pack`. It is rewritten
-from the previous lazy.nvim setup and grows one lesson at a time.
+Minimal Neovim 0.12 config built on the built-in `vim.pack`. It grows one
+module at a time.
 
 ## Layout
 
@@ -62,6 +62,8 @@ nvim-pack-lock.json
 - `plugins/keymaps.lua` is loaded last, after every plugin config.
 - `lsp/<name>.lua` adds per-server settings on top of nvim-lspconfig defaults.
 - `nvim-pack-lock.json` pins plugin revisions and is tracked in git.
+- `vim.pack` specs live in `plugins/init.lua`; update with
+  `:lua vim.pack.update()`, review the lockfile diff, and commit it.
 
 ## Plugins
 
@@ -247,10 +249,10 @@ colors are disabled so the same value is not painted twice.
 selection with `<leader>gy`; `<leader>gY` opens the same URL in the browser.
 The URL is pinned to a commit, so it remains valid as the branch moves.
 
-`nvim-tree` is the primary explorer; `tt` toggles it, and its buffer-local
-mappings keep the old config's `Enter/i`, `Tab`, `a/d/r`, `x/c/p`, `H/I`,
-`R`, `q`, and split keys. oil remains available at `<leader>-` for editable
-directory buffers.
+`nvim-tree` is the primary explorer; `tt` toggles it. Its buffer-local
+mappings cover `Enter/i`, `Tab`, `a/d/r`, `x/c/p`, `H/I`, `R`, `q`, and the
+split keys. oil remains available at `<leader>-` for editable directory
+buffers.
 
 Entering a normal file buffer changes Neovim's cwd to the nearest project
 root. It checks VCS markers first (`.git`, `.hg`, `.svn`), then common project
@@ -259,8 +261,8 @@ files (`pyproject.toml`, `package.json`, `Cargo.toml`, `go.mod`, `Makefile`,
 special buffers are ignored. Set `vim.g.auto_cwd = false` before startup to
 start with it disabled, or press `<leader>pc` to toggle it at runtime.
 
-The first startup with frecency master migrates `file_frecency.bin` to
-`file_frecency_v2.bin`; the v1 file is kept for rollback.
+Frecency uses the v2 database (`file_frecency_v2.bin`); the v1 file is kept
+for rollback.
 
 ## Keymaps
 
@@ -275,8 +277,8 @@ Neovim 0.12 `ui2` is enabled with `cmdheight=0`; tiny-cmdline renders `:`
 commands as a centered floating window 20% from the top, aligned with blink's
 completion menu.
 
-Formatting is `<leader>cf` (Code → Format). The old `<leader>f` key is now a
-pure Find prefix so which-key can label and expand it.
+Formatting is `<leader>cf` (Code → Format). `<leader>f` is a pure Find prefix
+so which-key can label and expand it.
 
 | Mode | Keys | Action |
 | --- | --- | --- |
@@ -408,8 +410,8 @@ The alpha dashboard is buffer-local; these keys work only on the startup screen.
 | n | `bh` / `bl` | Previous / next buffer |
 | n | `<leader>h` / `<leader>j` / `<leader>k` / `<leader>l` | Move focus left / down / up / right |
 
-The old `<leader>h/j/k/l` window navigation is restored. Harpoon's add/menu
-prefix moved to `<leader>H`; its Ctrl jumps remain unchanged.
+Window navigation is `<leader>h/j/k/l`. Harpoon's add/menu prefix is
+`<leader>H`; its Ctrl jumps use `<C-h>`/`<C-j>`/`<C-k>`/`<C-l>`.
 
 Trailing whitespace is removed on save except for `markdown`, `mail`,
 `gitcommit`, `text`, `help`, and buffers without a filetype. Use
@@ -460,9 +462,9 @@ Useful commands:
 | `:HeaderIncrease` / `:HeaderDecrease` | Shift heading levels |
 | `:TableFormat` | Format the Markdown table under the cursor |
 
-`ge` replaces Vim's backward end-of-word motion in Markdown buffers. The old
-config also set `vim_markdown_no_extensions_in_markdown = 1`, so wiki-style
-links resolve without a `.md` extension.
+`ge` replaces Vim's backward end-of-word motion in Markdown buffers.
+`vim_markdown_no_extensions_in_markdown = 1` lets wiki-style links resolve
+without a `.md` extension.
 
 ### Harpoon
 
@@ -527,13 +529,13 @@ moving cancels cycling.
 Yanky follows `clipboard=unnamedplus` and may use `+` for put/cycle. If that
 register is empty or lagging, the operation can fail with
 `E353: Nothing in register +`; the buffer is unchanged. This is accepted.
-Empty history entries are filtered and old ones are removed to reduce it.
+Empty history entries are filtered and stale entries are removed to reduce it.
 
-Inside Telescope, the previous config's insert/normal mappings are preserved
-(`<C-j>`/`<C-k>` history, `<C-n>`/`<C-p>` selection, `<Tab>` multi-select,
-`<C-q>` to quickfix, `?` for help, and so on).
+Inside Telescope, insert/normal mappings are `<C-j>`/`<C-k>` history,
+`<C-n>`/`<C-p>` selection, `<Tab>` multi-select, `<C-q>` to quickfix, and `?`
+for help.
 
-Aerial uses Treesitter when the filetype has a parser. LSP clients now provide
+Aerial uses Treesitter when the filetype has a parser. LSP clients provide
 definitions, references, symbols, diagnostics, and rename for the configured
 servers.
 

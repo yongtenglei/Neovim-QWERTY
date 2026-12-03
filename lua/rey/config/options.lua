@@ -18,8 +18,8 @@ opt.statuscolumn = "%s%=%#CursorLineNr#%{v:relnum==0?v:lnum:''}%#LineNr#%{v:reln
 -- Highlight the cursor line. Window-local; redraw is slightly slower.
 opt.cursorline = true
 
--- Cursor shapes and blink timing from the old config. modes.nvim also
--- appends its Cursor highlight group for per-mode colors.
+-- Cursor shapes and blink timing. modes.nvim also appends its Cursor
+-- highlight group for per-mode colors.
 opt.guicursor = {
   "n-v-c:block-Cursor/lCursor-blinkwait1000-blinkon1000-blinkoff1000",
   "i-ci:ver1-Cursor/lCursor-blinkwait1000-blinkon1000-blinkoff1000",
@@ -30,7 +30,7 @@ opt.guicursor = {
 -- Requires a working provider (:checkhealth clipboard).
 opt.clipboard = "unnamedplus"
 
--- Mouse in all modes (old choice; the guide prefers keyboard-only).
+-- Mouse in all modes.
 opt.mouse = "a"
 
 -- Hide the -- INSERT --/-- VISUAL -- message; a statusline will show mode.
@@ -70,8 +70,8 @@ opt.listchars = { tab = "▸ ", trail = "▫", nbsp = "␣" }
 -- Only visible while 'wrap' is on.
 opt.breakindent = true
 
--- Wrap long lines. Neovim defaults to on, which matches the old config.
--- The guide turns this off for code review; switch to false for that style.
+-- Wrap long lines. Neovim defaults to on; keep it explicit. Set false for
+-- code-review layouts.
 opt.wrap = true
 
 -- Wrap at word boundaries instead of in the middle of a word.
@@ -79,7 +79,6 @@ opt.wrap = true
 opt.linebreak = true
 
 -- Indentation: 2 spaces, matching .stylua.toml (indent_width = 2).
--- The old config used 4; the guide uses 2.
 opt.expandtab = true
 opt.tabstop = 2
 opt.shiftwidth = 2
@@ -104,13 +103,11 @@ local undodir = vim.fn.stdpath("state") .. "/undo"
 vim.fn.mkdir(undodir, "p")
 opt.undodir = undodir
 
--- No swap files (kept from the old config). Recovery is impossible, and big
--- files stay fully in memory.
+-- No swap files. Recovery is impossible, and big files stay fully in memory.
 opt.swapfile = false
 
--- Keep the write-failure safety net. The guide disables this, but the docs
--- warn that a failed write followed by exit loses both the original file and
--- the new contents.
+-- Keep the write-failure safety net. Disabling it can lose both the original
+-- file and the new contents after a failed write followed by exit.
 opt.writebackup = true
 
 -- Temporary backups live under state, never next to the edited file.
@@ -160,8 +157,7 @@ opt.wildignore = {
 opt.splitright = true
 opt.splitbelow = true
 
--- Keep context above and below the cursor. 99 is kept from the old config
--- (the guide uses 10).
+-- Keep generous context above and below the cursor.
 opt.scrolloff = 99
 
 -- Timing in milliseconds.

@@ -1,5 +1,5 @@
 -- nvim-tree is the primary file explorer; oil remains available as an editable
--- directory buffer. The on_attach mappings are the old config's choices.
+-- directory buffer. The on_attach mappings are explicit.
 local function on_attach(bufnr)
   local api = require("nvim-tree.api")
 

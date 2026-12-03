@@ -1,4 +1,4 @@
--- Indent guides with the old config's rainbow palette and block character.
+-- Indent guides with a rainbow palette and block character.
 local highlight = {
   "RainbowRed",
   "RainbowYellow",

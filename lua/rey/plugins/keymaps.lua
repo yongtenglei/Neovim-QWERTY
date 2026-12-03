@@ -169,13 +169,13 @@ map("n", "<leader>uh", function()
   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
 end, { desc = "Toggle inlay hints" })
 
--- LSP keymaps attach per buffer, following the previous config.
+-- LSP keymaps attach per buffer.
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
   callback = function(event)
     local buf = event.buf
 
-    -- The old config replaced these built-in LSP defaults with Telescope.
+    -- Replace these built-in LSP defaults with Telescope.
     for _, lhs in ipairs({ "grn", "gra", "gri", "grr" }) do
       pcall(vim.keymap.del, "n", lhs)
     end

@@ -33,7 +33,7 @@ end, { desc = "Toggle automatic cwd" })
 -- Tradeoff: this shadows the built-in `;` (repeat last f/t search).
 map("n", ";", ":", { desc = "Enter command mode" })
 
--- Personal motions from the old config.
+-- Personal motions.
 map("n", "H", "0", { desc = "Start of line" })
 map("n", "L", "$", { desc = "End of line" })
 map({ "n", "v" }, "J", "5j", { desc = "Move 5 lines down" })

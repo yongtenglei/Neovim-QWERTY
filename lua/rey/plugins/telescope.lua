@@ -1,5 +1,4 @@
--- Picker group: telescope. Keeps the previous config's mappings so muscle
--- memory survives the rewrite.
+-- Picker group: telescope. Keep familiar mappings for muscle memory.
 local actions = require("telescope.actions")
 local telescope = require("telescope")
 

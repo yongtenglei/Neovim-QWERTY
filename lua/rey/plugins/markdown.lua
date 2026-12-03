@@ -1,5 +1,5 @@
 -- Markdown folding, TOC, and link navigation. Treesitter still provides the
--- main highlighting; these are the old config's vim-markdown choices.
+-- main highlighting; these are the vim-markdown choices.
 vim.g.vim_markdown_folding_disabled = 0 -- 0 enables heading folds
 vim.g.vim_markdown_folding_style_pythonic = 1 -- open the title heading by default
 vim.g.vim_markdown_folding_level = 1 -- 1-6; level 1 is the document title

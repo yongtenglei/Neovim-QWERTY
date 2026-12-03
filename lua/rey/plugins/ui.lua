@@ -1,4 +1,4 @@
--- UI group: colorscheme. Kept from the old config.
+-- UI group: colorscheme.
 require("tokyonight").setup({
   styles = {
     comments = { italic = true },
@@ -8,12 +8,12 @@ require("tokyonight").setup({
 vim.cmd.colorscheme("tokyonight-night")
 
 -- One icon source for plugins. The mock makes require("nvim-web-devicons")
--- work, so that plugin does not need to be installed (guide §2.2).
+-- work, so that plugin does not need to be installed.
 require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
 
 -- Statusline. theme = "auto" picks the tokyonight variant; separators are
--- empty like the old config. diff/harpoon/whichpy components wait for their
+-- empty separators. diff/harpoon/whichpy components wait for their
 -- plugins; extensions are added with the plugins they integrate.
 require("lualine").setup({
   options = {
@@ -54,7 +54,7 @@ require("lualine").setup({
   },
 })
 
--- Buffer tabs. Old config's options, minus the NvimTree offset.
+-- Buffer tabs.
 require("bufferline").setup({
   options = {
     numbers = "none",
