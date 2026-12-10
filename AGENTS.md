@@ -37,7 +37,7 @@ Learning comes before completeness.
 ## Evidence
 - Local runtime docs: `/opt/homebrew/Cellar/neovim/0.13.0/share/nvim/runtime/doc/`
   (`pack.txt`, `map.txt`, `lua.txt`, `options.txt`, `lsp.txt`).
-- Plugin docs/source: `~/.local/share/nvim/lazy/<plugin>/`.
+- Plugin docs/source: `stdpath("data")/site/pack/core/opt/<plugin>/`.
 - Previous config: `git show main:lua/rey/core/...` and `main:lua/rey/plugins/...`.
 - Guide sections are cited as `guide §<n>`.
 
@@ -48,7 +48,4 @@ lua/rey/config/options.lua   plain options
 lua/rey/config/keymaps.lua   plugin-free keymaps
 ```
 
-Backlog, one lesson per commit:
-1. Options: `'previewpopup'`, `'scrolloffpad'`, then `'autoread'`,
-   `:packupdate`, `:detach!`.
 Plugin-backed keymaps go in `lua/rey/plugins/keymaps.lua`, loaded last.
