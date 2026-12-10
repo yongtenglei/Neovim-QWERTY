@@ -60,7 +60,8 @@ nvim-pack-lock.json
   `PackChanged` hook runs `make` after installing or updating
   `telescope-fzf-native.nvim`.
 - `plugins/keymaps.lua` is loaded last, after every plugin config.
-- `lsp/<name>.lua` adds per-server settings on top of nvim-lspconfig defaults.
+- `lsp/<name>.lua` is the whole server config: `cmd`, `filetypes`,
+  `root_markers`, `settings`. `vim.lsp.enable()` loads it; no plugin needed.
 - `nvim-pack-lock.json` pins plugin revisions and is tracked in git.
 - `vim.pack` specs live in `plugins/init.lua`; update with
   `:lua vim.pack.update()`, review the lockfile diff, and commit it.
@@ -104,7 +105,6 @@ nvim-pack-lock.json
 | todo-comments.nvim | Highlight TODO/FIX/HACK/NOTE comments |
 | mason.nvim | Installs LSP servers and tools |
 | mason-tool-installer.nvim | Declarative list of Mason tools to install |
-| nvim-lspconfig | Default configurations for language servers |
 | whichpy.nvim | Select the Python interpreter for LSPs |
 | blink.cmp | Completion, snippets, signature help, and Rust fuzzy matching |
 | conform.nvim | Formatting on save and on demand |

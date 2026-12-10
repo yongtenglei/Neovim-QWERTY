@@ -1,6 +1,9 @@
 return {
   filetypes = { "rust" },
   cmd = { "rust-analyzer" },
+  -- shortcut: one client per crate; nvim-lspconfig ran `cargo metadata` to find
+  -- the workspace root. Add that root_dir() if duplicate clients show up.
+  root_markers = { "Cargo.toml", "rust-project.json", ".git" },
   settings = {
     ["rust-analyzer"] = {
       check = { command = "clippy", features = "all" },

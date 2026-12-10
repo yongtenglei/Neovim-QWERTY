@@ -1,5 +1,5 @@
--- Language servers. Mason installs the executables; nvim-lspconfig supplies
--- the default server configurations; lsp/*.lua adds per-server settings.
+-- Language servers. Mason installs the executables; lsp/*.lua is the whole
+-- config (cmd, filetypes, root_markers, settings), loaded by vim.lsp.enable().
 require("mason").setup()
 
 require("mason-tool-installer").setup({

@@ -49,7 +49,6 @@ lua/rey/config/keymaps.lua   plugin-free keymaps
 ```
 
 Backlog, one lesson per commit:
-1. Drop `nvim-lspconfig`: add `root_markers` to `lsp/*.lua`.
-2. Options: `'previewpopup'`, `'scrolloffpad'`, then `'autoread'`,
+1. Options: `'previewpopup'`, `'scrolloffpad'`, then `'autoread'`,
    `:packupdate`, `:detach!`.
 Plugin-backed keymaps go in `lua/rey/plugins/keymaps.lua`, loaded last.
