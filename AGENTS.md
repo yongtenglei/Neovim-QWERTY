@@ -48,6 +48,11 @@ lua/rey/config/options.lua   plain options
 lua/rey/config/keymaps.lua   plugin-free keymaps
 ```
 
-Planned order: more options → autocmds → first plugin (`vim.pack`) → UI →
-Treesitter → picker → LSP → completion → format/lint → debug → language extras.
+Backlog, one lesson per commit:
+1. `vim.hl.on_yank()` → `vim.hl.hl_op()` in `lua/rey/config/autocmds.lua`.
+2. Drop `vim-visual-multi`, use |multicursor| (`Q`, `zq{motion}`, `vQ`, `q=`);
+   `Q` is taken in `keymaps.lua`.
+3. Drop `nvim-lspconfig`: add `root_markers` to `lsp/*.lua`.
+4. Options: `'previewpopup'`, `'scrolloffpad'`, then `'autoread'`,
+   `:packupdate`, `:detach!`.
 Plugin-backed keymaps go in `lua/rey/plugins/keymaps.lua`, loaded last.
