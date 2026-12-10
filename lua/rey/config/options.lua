@@ -157,8 +157,10 @@ opt.wildignore = {
 opt.splitright = true
 opt.splitbelow = true
 
--- Keep generous context above and below the cursor.
+-- Keep generous context above and below the cursor, including at the end of
+-- the file: without 'scrolloffpad' the last screenful stays glued to the bottom.
 opt.scrolloff = 99
+opt.scrolloffpad = 1
 
 -- Timing in milliseconds.
 -- updatetime: CursorHold delay (swap files are off).
