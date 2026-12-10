@@ -1,6 +1,6 @@
 # Neovim config
 
-Minimal Neovim 0.12 config built on the built-in `vim.pack`. It grows one
+Minimal Neovim 0.13 config built on the built-in `vim.pack`. It grows one
 module at a time.
 
 ## Layout

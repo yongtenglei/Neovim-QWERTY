@@ -6,7 +6,7 @@ Learning comes before completeness.
 
 - Old config: `main` branch (`git show main:<path>`); lazy.nvim, deleted here.
 - Guide: <https://www.devas.life/effective-neovim-setup-for-agentic-coding-towards-2027/>
-- Runtime: Neovim 0.12.6, built-in `vim.pack`, no lazy.nvim.
+- Runtime: Neovim 0.13.0, built-in `vim.pack`, no lazy.nvim.
 - Style: `.stylua.toml` (2 spaces); code comments in English, chat in Chinese.
 - Augroup names carry no project prefix: `yank-highlight`, not `rey-yank-highlight`.
 
@@ -22,7 +22,7 @@ Learning comes before completeness.
    - evidence: a `:h` tag, a guide section, or `main:<path>`;
    - how to verify it.
 3. **Flag legacy choices.** If an old setting is outdated or not best for
-   Neovim 0.12, say so, show the modern alternative, and let the user decide.
+   Neovim 0.13, say so, show the modern alternative, and let the user decide.
 4. **No guessed claims.** If behavior is not in a primary source, verify it
    (local docs, plugin source, or web) before writing it.
 5. After a step: `nvim --headless +qa`, `stylua --check`, the targeted check
@@ -35,7 +35,7 @@ Learning comes before completeness.
    in English.
 
 ## Evidence
-- Local runtime docs: `/opt/homebrew/Cellar/neovim/0.12.6/share/nvim/runtime/doc/`
+- Local runtime docs: `/opt/homebrew/Cellar/neovim/0.13.0/share/nvim/runtime/doc/`
   (`pack.txt`, `map.txt`, `lua.txt`, `options.txt`, `lsp.txt`).
 - Plugin docs/source: `~/.local/share/nvim/lazy/<plugin>/`.
 - Previous config: `git show main:lua/rey/core/...` and `main:lua/rey/plugins/...`.
