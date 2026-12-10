@@ -4,15 +4,6 @@
 
 local M = {}
 
--- vim-visual-multi reads these mappings when the plugin loads, so they must be
--- set before vim.pack.add(). Ctrl-d replaces its default Ctrl-n.
-vim.g.VM_maps = {
-  ["Find Under"] = "<C-d>",
-  ["Find Subword Under"] = "<C-d>",
-  ["Add Cursor Down"] = "<C-Down>",
-  ["Add Cursor Up"] = "<C-Up>",
-}
-
 M.specs = {
   -- Colorscheme, loaded first so later plugins can use its highlights.
   { src = "https://github.com/folke/tokyonight.nvim" },
@@ -22,7 +13,6 @@ M.specs = {
   { src = "https://github.com/nvim-mini/mini.pairs" },
   { src = "https://github.com/nvim-mini/mini.splitjoin" },
   { src = "https://github.com/nvim-mini/mini.map" },
-  { src = "https://github.com/mg979/vim-visual-multi" },
   {
     src = "https://github.com/lukas-reineke/indent-blankline.nvim",
     version = vim.version.range("^3"),

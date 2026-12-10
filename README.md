@@ -80,7 +80,6 @@ nvim-pack-lock.json
 | mini.pairs | Auto-pairs in insert and command mode |
 | mini.splitjoin | Toggle bracketed code between one line and one item per line |
 | mini.map | Optional minimap |
-| vim-visual-multi | Multiple cursors and selections |
 | indent-blankline.nvim | Rainbow indent guides (`▎`) |
 | guess-indent.nvim | Detect per-buffer tabs/spaces and indent width |
 | nvim-surround | Add, delete, and change surrounding delimiters |
@@ -175,30 +174,27 @@ can navigate windows.
 a Treesitter node. It also enhances `f`/`t`/`F`/`T` and `,`; `;` stays mapped
 to command mode, so Flash skips it. `S` remains nvim-surround.
 
-`vim-visual-multi` adds multiple cursors. `<C-d>` selects the word under the
-cursor and then the next occurrence; `<C-Down>`/`<C-Up>` add vertical cursors.
-The word-selection key is `<C-d>` instead of the plugin default `<C-n>`, so
-yanky keeps `<C-n>` for ring cycling. `<C-d>` replaces Normal-mode half-page
-scrolling.
-
-Most VM commands are buffer-local and exist only during a VM session, so the
-defaults do not leak into normal editing. Start with this core:
+`Q` toggles a multicursor at the cursor. Neovim replays Normal commands,
+mappings, and Insert-mode typing at every cursor; undo is atomic, so one `u`
+reverts the whole session. `Q` no longer quits without saving (use `ZQ`), and
+`<C-d>` is half-page scrolling again.
 
 | Keys | Action |
 | --- | --- |
-| `<C-d>` | Find the word under the cursor / next occurrence |
-| `<C-Down>` / `<C-Up>` | Add a cursor below / above |
-| `<Tab>` | Switch cursor mode / extend mode |
-| `n` / `N` | Next / previous match |
-| `q` / `Q` | Skip / remove the current cursor |
-| `c` / `d` / `y` | Change / delete / yank at every cursor |
-| `i` / `a` / `I` / `A` | Enter Insert mode at every cursor |
-| `R` | Replace pattern in all regions |
-| `<Esc>` | Exit multi-cursor mode |
+| `Q` | Toggle a cursor here (`1Q` adds, `2Q` removes) |
+| `zq{motion}` | Place cursors along a motion: `zq*` every match, `zqw` every word |
+| `vQ` | Place a cursor on every line of the selection |
+| `v zq{motion}` | Same, limited to the selection |
+| `q=` | Toggle follow mode: motions replay per cursor |
+| `]C` / `[C` | Jump to the next / previous cursor |
+| `g CTRL-A` | Insert 1, 2, 3, … at each cursor |
+| `<C-l>` / `gQ` | Clear cursors / restore the previous set |
+| `<C-LeftMouse>` | Toggle a cursor at the click position |
 
-The remaining VM mappings, including alignment, case conversion, transposition,
-numbering, and running normal/Ex commands at cursors, are documented under
-`:h vm-mappings-all`.
+`:g/pat/normal! nQ` places a cursor on every match and `:cdo normal! Q` on
+every quickfix entry. Each cursor has its own registers; the yanks are joined
+when the session ends. See `:h multicursor` for the limitations (same-line
+cursors can drift, and `Q` is refused while a macro records).
 
 Mason installs `lua_ls`, `gopls`, `rust_analyzer`, and `basedpyright`; they are
 enabled with `vim.lsp.enable`.
@@ -367,7 +363,6 @@ The alpha dashboard is buffer-local; these keys work only on the startup screen.
 | n, v | `J` / `K` | Move 5 lines down / up |
 | n | `=` / `-` | Next / previous search, centered |
 | n | `ZR` | Restart Neovim and restore the session |
-| n | `Q` | Quit without saving |
 
 ### Personal editing
 
