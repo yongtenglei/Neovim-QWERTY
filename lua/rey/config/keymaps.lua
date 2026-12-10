@@ -228,3 +228,8 @@ map({ "n", "x" }, "<BS>", function()
   select_scope("child")
 end, { desc = "Shrink selection" })
 map("x", "<Tab>", select_scope_node, { desc = "Expand selection to scope" })
+
+-- LSP maintenance. Buffer-local LSP navigation lives in plugins/keymaps.lua.
+map("n", "<leader>Li", "<cmd>checkhealth vim.lsp<cr>", { desc = "LSP info" })
+map("n", "<leader>Ll", "<cmd>log lsp<cr>", { desc = "LSP log" })
+map("n", "<leader>Lr", "<cmd>lsp restart<cr>", { desc = "LSP restart" })

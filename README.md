@@ -310,6 +310,9 @@ so which-key can label and expand it.
 | n | `<leader>cf` | Format the buffer |
 | v | `<leader>cf` | Format the selection |
 | n | `<leader>uh` | Toggle LSP inlay hints |
+| n | `<leader>Li` | LSP health report (`:checkhealth vim.lsp`) |
+| n | `<leader>Ll` | Open the LSP log |
+| n | `<leader>Lr` | Restart the LSP clients of the current buffer |
 | n | `<leader>fh` | Find help tags |
 | n | `<leader>fk` | Find keymaps |
 | n | `<leader>ff` | Find files |
