@@ -95,8 +95,11 @@ map("n", "<Down>", "<cmd>res -5<cr>", { desc = "Decrease height" })
 map("n", "<Left>", "<cmd>vertical resize+5<cr>", { desc = "Increase width" })
 map("n", "<Right>", "<cmd>vertical resize-5<cr>", { desc = "Decrease width" })
 map("n", "ti", "<cmd>tabe<cr>", { desc = "New tab" })
-map("n", "th", "<cmd>-tabnext<cr>", { desc = "Previous tab" })
-map("n", "tl", "<cmd>+tabnext<cr>", { desc = "Next tab" })
+-- `:tabnext` and `:tabprevious` wrap around at the ends; the `{count}` forms
+-- (`:+tabnext`, `:-tabnext`) do not: they compute an absolute tabpage number
+-- and fail with E16: Invalid range on the last and first tabpage.
+map("n", "th", "<cmd>tabprevious<cr>", { desc = "Previous tab" })
+map("n", "tl", "<cmd>tabnext<cr>", { desc = "Next tab" })
 map("n", "tmh", "<cmd>-tabmove<cr>", { desc = "Move tab left" })
 map("n", "tml", "<cmd>+tabmove<cr>", { desc = "Move tab right" })
 map("n", "bh", "<cmd>bp<cr>", { desc = "Previous buffer" })

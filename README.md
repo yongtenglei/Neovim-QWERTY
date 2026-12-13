@@ -403,7 +403,7 @@ The alpha dashboard is buffer-local; these keys work only on the startup screen.
 | n | `<Up>` / `<Down>` | Increase / decrease window height |
 | n | `<Left>` / `<Right>` | Increase / decrease window width |
 | n | `ti` | New tab |
-| n | `th` / `tl` | Previous / next tab |
+| n | `th` / `tl` | Previous / next tab (wraps around) |
 | n | `tmh` / `tml` | Move tab left / right |
 | n | `bh` / `bl` | Previous / next buffer |
 | n | `<leader>h` / `<leader>j` / `<leader>k` / `<leader>l` | Move focus left / down / up / right |
