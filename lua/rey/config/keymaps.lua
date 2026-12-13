@@ -100,8 +100,23 @@ map("n", "ti", "<cmd>tabe<cr>", { desc = "New tab" })
 -- and fail with E16: Invalid range on the last and first tabpage.
 map("n", "th", "<cmd>tabprevious<cr>", { desc = "Previous tab" })
 map("n", "tl", "<cmd>tabnext<cr>", { desc = "Next tab" })
-map("n", "tmh", "<cmd>-tabmove<cr>", { desc = "Move tab left" })
-map("n", "tml", "<cmd>+tabmove<cr>", { desc = "Move tab right" })
+-- `gt`/`gT` are built-in Normal and Visual commands, not mappings, so they
+-- cannot be unmapped; shadowing them with <Nop> is the only way to retire them.
+-- LSP buffers keep their buffer-local `gt` (type definition), which wins.
+map({ "n", "x" }, "gt", "<Nop>", { desc = "Disabled: use tl" })
+map({ "n", "x" }, "gT", "<Nop>", { desc = "Disabled: use th" })
+-- `:tabmove -1` and `:tabmove +1` raise E16 at the first and last tab, so stop
+-- before running them; a tab cannot move past either end.
+map("n", "tmh", function()
+  if vim.fn.tabpagenr() > 1 then
+    vim.cmd("tabmove -1")
+  end
+end, { desc = "Move tab left" })
+map("n", "tml", function()
+  if vim.fn.tabpagenr() < vim.fn.tabpagenr("$") then
+    vim.cmd("tabmove +1")
+  end
+end, { desc = "Move tab right" })
 map("n", "bh", "<cmd>bp<cr>", { desc = "Previous buffer" })
 map("n", "bl", "<cmd>bn<cr>", { desc = "Next buffer" })
 -- Leader-based window navigation. Harpoon's add/menu moved to <leader>H;

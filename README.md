@@ -404,12 +404,17 @@ The alpha dashboard is buffer-local; these keys work only on the startup screen.
 | n | `<Left>` / `<Right>` | Increase / decrease window width |
 | n | `ti` | New tab |
 | n | `th` / `tl` | Previous / next tab (wraps around) |
-| n | `tmh` / `tml` | Move tab left / right |
+| n | `tmh` / `tml` | Move tab left / right (stops at the ends) |
+| n, x | `gt` / `gT` | Disabled with `<Nop>`; use `tl` / `th` |
 | n | `bh` / `bl` | Previous / next buffer |
 | n | `<leader>h` / `<leader>j` / `<leader>k` / `<leader>l` | Move focus left / down / up / right |
 
 Window navigation is `<leader>h/j/k/l`. Harpoon's add/menu prefix is
 `<leader>H`; its Ctrl jumps use `<C-h>`/`<C-j>`/`<C-k>`/`<C-l>`.
+
+`gt` and `gT` are built-in tab motions, so they cannot be unmapped; they are
+shadowed with `<Nop>` instead. In LSP buffers the buffer-local `gt` (type
+definition) takes precedence and still works.
 
 Trailing whitespace is removed on save except for `markdown`, `mail`,
 `gitcommit`, `text`, `help`, and buffers without a filetype. Use
