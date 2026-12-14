@@ -289,6 +289,7 @@ so which-key can label and expand it.
 | n | `<leader>w` | Write buffer |
 | n | `<leader>q` | Quit window |
 | n, t | `<C-t>` | Toggle floating terminal |
+| n, t | `<C-\><C-\>` | Toggle the `:NE` side panel |
 | n | `<leader>gg` | Toggle lazygit in a large floating terminal (95% of the screen) |
 | n | `gb` | Pick a buffer from the bufferline |
 | n | `]c` | Next git hunk (Vim's `]c` in diff mode) |

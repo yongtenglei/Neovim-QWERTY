@@ -133,6 +133,9 @@ map({ "n", "t" }, "<C-t>", function()
   require("rey.terminal").toggle()
 end, { desc = "Toggle terminal" })
 
+-- Toggle :NE without sending <Esc> into the TUI.
+map({ "n", "t" }, "<C-\\><C-\\>", "<cmd>NE<cr>", { desc = "Toggle NE" })
+
 -- Lazygit in the same floating terminal helper, keyed by command.
 -- It needs the full panel height, so use 95% of the screen.
 map("n", "<leader>gg", function()
